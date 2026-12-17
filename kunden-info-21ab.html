@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kunden-Info – Hausmeister-Cockpit</title>
+  <style>
+    body{background:#0d1015;color:#f8fafc;font-family:"Segoe UI",system-ui,sans-serif;margin:0;padding:14px;display:flex;justify-content:center}
+    .app{width:100%;max-width:440px;background:#141821;border:1px solid rgba(255,255,255,0.14);border-radius:20px;overflow:hidden}
+    header{padding:14px 16px;background:#1b202c;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;justify-content:space-between;align-items:center}
+    .view{display:none;padding:14px;flex-direction:column;gap:12px}.view.active{display:flex}
+    .tile{background:#1d2330;border:1px solid rgba(255,255,255,0.16);color:#f8fafc;border-radius:16px;padding:18px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center}
+    .card{background:#181d28;border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .row{background:#0e1219;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:9px 11px;font-size:0.86rem}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{background:#0e1219;border-radius:10px;padding:9px}
+    .box small{display:block;color:#94a3b8;font-size:0.7rem}.box strong{font-size:0.95rem}
+    button{background:#262d3d;color:#f8fafc;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:6px 10px;cursor:pointer}
+  </style>
+  <script>window.HM_EMBEDDED_DATA = {"treppenhaus":[{"text":"Treppenhausdienst","done":false,"date":"2026-12-17","objekt":"Objekt 21 a/b","note":"","consumesCleaner":true},{"text":"Treppenhausdienst","done":false,"date":"2026-12-17","objekt":"Objekt 21 a/b","note":"","consumesCleaner":true},{"text":"Treppenhausdienst","done":false,"date":"2026-12-17","objekt":"Objekt 21 a/b","note":"","consumesCleaner":true},{"text":"Treppenhausdienst","done":false,"date":"2026-12-16","objekt":"Objekt 21 a/b","note":"ugtiuzgihughg","consumesCleaner":true}],"oil":{"dailyRateLiters":80,"lastReadingDate":"2026-12-16","lastReadingPercent":45,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200}],"history":["16.12.2026: Ablesung 45 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55 % (8.800 L von 16.000 L)"]},"faults":[],"maints":[],"kellerNote":"","exportedAt":"17.12.2026"};</script>
+</head>
+<body>
+  <div class="app">
+    <header><div><strong>Kunden-Info</strong><div style="font-size:0.74rem;color:#94a3b8">Nur Informationsanzeige</div></div><button id="backBtn" style="display:none" onclick="go('home')">⬅️ Start</button></header>
+    <main id="v-home" class="view active">
+      <button class="tile" onclick="go('treppe')"><span style="font-size:1.6rem">🧹</span><div><strong>Treppenhausdienst</strong><div id="sumTreppe" style="font-size:0.8rem;color:#94a3b8"></div></div></button>
+      <button class="tile" onclick="go('heizung')"><span style="font-size:1.6rem">🛢️</span><div><strong>Heizung</strong><div id="sumHeizung" style="font-size:0.8rem;color:#94a3b8"></div></div></button>
+      <div id="metaStand" style="font-size:0.74rem;color:#94a3b8;text-align:center"></div>
+    </main>
+    <section id="v-treppe" class="view"><div class="card"><h3>🧹 Reinigungs- &amp; Kontrollplan</h3><div id="listTreppe"></div></div></section>
+    <section id="v-heizung" class="view">
+      <div class="card"><h3>🛢️ Erdheizöltank (16.000 L)</h3><div class="grid2"><div class="box"><small>Füllstand</small><strong id="oPct">–</strong></div><div class="box"><small>Inhalt</small><strong id="oLit">–</strong></div></div></div>
+      <div class="card"><h3>📊 Verbräuche</h3><div class="grid2"><div class="box"><small>Tagesverbrauch</small><strong id="oDay">–</strong></div><div class="box"><small>Wochenverbrauch</small><strong id="oWeek">–</strong></div></div></div>
+      <div class="card"><h3>📜 Ablesehistorie</h3><div id="oHist"></div></div>
+      <div class="card"><h3>📝 Notizen Heizungskeller</h3><div class="row" id="oNote">–</div></div>
+      <div class="card"><h3>🛠️ Störungen &amp; Reparaturen</h3><div id="oFaults"></div></div>
+      <div class="card"><h3>🔧 Anstehende Wartungen</h3><div id="oMaints"></div></div>
+    </section>
+  </div>
+  <script>
+    const d = window.HM_EMBEDDED_DATA || {};
+    function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+    function go(n){["home","treppe","heizung"].forEach(k=>document.getElementById("v-"+k).classList.toggle("active",k===n));document.getElementById("backBtn").style.display=n==="home"?"none":"inline-block"}
+    const tasks = Array.isArray(d.treppenhaus) ? d.treppenhaus : [];
+    document.getElementById("sumTreppe").textContent = tasks.length + " Einträge • " + tasks.filter(x=>x&&!x.done).length + " offen";
+    document.getElementById("listTreppe").innerHTML = tasks.length ? tasks.map(x=>"<div class=\"row\">"+(x.done?"✓ ":"• ")+esc(x.text)+(x.date?" ("+esc(x.date)+")":"")+(x.note?"<div style=\"color:#fca5a5;font-size:0.78rem;margin-top:4px\">"+esc(x.note)+"</div>":"")+"</div>").join("") : "<div class=\"row\">Keine Einträge vorhanden.</div>";
+    const oil = d.oil || {lastReadingPercent:45,dailyRateLiters:80,history:[]};
+    const pct = Number(oil.lastReadingPercent ?? 45);
+    const lit = Math.round((pct/100)*16000);
+    const rate = Math.round(Number(oil.dailyRateLiters ?? 80));
+    document.getElementById("oPct").textContent = pct + " %";
+    document.getElementById("oLit").textContent = lit.toLocaleString("de-DE") + " L";
+    document.getElementById("oDay").textContent = "~ " + rate + " L / Tag";
+    document.getElementById("oWeek").textContent = "~ " + (rate*7) + " L / Wo.";
+    document.getElementById("sumHeizung").textContent = pct + " % (" + lit.toLocaleString("de-DE") + " L)";
+    document.getElementById("oHist").innerHTML = (Array.isArray(oil.history)&&oil.history.length) ? oil.history.map(h=>"<div class=\"row\">"+esc(h)+"</div>").join("") : "<div class=\"row\">Keine Ablesungen.</div>";
+    document.getElementById("oNote").textContent = (d.kellerNote || "").trim() || "Keine Notizen hinterlegt.";
+    const faults = Array.isArray(d.faults) ? d.faults : [];
+    const maints = Array.isArray(d.maints) ? d.maints : [];
+    document.getElementById("oFaults").innerHTML = faults.length ? faults.map(f=>"<div class=\"row\">"+(f.done?"✓ ":"• ")+esc(f.text)+"</div>").join("") : "<div class=\"row\">Keine Störungen.</div>";
+    document.getElementById("oMaints").innerHTML = maints.length ? maints.map(m=>"<div class=\"row\">"+(m.done?"✓ ":"• ")+esc(m.text)+"</div>").join("") : "<div class=\"row\">Keine Wartungen.</div>";
+    if(d.exportedAt) document.getElementById("metaStand").textContent = "Stand Export: " + d.exportedAt + " • Nur Informationsanzeige";
+  </script>
+</body>
+</html>
