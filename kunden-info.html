@@ -16,8 +16,6 @@
       --green-bg: rgba(16, 185, 129, 0.14);
       --green-border: rgba(16, 185, 129, 0.35);
       --blue: #60a5fa;
-      --blue-bg: rgba(59, 130, 246, 0.15);
-      --blue-border: rgba(59, 130, 246, 0.4);
       --yellow: #fbbf24;
       --yellow-bg: rgba(245, 158, 11, 0.15);
       --yellow-border: rgba(245, 158, 11, 0.35);
@@ -44,11 +42,6 @@
     }
     .header h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
     .header p { margin: 2px 0 0; font-size: 0.72rem; color: var(--muted); }
-    .btn-start {
-      background: #1d2534; border: 1px solid #303d54; color: #dbeafe;
-      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem;
-      font-weight: 600; text-decoration: none;
-    }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 15px;
@@ -95,7 +88,7 @@
     .history-item {
       background: var(--card-inner); border: 1px solid #202938;
       border-radius: 10px; padding: 9px 11px; font-size: 0.78rem;
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .notes-box {
       background: var(--card-inner); border: 1px solid #202938;
@@ -115,7 +108,6 @@
           <p>Tankstand, Heizölverbrauch &amp; Wartung</p>
         </div>
       </div>
-      <a class="btn-start" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">← Start</a>
     </div>
 
     <div class="card">
@@ -213,13 +205,33 @@
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
     const oil = d.oil || { lastReadingPercent: 43, dailyRateLiters: 74, history: [] };
+    const TANK_CAPACITY = 16000;
     const pct = Math.max(0, Math.min(100, Number(oil.lastReadingPercent ?? 43)));
-    const lit = Math.round((pct / 100) * 16000);
+    const lit = Math.round((pct / 100) * TANK_CAPACITY);
     const reserveLit = lit - 4000;
-    const rate = Math.max(1, Math.round(Number(oil.dailyRateLiters ?? 74)));
+
+    const startDate = oil.startDate || oil.startDatum || '26.11.2026';
+    const startPct = Number(oil.startPercent ?? oil.startProzent ?? 55);
+    const startLit = Math.round((startPct / 100) * TANK_CAPACITY);
+
+    const rawTotal = oil.totalConsumedLiters ?? oil.consumedLiters;
+    const totalConsumed = (rawTotal !== undefined && rawTotal !== null && rawTotal !== '')
+      ? Math.max(0, Number(rawTotal))
+      : Math.max(0, startLit - lit);
+
+    let daysElapsed = Number(oil.daysElapsed ?? 0);
+    if (!daysElapsed && startDate) {
+      const parts = String(startDate).split('.');
+      if (parts.length === 3) {
+        const startObj = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+        const diffDays = Math.round((Date.now() - startObj.getTime()) / 86400000);
+        if (diffDays > 0) daysElapsed = diffDays;
+      }
+    }
+
+    const rate = Math.max(1, Math.round(Number(oil.dailyRateLiters ?? (daysElapsed ? totalConsumed / daysElapsed : 74))));
     const reachWeeks = reserveLit > 0 ? (reserveLit / (rate * 7)) : 0;
 
-    // SVG-Tankhöhe dynamisch berechnen (y=18 ist 100%, y=136 ist 0%)
     const tankH = Math.round((pct / 100) * 118);
     const tankY = 136 - tankH;
     document.getElementById('tankFillRect').setAttribute('y', tankY);
@@ -244,28 +256,28 @@
     resEl.textContent = (reserveLit >= 0 ? '+' : '') + reserveLit.toLocaleString('de-DE') + ' L';
     resEl.className = 'stat-val ' + (reserveLit >= 0 ? 'green' : 'red');
 
+    document.getElementById('oStartInfo').textContent = 'Startstand: ' + startDate + ' (' + startPct + ' %)';
+    document.getElementById('oDaysInfo').textContent = daysElapsed ? daysElapsed + ' Tage' : '';
     document.getElementById('oDay').textContent = '~ ' + rate + ' L / Tag';
     document.getElementById('oWeek').textContent = '~ ' + (rate * 7) + ' L / Wo.';
+    document.getElementById('oTotal').textContent = totalConsumed.toLocaleString('de-DE') + ' L';
     document.getElementById('oReach').textContent = '~ ' + reachWeeks.toFixed(1).replace('.', ',') + ' Wo.';
-    document.getElementById('oStartInfo').textContent = oil.startDate ? 'Startstand: ' + oil.startDate + ' (' + (oil.startPercent ?? 55) + ' %)' : 'Startstand: –';
-    document.getElementById('oDaysInfo').textContent = oil.daysElapsed ? oil.daysElapsed + ' Tage' : '';
-    document.getElementById('oTotal').textContent = oil.totalConsumedLiters ? Number(oil.totalConsumedLiters).toLocaleString('de-DE') + ' L' : '–';
 
     const hist = Array.isArray(oil.history) ? oil.history : [];
     document.getElementById('oHist').innerHTML = hist.length
-      ? hist.map(h => '<div class="history-item">🛢️ <span>' + esc(h) + '</span></div>').join('')
+      ? hist.map(h => '<div class="history-item"><span style="display:flex;align-items:center;gap:8px;">🛢️ <span>' + esc(h) + '</span></span></div>').join('')
       : '<p class="empty-text">Keine Ablesungen eingetragen.</p>';
     document.getElementById('oNote').textContent = (d.kellerNote || '').trim() || 'Keine Notizen hinterlegt.';
 
-const faults = Array.isArray(d.faults) ? d.faults : [];
+    const faults = Array.isArray(d.faults) ? d.faults : [];
     const openFaults = faults.filter(f => f && !f.done).length;
     document.getElementById('faultBadge').textContent = openFaults + ' offen';
     document.getElementById('oFaults').innerHTML = faults.length
       ? '<div class="history-list" style="margin-bottom:0">' + faults.map(f => {
           const item = (typeof f === 'string') ? { text: f } : (f || {});
           const rawDate = item.date || item.createdAt || item.datum || d.exportedAt || '';
-          const dateLabel = rawDate ? '<span style="color:var(--muted);font-size:0.72rem;margin-left:auto;white-space:nowrap;">' + esc(rawDate) + '</span>' : '';
-          return '<div class="history-item">' + (item.done ? '✅ ' : '⚠️ ') + '<span>' + esc(item.text || item.title || '') + '</span>' + dateLabel + '</div>';
+          const dateLabel = rawDate ? '<span style="color:var(--muted);font-size:0.72rem;white-space:nowrap;">' + esc(rawDate) + '</span>' : '';
+          return '<div class="history-item"><span style="display:flex;align-items:center;gap:8px;">' + (item.done ? '✅ ' : '⚠️ ') + '<span>' + esc(item.text || item.title || '') + '</span></span>' + dateLabel + '</div>';
         }).join('') + '</div>'
       : '<p class="empty-text">Keine Störungen eingetragen.</p>';
 
@@ -273,7 +285,7 @@ const faults = Array.isArray(d.faults) ? d.faults : [];
     const openMaints = maints.filter(m => m && !m.done).length;
     document.getElementById('maintBadge').textContent = openMaints + ' offen';
     document.getElementById('oMaints').innerHTML = maints.length
-      ? '<div class="history-list" style="margin-bottom:0">' + maints.map(m => '<div class="history-item">' + (m.done ? '✅ ' : '🔧 ') + '<span>' + esc(m.text) + '</span></div>').join('') + '</div>'
+      ? '<div class="history-list" style="margin-bottom:0">' + maints.map(m => '<div class="history-item"><span style="display:flex;align-items:center;gap:8px;">' + (m.done ? '✅ ' : '🔧 ') + '<span>' + esc(m.text) + '</span></span></div>').join('') + '</div>'
       : '<p class="empty-text">Keine Wartungen eingetragen.</p>';
 
     if (d.exportedAt) {
