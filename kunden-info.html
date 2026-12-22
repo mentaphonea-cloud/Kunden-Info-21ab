@@ -3,1111 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1015" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Haus-Informationen" />
-  <title>Haus-Informationen – Hausmeister-Cockpit</title>
+  <title>Heizung – Kunden-Info</title>
   <style>
     :root {
-      --bg: #0d1015;
-      --surface: #151922;
-      --surface-2: #1c222e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --amber: #f59e0b;
+      --bg: #0c1017;
+      --card: #141a24;
+      --card-inner: #0e131b;
+      --border: #253042;
+      --text: #e6edf3;
+      --muted: #8b9bb4;
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
       --blue: #60a5fa;
-      --red: #ef4444;
-      --border: rgba(255, 255, 255, 0.13);
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --blue-bg: rgba(59, 130, 246, 0.15);
+      --blue-border: rgba(59, 130, 246, 0.4);
+      --yellow: #fbbf24;
+      --yellow-bg: rgba(245, 158, 11, 0.15);
+      --yellow-border: rgba(245, 158, 11, 0.35);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --red-border: rgba(239, 68, 68, 0.35);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100%;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      display: flex;
-      justify-content: center;
-      padding: calc(10px + var(--safe-top)) 10px calc(18px + var(--safe-bottom));
+      margin: 0; padding: 14px; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 440px;
-      min-height: calc(100vh - 28px - var(--safe-top) - var(--safe-bottom));
-      background: linear-gradient(180deg, #131720 0%, #0d1015 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 26px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px;
     }
-
-    header {
-      padding: 14px 16px;
-      background: linear-gradient(180deg, #191e29 0%, #12161e 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #041d15; font-weight: 800; display: grid; place-items: center; font-size: 1rem;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+    .header h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+    .header p { margin: 2px 0 0; font-size: 0.72rem; color: var(--muted); }
+    .btn-start {
+      background: #1d2534; border: 1px solid #303d54; color: #dbeafe;
+      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem;
+      font-weight: 600; text-decoration: none;
     }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #34d399, #059669);
-      color: #052e16;
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .back-btn {
-      background: #222836;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .back-btn:active {
-      transform: scale(0.98);
-    }
-
-    .view {
-      display: none;
-      padding: 16px;
-      flex: 1;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .view.active {
-      display: flex;
-    }
-
-    .home-intro {
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.4;
-      padding: 2px 2px;
-    }
-
-    .big-tiles {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 2px;
-    }
-
-    .big-tile {
-      width: 100%;
-      background: linear-gradient(160deg, #1f2634 0%, #141821 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px;
-      padding: 22px 18px;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .big-tile:active {
-      transform: scale(0.985);
-    }
-
-    .big-tile.treppe:hover {
-      border-color: rgba(16, 185, 129, 0.65);
-    }
-
-    .big-tile.heizung:hover {
-      border-color: rgba(245, 158, 11, 0.65);
-    }
-
-    .tile-emoji {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-size: 1.85rem;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .tile-text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .tile-text strong {
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-
-    .tile-text span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .tile-arrow {
-      font-size: 1.3rem;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .info-footer-note {
-      margin-top: auto;
-      padding-top: 10px;
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
     .card {
-      background: linear-gradient(175deg, #1c212c 0%, #131720 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px;
     }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+    .card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; margin-bottom: 12px;
     }
-
-    .card-head-title {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .card-head h3 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
+    .card-title { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 6px; }
+    .card-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
     .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      white-space: nowrap; border: 1px solid transparent;
     }
-
-    .badge-ok {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.35);
+    .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
+    .badge-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .tank-box {
+      background: var(--card-inner); border: 1px solid #202938;
+      border-radius: 14px; padding: 12px 10px 8px; margin-bottom: 10px;
     }
-
-    .badge-warn {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-      border: 1px solid rgba(251, 191, 36, 0.35);
+    .tank-box svg { width: 100%; height: auto; display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat {
+      background: var(--card-inner); border: 1px solid #202938;
+      border-radius: 12px; padding: 10px;
     }
-
-    .badge-alert {
-      background: rgba(239, 68, 68, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.4);
+    .stat-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.02rem; font-weight: 700; }
+    .yellow { color: var(--yellow); }
+    .blue { color: var(--blue); }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .info-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card-inner); border: 1px solid #202938;
+      border-radius: 10px; padding: 8px 11px; font-size: 0.76rem;
+      color: #cbd5e1; margin-bottom: 10px;
     }
-
-    .task-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .info-bar span:last-child { color: var(--muted); }
+    .empty-text { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 10px 0 4px; margin: 0; }
+    .history-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .history-item {
+      background: var(--card-inner); border: 1px solid #202938;
+      border-radius: 10px; padding: 9px 11px; font-size: 0.78rem;
+      display: flex; align-items: center; gap: 8px;
     }
-
-    .task-row {
-      background: #0e1219;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .notes-box {
+      background: var(--card-inner); border: 1px solid #202938;
+      border-radius: 10px; padding: 11px; font-size: 0.78rem; color: var(--muted);
     }
-
-    .task-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-    }
-
-    .state-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: inline-grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .state-dot.done {
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-    }
-
-    .state-dot.open {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    .task-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.3;
-      flex: 1;
-    }
-
-    .task-row.done .task-title {
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .task-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-left: 27px;
-    }
-
-    .chip {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: #171c26;
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .chip-objekt {
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.3);
-    }
-
-    .task-note {
-      margin-left: 27px;
-      background: rgba(239, 68, 68, 0.12);
-      border-left: 3px solid #f87171;
-      color: #fecaca;
-      font-size: 0.78rem;
-      padding: 6px 9px;
-      border-radius: 6px;
-      line-height: 1.35;
-      white-space: pre-line;
-    }
-
-    .tank-svg {
-      width: 100%;
-      height: 175px;
-      display: block;
-      border-radius: 12px;
-      background: #0c1017;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .kpi-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .kpi-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .kpi-box {
-      background: #0e1219;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 11px;
-      padding: 9px 10px;
-    }
-
-    .kpi-box small {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .kpi-box strong {
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .meta-line {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #0e1219;
-      border-radius: 10px;
-      padding: 8px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .simple-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 195px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .simple-row {
-      background: #0e1219;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      line-height: 1.35;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .simple-row.done span.item-txt {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .note-readonly {
-      background: #0e1219;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      white-space: pre-line;
-      min-height: 54px;
-      line-height: 1.4;
-    }
-
-    .range-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .range-tab {
-      background: #0e1219;
-      color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 6px 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .range-tab.active {
-      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
-      color: #fff;
-      border-color: rgba(147, 197, 253, 0.5);
-    }
-
-    .chart-wrap {
-      background: #0b0e14;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 11px;
-      padding: 8px;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 122px;
-      display: block;
-    }
-
-    .footnote {
-      font-size: 0.7rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .empty-msg {
-      color: var(--muted);
-      font-size: 0.82rem;
-      text-align: center;
-      padding: 14px 8px;
-    }
+    .footnote { font-size: 0.72rem; color: var(--muted); text-align: center; margin: 4px 0 0; }
   </style>
+  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":73.84615384615384,"lastReadingDate":"2026-12-22","lastReadingPercent":43,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880}],"history":["22.12.2026: Ablesung 43 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55 % (8.800 L von 16.000 L)"]},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"","exportedAt":"22.12.2026"};</script>
 </head>
 <body>
-  <div class="phone-frame">
-    <header>
-      <div class="brand">
-        <div class="brand-icon">HM</div>
+  <div class="wrap">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo">HM</div>
         <div>
-          <div class="brand-title" id="headerTitle">Haus-Informationen</div>
-          <div class="brand-sub" id="headerSub">Informationsanzeige</div>
+          <h1>Heizung</h1>
+          <p>Tankstand, Heizölverbrauch &amp; Wartung</p>
         </div>
       </div>
-      <button type="button" class="back-btn" id="homeBtn" style="display:none;" onclick="showView('home')">
-        ⬅️ Start
-      </button>
-    </header>
+      <a class="btn-start" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">← Start</a>
+    </div>
 
-    <!-- STARTSEITE -->
-    <main class="view active" id="view-home">
-      <p class="home-intro">
-        Aktuelle Informationen für Bewohner und Kunden – reine Leseansicht der hinterlegten Daten.
-      </p>
-
-      <div class="big-tiles">
-        <button type="button" class="big-tile treppe" onclick="showView('treppe')">
-          <div class="tile-emoji">🧹</div>
-          <div class="tile-text">
-            <strong>Treppenhausdienst</strong>
-            <span id="homeTreppeSummary">Reinigungs- &amp; Kontrollplan</span>
-          </div>
-          <div class="tile-arrow">›</div>
-        </button>
-
-        <button type="button" class="big-tile heizung" onclick="showView('heizung')">
-          <div class="tile-emoji">🛢️</div>
-          <div class="tile-text">
-            <strong>Heizung</strong>
-            <span id="homeHeizungSummary">Tankstand, Heizölverbrauch &amp; Wartung</span>
-          </div>
-          <div class="tile-arrow">›</div>
-        </button>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">🛢️ Erdheizöltank (16.000 L)</div>
+        <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
       </div>
-
-      <div class="info-footer-note">
-        Nur Informationsanzeige • Keine Bearbeitung auf diesem Gerät
-      </div>
-    </main>
-
-    <!-- TREPPENHAUSDIENST -->
-    <section class="view" id="view-treppe">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>🧹 Reinigungs- &amp; Kontrollplan</h3>
-          </div>
-          <span class="badge badge-warn" id="treppeBadge">0 offen</span>
-        </div>
-        <ul class="task-list" id="treppeTaskList"></ul>
-      </div>
-    </section>
-
-    <!-- HEIZUNG (ALLE FENSTER) -->
-    <section class="view" id="view-heizung">
-      <!-- 1. Erdheizöltank Füllstand -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>🛢️ Erdheizöltank (16.000 L)</h3>
-          </div>
-          <span class="badge badge-ok" id="oilStatusBadge">Ausreichend</span>
-        </div>
-
-        <svg class="tank-svg" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+      <div class="tank-box">
+        <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <clipPath id="mobileTankClip">
-              <rect x="24" y="24" width="320" height="136" rx="68" ry="68" />
+            <clipPath id="tankClip">
+              <rect x="28" y="18" width="260" height="118" rx="59" ry="59" />
             </clipPath>
-            <linearGradient id="mOilNormal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fbbf24" />
-              <stop offset="100%" stop-color="#92400e" />
-            </linearGradient>
-            <linearGradient id="mOilCrit" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#991b1b" />
+            <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="38%" stop-color="#d97706" />
+              <stop offset="40%" stop-color="#7f1d1d" />
               <stop offset="100%" stop-color="#450a0a" />
             </linearGradient>
           </defs>
-          <rect x="20" y="20" width="328" height="144" rx="72" ry="72" fill="#1e293b" stroke="#64748b" stroke-width="2.5" />
-          <g clip-path="url(#mobileTankClip)">
-            <rect x="24" y="24" width="320" height="136" fill="#0b0f17" />
-            <rect id="mSvgOilRect" x="24" y="98" width="320" height="62" fill="url(#mOilNormal)" />
-            <rect id="mSvgCritRect" x="24" y="126" width="320" height="34" fill="url(#mOilCrit)" />
-            <line x1="24" y1="126" x2="344" y2="126" stroke="#f87171" stroke-width="1.8" stroke-dasharray="6 4" />
+          <rect x="24" y="14" width="268" height="126" rx="63" ry="63" fill="#0b0f16" stroke="#334155" stroke-width="2.5" />
+          <g clip-path="url(#tankClip)">
+            <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
+            <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
+            <line x1="28" y1="106.5" x2="288" y2="106.5" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4" />
           </g>
-          <text id="mSvgPct" x="184" y="88" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="800">45 %</text>
-          <text id="mSvgLiters" x="184" y="110" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">7.200 / 16.000 L</text>
-          <text x="356" y="32" fill="#cbd5e1" font-size="10" font-weight="700">100%</text>
-          <text x="356" y="96" fill="#94a3b8" font-size="10">50%</text>
-          <text x="356" y="129" fill="#f87171" font-size="10" font-weight="700">25% !</text>
-          <text x="356" y="160" fill="#cbd5e1" font-size="10" font-weight="700">0%</text>
+          <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
+          <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
+          <text x="305" y="24" fill="#94a3b8" font-size="9.5" font-weight="600">100%</text>
+          <text x="305" y="79" fill="#94a3b8" font-size="9.5" font-weight="600">50%</text>
+          <text x="305" y="109" fill="#f87171" font-size="9.5" font-weight="700">25% !</text>
+          <text x="305" y="138" fill="#94a3b8" font-size="9.5" font-weight="600">0%</text>
         </svg>
-
-        <div class="kpi-grid-3">
-          <div class="kpi-box"><small>Füllstand</small><strong id="mOilPct" style="color:#fbbf24;">45 %</strong></div>
-          <div class="kpi-box"><small>Inhalt</small><strong id="mOilLiters" style="color:#6ee7b7;">7.200 L</strong></div>
-          <div class="kpi-box"><small>Bis 25 %</small><strong id="mOilToCrit" style="color:#6ee7b7;">+3.200 L</strong></div>
-        </div>
       </div>
-
-      <!-- 2. Heizölverbrauch -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>📊 Heizölverbrauch</h3>
-            <span class="card-sub">Errechnete Werte</span>
-          </div>
-          <span class="badge badge-ok">Berechnet</span>
-        </div>
-        <div class="meta-line">
-          <span id="mBasisText">Startstand: 26.11.2026 (55 %)</span>
-          <span id="mElapsedText">20 Tage</span>
-        </div>
-        <div class="kpi-grid-2">
-          <div class="kpi-box"><small>Tagesverbrauch</small><strong id="mDailyL" style="color:#34d399;">~ 80 L / Tag</strong></div>
-          <div class="kpi-box"><small>Wochenverbrauch</small><strong id="mWeeklyL" style="color:#60a5fa;">~ 560 L / Wo.</strong></div>
-          <div class="kpi-box"><small>Gesamtverbrauch</small><strong id="mUsedL">1.600 L</strong></div>
-          <div class="kpi-box"><small>Reichweite bis 25 %</small><strong id="mReachCrit" style="color:#fbbf24;">~ 5,7 Wo.</strong></div>
-        </div>
+      <div class="grid-3">
+        <div class="stat"><div class="stat-label">Füllstand</div><div class="stat-val yellow" id="oPct">–</div></div>
+        <div class="stat"><div class="stat-label">Inhalt</div><div class="stat-val green" id="oLit">–</div></div>
+        <div class="stat"><div class="stat-label">Bis 25 %</div><div class="stat-val green" id="oRes">–</div></div>
       </div>
+    </div>
 
-      <!-- 3. Störungen & Reparaturen -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>🛠️ Störungen &amp; Reparaturen</h3>
-          </div>
-          <span class="badge badge-alert" id="mFaultBadge">0 offen</span>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">📊 Heizölverbrauch</div>
+          <div class="card-sub">Errechnete Werte</div>
         </div>
-        <ul class="simple-list" id="mFaultList"></ul>
+        <span class="badge badge-green">Berechnet</span>
       </div>
+      <div class="info-bar">
+        <span id="oStartInfo">Startstand: –</span>
+        <span id="oDaysInfo">–</span>
+      </div>
+      <div class="grid-2">
+        <div class="stat"><div class="stat-label">Tagesverbrauch</div><div class="stat-val green" id="oDay">–</div></div>
+        <div class="stat"><div class="stat-label">Wochenverbrauch</div><div class="stat-val blue" id="oWeek">–</div></div>
+        <div class="stat"><div class="stat-label">Gesamtverbrauch</div><div class="stat-val" id="oTotal">–</div></div>
+        <div class="stat"><div class="stat-label">Reichweite bis 25 %</div><div class="stat-val yellow" id="oReach">–</div></div>
+      </div>
+    </div>
 
-      <!-- 4. Anstehende Wartungen -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>🔧 Anstehende Wartungen</h3>
-          </div>
-          <span class="badge badge-warn" id="mMaintBadge">0 offen</span>
-        </div>
-        <ul class="simple-list" id="mMaintList"></ul>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">🛠️ Störungen &amp; Reparaturen</div>
+        <span class="badge badge-red" id="faultBadge">0 offen</span>
       </div>
+      <div id="oFaults"><p class="empty-text">Keine Störungen eingetragen.</p></div>
+    </div>
 
-      <!-- 5. Heizölpreisverlauf -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>📈 Heizölpreisverlauf</h3>
-          </div>
-          <span class="badge badge-ok" id="mPriceBadge">Heute</span>
-        </div>
-        <div class="range-tabs">
-          <button type="button" class="range-tab active" data-r="today" onclick="setMobileRange('today')">Heute</button>
-          <button type="button" class="range-tab" data-r="3m" onclick="setMobileRange('3m')">3 Mon.</button>
-          <button type="button" class="range-tab" data-r="6m" onclick="setMobileRange('6m')">6 Mon.</button>
-          <button type="button" class="range-tab" data-r="12m" onclick="setMobileRange('12m')">12 Mon.</button>
-        </div>
-        <div class="kpi-grid-2">
-          <div class="kpi-box"><small id="mPriceAvgLbl">Ø Preis (100 L)</small><strong id="mPriceAvgVal" style="color:#fbbf24;">145,54 €</strong></div>
-          <div class="kpi-box"><small id="mPriceSpanLbl">Spanne</small><strong id="mPriceSpanVal" style="color:#60a5fa;">142,67 – 148,25 €</strong></div>
-        </div>
-        <div class="chart-wrap">
-          <svg class="chart-svg" id="mPriceSvg" viewBox="0 0 340 115" xmlns="http://www.w3.org/2000/svg">
-            <line x1="34" y1="16" x2="332" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-            <line x1="34" y1="54" x2="332" y2="54" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-            <line x1="34" y1="92" x2="332" y2="92" stroke="rgba(255,255,255,0.14)" />
-            <text id="mYMax" x="29" y="19" text-anchor="end" fill="#94a3b8" font-size="8.5">180 €</text>
-            <text id="mYMid" x="29" y="57" text-anchor="end" fill="#94a3b8" font-size="8.5">155 €</text>
-            <text id="mYMin" x="29" y="95" text-anchor="end" fill="#94a3b8" font-size="8.5">130 €</text>
-            <polyline id="mPriceLine" points="" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <g id="mPriceDots"></g>
-            <g id="mPriceLabels"></g>
-          </svg>
-        </div>
-        <p class="footnote" id="mPriceNote"></p>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">🔧 Anstehende Wartungen</div>
+        <span class="badge badge-yellow" id="maintBadge">0 offen</span>
       </div>
+      <div id="oMaints"><p class="empty-text">Keine Wartungen eingetragen.</p></div>
+    </div>
 
-      <!-- 6. Ablesehistorie & Keller-Notizen -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">
-            <h3>📜 Ablesehistorie</h3>
-          </div>
-          <span class="badge badge-warn">Verlauf</span>
-        </div>
-        <ul class="simple-list" id="mOilHistory"></ul>
-        <div class="card-head" style="margin-top:4px;">
-          <div class="card-head-title">
-            <h3>📝 Notizen Heizungskeller</h3>
-          </div>
-        </div>
-        <div class="note-readonly" id="mKellerNote">Keine Notizen hinterlegt.</div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">📜 Ablesehistorie</div>
+        <span class="badge badge-yellow">Verlauf</span>
       </div>
-    </section>
+      <div class="history-list" id="oHist"></div>
+      <div class="card-top" style="margin-bottom:8px;">
+        <div class="card-title">📝 Notizen Heizungskeller</div>
+      </div>
+      <div class="notes-box" id="oNote">Keine Notizen hinterlegt.</div>
+    </div>
+
+    <p class="footnote" id="metaStand"></p>
   </div>
 
   <script>
-    const OIL_CAP = 16000;
-    const CRIT_PCT = 25;
-    const MS_DAY = 1000 * 60 * 60 * 24;
-    let mPriceRange = 'today';
+    const d = window.HM_EMBEDDED_DATA || {};
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-    function safeReadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw === null || raw === undefined) return fallback;
-        return JSON.parse(raw);
-      } catch (_) {
-        return fallback;
-      }
+    const oil = d.oil || { lastReadingPercent: 43, dailyRateLiters: 74, history: [] };
+    const pct = Math.max(0, Math.min(100, Number(oil.lastReadingPercent ?? 43)));
+    const lit = Math.round((pct / 100) * 16000);
+    const reserveLit = lit - 4000;
+    const rate = Math.max(1, Math.round(Number(oil.dailyRateLiters ?? 74)));
+    const reachWeeks = reserveLit > 0 ? (reserveLit / (rate * 7)) : 0;
+
+    // SVG-Tankhöhe dynamisch berechnen (y=18 ist 100%, y=136 ist 0%)
+    const tankH = Math.round((pct / 100) * 118);
+    const tankY = 136 - tankH;
+    document.getElementById('tankFillRect').setAttribute('y', tankY);
+    document.getElementById('tankFillRect').setAttribute('height', tankH);
+    document.getElementById('tankFillLine').setAttribute('y1', tankY);
+    document.getElementById('tankFillLine').setAttribute('y2', tankY);
+    document.getElementById('tankSvgPct').textContent = pct + ' %';
+    document.getElementById('tankSvgLit').textContent = lit.toLocaleString('de-DE') + ' / 16.000 L';
+
+    const statusBadge = document.getElementById('tankStatusBadge');
+    if (pct <= 25) {
+      statusBadge.textContent = 'Kritisch';
+      statusBadge.className = 'badge badge-red';
+    } else if (pct <= 35) {
+      statusBadge.textContent = 'Niedrig';
+      statusBadge.className = 'badge badge-yellow';
     }
 
-    function safeReadText(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw !== null ? raw : fallback;
-      } catch (_) {
-        return fallback;
-      }
-    }
+    document.getElementById('oPct').textContent = pct + ' %';
+    document.getElementById('oLit').textContent = lit.toLocaleString('de-DE') + ' L';
+    const resEl = document.getElementById('oRes');
+    resEl.textContent = (reserveLit >= 0 ? '+' : '') + reserveLit.toLocaleString('de-DE') + ' L';
+    resEl.className = 'stat-val ' + (reserveLit >= 0 ? 'green' : 'red');
 
-    const PRICE_DATA = {
-      today: {
-        badge: 'Heute',
-        avgLbl: 'Ø Tagespreis (100 L)',
-        avg: '145,54 €',
-        spanLbl: 'Spanne heute',
-        span: '142,67 – 148,25 €',
-        note: 'Kreis Burgdorf / Region Hannover, 3.000 L inkl. MwSt.',
-        pts: [
-          { l: '06:00', v: 146.10 },
-          { l: '09:00', v: 145.87 },
-          { l: '12:00', v: 145.54 },
-          { l: '15:00', v: 145.27 },
-          { l: 'Jetzt', v: 145.54 }
-        ]
-      },
-      '3m': {
-        badge: '3 Mon.',
-        avgLbl: 'Ø 3 Mon. (100 L)',
-        avg: '164,20 €',
-        spanLbl: '3-Mon.-Spanne',
-        span: '143,63 – 179,54 €',
-        note: 'Verlauf Sep.–Dez. 2026 im Raum Burgdorf / Hannover.',
-        pts: [
-          { l: 'Sep', v: 179.54 },
-          { l: 'Okt', v: 175.23 },
-          { l: 'Nov', v: 163.84 },
-          { l: 'Anf. Dez', v: 151.40 },
-          { l: 'Aktuell', v: 145.54 }
-        ]
-      },
-      '6m': {
-        badge: '6 Mon.',
-        avgLbl: 'Ø 6 Mon. (100 L)',
-        avg: '144,80 €',
-        spanLbl: '6-Mon.-Spanne',
-        span: '116,50 – 179,54 €',
-        note: 'Halbjahresverlauf Jun.–Dez. 2026 (Heizöl EL, 3.000 L).',
-        pts: [
-          { l: 'Jun', v: 116.50 },
-          { l: 'Aug', v: 128.90 },
-          { l: 'Okt', v: 175.23 },
-          { l: 'Nov', v: 163.84 },
-          { l: 'Dez', v: 145.54 }
-        ]
-      },
-      '12m': {
-        badge: '12 Mon.',
-        avgLbl: 'Ø 12 Mon. (100 L)',
-        avg: '125,85 €',
-        spanLbl: '12-Mon.-Spanne',
-        span: '88,30 – 179,54 €',
-        note: 'Jahresverlauf Dez. 2025 bis Dez. 2026.',
-        pts: [
-          { l: 'Dez 25', v: 89.26 },
-          { l: 'Jan 26', v: 88.30 },
-          { l: 'Jun 26', v: 116.50 },
-          { l: 'Sep 26', v: 179.54 },
-          { l: 'Dez 26', v: 145.54 }
-        ]
-      }
-    };
+    document.getElementById('oDay').textContent = '~ ' + rate + ' L / Tag';
+    document.getElementById('oWeek').textContent = '~ ' + (rate * 7) + ' L / Wo.';
+    document.getElementById('oReach').textContent = '~ ' + reachWeeks.toFixed(1).replace('.', ',') + ' Wo.';
+    document.getElementById('oStartInfo').textContent = oil.startDate ? 'Startstand: ' + oil.startDate + ' (' + (oil.startPercent ?? 55) + ' %)' : 'Startstand: –';
+    document.getElementById('oDaysInfo').textContent = oil.daysElapsed ? oil.daysElapsed + ' Tage' : '';
+    document.getElementById('oTotal').textContent = oil.totalConsumedLiters ? Number(oil.totalConsumedLiters).toLocaleString('de-DE') + ' L' : '–';
 
-    function todayISO() {
-      const n = new Date();
-      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
-    }
+    const hist = Array.isArray(oil.history) ? oil.history : [];
+    document.getElementById('oHist').innerHTML = hist.length
+      ? hist.map(h => '<div class="history-item">🛢️ <span>' + esc(h) + '</span></div>').join('')
+      : '<p class="empty-text">Keine Ablesungen eingetragen.</p>';
+    document.getElementById('oNote').textContent = (d.kellerNote || '').trim() || 'Keine Notizen hinterlegt.';
 
-    function parseISO(s) {
-      if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
-      const [y, m, d] = s.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
+const faults = Array.isArray(d.faults) ? d.faults : [];
+    const openFaults = faults.filter(f => f && !f.done).length;
+    document.getElementById('faultBadge').textContent = openFaults + ' offen';
+    document.getElementById('oFaults').innerHTML = faults.length
+      ? '<div class="history-list" style="margin-bottom:0">' + faults.map(f => {
+          const item = (typeof f === 'string') ? { text: f } : (f || {});
+          const rawDate = item.date || item.createdAt || item.datum || d.exportedAt || '';
+          const dateLabel = rawDate ? '<span style="color:var(--muted);font-size:0.72rem;margin-left:auto;white-space:nowrap;">' + esc(rawDate) + '</span>' : '';
+          return '<div class="history-item">' + (item.done ? '✅ ' : '⚠️ ') + '<span>' + esc(item.text || item.title || '') + '</span>' + dateLabel + '</div>';
+        }).join('') + '</div>'
+      : '<p class="empty-text">Keine Störungen eingetragen.</p>';
 
-    function daysBetween(a, b) {
-      const da = parseISO(a);
-      const db = parseISO(b);
-      if (!da || !db) return 0;
-      return Math.max(0, Math.round((db - da) / MS_DAY));
-    }
+    const maints = Array.isArray(d.maints) ? d.maints : [];
+    const openMaints = maints.filter(m => m && !m.done).length;
+    document.getElementById('maintBadge').textContent = openMaints + ' offen';
+    document.getElementById('oMaints').innerHTML = maints.length
+      ? '<div class="history-list" style="margin-bottom:0">' + maints.map(m => '<div class="history-item">' + (m.done ? '✅ ' : '🔧 ') + '<span>' + esc(m.text) + '</span></div>').join('') + '</div>'
+      : '<p class="empty-text">Keine Wartungen eingetragen.</p>';
 
-    function fmtDate(iso) {
-      if (!iso) return '';
-      const p = iso.split('-');
-      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
-    }
-
-    function esc(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function showView(name) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById('view-' + name);
-      if (target) target.classList.add('active');
-
-      const homeBtn = document.getElementById('homeBtn');
-      const titleEl = document.getElementById('headerTitle');
-      const subEl = document.getElementById('headerSub');
-
-      if (name === 'home') {
-        homeBtn.style.display = 'none';
-        titleEl.textContent = 'Haus-Informationen';
-        subEl.textContent = 'Informationsanzeige';
-      } else if (name === 'treppe') {
-        homeBtn.style.display = 'inline-flex';
-        titleEl.textContent = 'Treppenhausdienst';
-        subEl.textContent = 'Reinigungs- & Kontrollplan';
-      } else {
-        homeBtn.style.display = 'inline-flex';
-        titleEl.textContent = 'Heizung';
-        subEl.textContent = 'Tankstand, Heizölverbrauch & Wartung';
-      }
-      window.scrollTo(0, 0);
-    }
-
-    function renderTreppe() {
-      const defaultTasks = [
-        { text: 'Eingangstür & Glaselemente reinigen', done: false, date: '', objekt: '', note: '' },
-        { text: 'Stufen EG bis 2. OG fegen und wischen', done: false, date: '', objekt: '', note: '' },
-        { text: 'Handläufe, Briefkästen & Klingelanlage abwischen', done: false, date: '', objekt: '', note: '' },
-        { text: 'Beleuchtung & Bewegungsmelder prüfen', done: false, date: '', objekt: '', note: '' }
-      ];
-      const rawItems = safeReadStorage('hm_list_treppenhaus_v5', null);
-      const items = Array.isArray(rawItems) ? rawItems : defaultTasks;
-
-      const openCount = items.filter(i => i && !i.done).length;
-      const badge = document.getElementById('treppeBadge');
-      badge.textContent = `${openCount} offen`;
-      badge.className = 'badge ' + (openCount === 0 ? 'badge-ok' : 'badge-warn');
-
-      document.getElementById('homeTreppeSummary').textContent =
-        `${items.length} Einträge • ${openCount} offen`;
-
-      const ul = document.getElementById('treppeTaskList');
-      ul.innerHTML = '';
-      if (items.length === 0) {
-        ul.innerHTML = '<li class="empty-msg">Keine Einträge vorhanden.</li>';
-        return;
-      }
-
-      items.forEach(it => {
-        if (!it) return;
-        const li = document.createElement('li');
-        li.className = 'task-row' + (it.done ? ' done' : '');
-        const dStr = fmtDate(it.date);
-        const noteStr = (it.note || '').trim();
-
-        li.innerHTML = `
-          <div class="task-top">
-            <span class="state-dot ${it.done ? 'done' : 'open'}">${it.done ? '✓' : '•'}</span>
-            <span class="task-title">${esc(it.text)}</span>
-          </div>
-          ${(dStr || it.objekt) ? `
-            <div class="task-meta">
-              ${dStr ? `<span class="chip">📅 ${esc(dStr)}</span>` : ''}
-              ${it.objekt ? `<span class="chip chip-objekt">${esc(it.objekt)}</span>` : ''}
-            </div>
-          ` : ''}
-          ${noteStr ? `<div class="task-note">${esc(noteStr)}</div>` : ''}
-        `;
-        ul.appendChild(li);
-      });
-    }
-
-    function getOilState() {
-      const fallback = {
-        dailyRateLiters: 80,
-        lastReadingDate: '2026-12-16',
-        lastReadingPercent: 45,
-        readings: [
-          { date: '2026-11-26', percent: 55, liters: 8800 },
-          { date: '2026-12-16', percent: 45, liters: 7200 }
-        ],
-        history: [
-          '16.12.2026: Ablesung 45 % (7.200 L von 16.000 L)',
-          '26.11.2026: Startstand 55 % (8.800 L von 16.000 L)'
-        ]
-      };
-      const parsed = safeReadStorage('hm_oil_16k_v4', null);
-      if (parsed && Array.isArray(parsed.readings) && parsed.readings.length > 0) {
-        return parsed;
-      }
-      return fallback;
-    }
-
-    function renderHeizung() {
-      const oil = getOilState();
-      const today = todayISO();
-      const sorted = [...oil.readings].sort((a, b) => a.date.localeCompare(b.date));
-      const startR = sorted[0] || { date: '2026-11-26', percent: 55, liters: 8800 };
-
-      const baseDate = oil.lastReadingDate || startR.date;
-      const baseLiters = Math.round(((Number(oil.lastReadingPercent) || 0) / 100) * OIL_CAP);
-      const rate = Math.max(0, Number(oil.dailyRateLiters) || 0);
-      const daysSinceLast = daysBetween(baseDate, today);
-      const curLiters = Math.max(0, Math.min(OIL_CAP, Math.round(baseLiters - daysSinceLast * rate)));
-      const curPct = Math.round((curLiters / OIL_CAP) * 100);
-
-      const critLiters = Math.round((CRIT_PCT / 100) * OIL_CAP);
-      const toCrit = curLiters - critLiters;
-      const isCrit = curPct <= CRIT_PCT;
-
-      const oilH = (curPct / 100) * 136;
-      const oilY = 160 - oilH;
-      const critY = 24 + (1 - CRIT_PCT / 100) * 136;
-
-      document.getElementById('mSvgOilRect').setAttribute('y', oilY.toFixed(1));
-      document.getElementById('mSvgOilRect').setAttribute('height', oilH.toFixed(1));
-
-      const critRect = document.getElementById('mSvgCritRect');
-      if (curPct > 0) {
-        const rTop = Math.max(oilY, critY);
-        const rH = Math.max(0, 160 - rTop);
-        critRect.setAttribute('y', rTop.toFixed(1));
-        critRect.setAttribute('height', rH.toFixed(1));
-        critRect.style.opacity = rH > 0 ? '1' : '0';
-      } else {
-        critRect.setAttribute('height', '0');
-        critRect.style.opacity = '0';
-      }
-
-      document.getElementById('mSvgPct').textContent = `${curPct} %`;
-      document.getElementById('mSvgLiters').textContent = `${curLiters.toLocaleString('de-DE')} / 16.000 L`;
-      document.getElementById('mOilPct').textContent = `${curPct} %`;
-      document.getElementById('mOilPct').style.color = isCrit ? '#f87171' : '#fbbf24';
-      document.getElementById('mOilLiters').textContent = `${curLiters.toLocaleString('de-DE')} L`;
-
-      const toCritEl = document.getElementById('mOilToCrit');
-      toCritEl.textContent = `${toCrit > 0 ? '+' : ''}${toCrit.toLocaleString('de-DE')} L`;
-      toCritEl.style.color = toCrit > 0 ? '#6ee7b7' : '#f87171';
-
-      const statusBadge = document.getElementById('oilStatusBadge');
-      if (isCrit) {
-        statusBadge.className = 'badge badge-alert';
-        statusBadge.textContent = '⚠️ Kritisch';
-      } else if (curPct <= 35) {
-        statusBadge.className = 'badge badge-warn';
-        statusBadge.textContent = 'Niedrig';
-      } else {
-        statusBadge.className = 'badge badge-ok';
-        statusBadge.textContent = 'Ausreichend';
-      }
-
-      const elapsedStart = daysBetween(startR.date, today);
-      const usedL = Math.max(0, Math.round(startR.liters) - curLiters);
-      document.getElementById('mBasisText').textContent = `Startstand: ${fmtDate(startR.date)} (${Math.round(startR.percent)} %)`;
-      document.getElementById('mElapsedText').textContent = `${elapsedStart} Tage`;
-      document.getElementById('mDailyL').textContent = `~ ${Math.round(rate).toLocaleString('de-DE')} L / Tag`;
-      document.getElementById('mWeeklyL').textContent = `~ ${Math.round(rate * 7).toLocaleString('de-DE')} L / Wo.`;
-      document.getElementById('mUsedL').textContent = `${usedL.toLocaleString('de-DE')} L`;
-
-      if (rate > 0) {
-        const wCrit = Math.max(0, curLiters - critLiters) / rate / 7;
-        document.getElementById('mReachCrit').textContent =
-          curLiters <= critLiters ? 'Meldebestand!' : `~ ${wCrit.toFixed(1).replace('.', ',')} Wo.`;
-      } else {
-        document.getElementById('mReachCrit').textContent = '–';
-      }
-
-      document.getElementById('homeHeizungSummary').textContent =
-        `${curPct} % (${curLiters.toLocaleString('de-DE')} L) • ~${Math.round(rate)} L/Tag`;
-
-      const histList = document.getElementById('mOilHistory');
-      const historyItems = Array.isArray(oil.history) ? oil.history : [];
-      histList.innerHTML = historyItems.length
-        ? historyItems.map(h => `<li class="simple-row"><span class="item-txt">🛢️ ${esc(h)}</span></li>`).join('')
-        : '<li class="empty-msg">Keine Ablesungen vorhanden.</li>';
-
-      const kellerNote = (safeReadText('hm_note_heizoel', '') || '').trim();
-      document.getElementById('mKellerNote').textContent = kellerNote || 'Keine Notizen hinterlegt.';
-
-      renderReadonlyList('hm_oil_faults', 'mFaultList', 'mFaultBadge', 'Keine Störungen eingetragen.');
-      renderReadonlyList('hm_oil_maints', 'mMaintList', 'mMaintBadge', 'Keine Wartungen eingetragen.');
-      renderMobilePriceChart();
-    }
-
-    function renderReadonlyList(storageKey, listId, badgeId, emptyText) {
-      const raw = safeReadStorage(storageKey, []);
-      const items = Array.isArray(raw) ? raw : [];
-      const openCount = items.filter(i => i && !i.done).length;
-      document.getElementById(badgeId).textContent = `${openCount} offen`;
-
-      const ul = document.getElementById(listId);
-      ul.innerHTML = '';
-      if (items.length === 0) {
-        ul.innerHTML = `<li class="empty-msg">${esc(emptyText)}</li>`;
-        return;
-      }
-
-      items.forEach(it => {
-        if (!it) return;
-        const dStr = fmtDate(it.date);
-        const li = document.createElement('li');
-        li.className = 'simple-row' + (it.done ? ' done' : '');
-        li.innerHTML = `
-          <span class="item-txt">${it.done ? '✓ ' : '• '}${esc(it.text)}</span>
-          ${dStr ? `<span class="chip">${esc(dStr)}</span>` : ''}
-        `;
-        ul.appendChild(li);
-      });
-    }
-
-    function setMobileRange(r) {
-      if (!PRICE_DATA[r]) return;
-      mPriceRange = r;
-      document.querySelectorAll('.range-tab').forEach(b => b.classList.toggle('active', b.dataset.r === r));
-      renderMobilePriceChart();
-    }
-
-    function renderMobilePriceChart() {
-      const cfg = PRICE_DATA[mPriceRange] || PRICE_DATA.today;
-      document.getElementById('mPriceBadge').textContent = cfg.badge;
-      document.getElementById('mPriceAvgLbl').textContent = cfg.avgLbl;
-      document.getElementById('mPriceAvgVal').textContent = cfg.avg;
-      document.getElementById('mPriceSpanLbl').textContent = cfg.spanLbl;
-      document.getElementById('mPriceSpanVal').textContent = cfg.span;
-      document.getElementById('mPriceNote').textContent = cfg.note;
-
-      const vals = cfg.pts.map(p => p.v);
-      const pad = Math.max(2, (Math.max(...vals) - Math.min(...vals)) * 0.18);
-      const yMin = Math.floor((Math.min(...vals) - pad) / 5) * 5;
-      const yMax = Math.ceil((Math.max(...vals) + pad) / 5) * 5;
-      const yMid = Math.round((yMin + yMax) / 2);
-
-      document.getElementById('mYMax').textContent = `${yMax} €`;
-      document.getElementById('mYMid').textContent = `${yMid} €`;
-      document.getElementById('mYMin').textContent = `${yMin} €`;
-
-      const left = 38;
-      const right = 330;
-      const top = 16;
-      const bottom = 92;
-      const span = Math.max(1, yMax - yMin);
-
-      const coords = cfg.pts.map((pt, idx) => {
-        const x = cfg.pts.length === 1 ? (left + right) / 2 : left + (idx / (cfg.pts.length - 1)) * (right - left);
-        const y = bottom - ((pt.v - yMin) / span) * (bottom - top);
-        return { x, y, l: pt.l, v: pt.v };
-      });
-
-      document.getElementById('mPriceLine').setAttribute('points', coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' '));
-      document.getElementById('mPriceDots').innerHTML = coords.map(c => `
-        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.4" />
-      `).join('');
-      document.getElementById('mPriceLabels').innerHTML = coords.map(c => `
-        <text x="${c.x.toFixed(1)}" y="108" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="600">${esc(c.l)}</text>
-      `).join('');
-    }
-
-    function initApp() {
-      renderTreppe();
-      renderHeizung();
-    }
-
-    window.addEventListener('storage', initApp);
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
+    if (d.exportedAt) {
+      document.getElementById('metaStand').textContent = 'Stand Export: ' + d.exportedAt + ' • Nur Informationsanzeige';
     }
   </script>
 </body>
