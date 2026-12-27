@@ -103,7 +103,7 @@
     }
     .footnote { font-size: 0.72rem; color: var(--muted); text-align: center; margin: 4px 0 0; }
   </style>
-  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":69.33333333333333,"lastReadingDate":"2026-12-26","lastReadingPercent":42,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720}],"history":["26.12.2026: Ablesung 42 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55 % (8.800 L von 16.000 L)"]},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"","exportedAt":"26.12.2026"};</script>
+  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":69.33333333333333,"lastReadingDate":"2026-12-26","lastReadingPercent":42,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720}],"history":["26.12.2026: Ablesung 42 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55 % (8.800 L von 16.000 L)"]},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"","exportedAt":"27.12.2026"};</script>
 </head>
 <body>
   <div class="wrap">
@@ -210,14 +210,63 @@
 
   <script>
     const d = window.HM_EMBEDDED_DATA || {};
-    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    const CAPACITY = 16000;
+    const CRITICAL_PCT = 25;
+    const CRITICAL_LITERS = 4000;
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
-    const oil = d.oil || { lastReadingPercent: 43, dailyRateLiters: 74, history: [] };
-    const pct = Math.max(0, Math.min(100, Number(oil.lastReadingPercent ?? 43)));
-    const lit = Math.round((pct / 100) * 16000);
-    const reserveLit = lit - 4000;
-    const rate = Math.max(1, Math.round(Number(oil.dailyRateLiters ?? 74)));
-    const reachWeeks = reserveLit > 0 ? (reserveLit / (rate * 7)) : 0;
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function parseIso(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+      const parts = isoStr.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+    function diffDays(startIso, endIso) {
+      const s = parseIso(startIso);
+      const e = parseIso(endIso);
+      if (!s || !e) return 0;
+      return Math.max(0, Math.round((e - s) / MS_PER_DAY));
+    }
+    function formatDeDate(isoStr) {
+      if (!isoStr) return '';
+      const p = isoStr.split('-');
+      return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : isoStr;
+    }
+
+    const oil = d.oil || {
+      dailyRateLiters: 80,
+      lastReadingDate: '2026-12-16',
+      lastReadingPercent: 45,
+      readings: [
+        { date: '2026-11-26', percent: 55, liters: 8800 },
+        { date: '2026-12-16', percent: 45, liters: 7200 }
+      ],
+      history: []
+    };
+
+    const now = new Date();
+    const todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+    const sortedReadings = Array.isArray(oil.readings) && oil.readings.length > 0
+      ? [...oil.readings].sort((a, b) => a.date.localeCompare(b.date))
+      : [{ date: '2026-11-26', percent: 55, liters: 8800 }];
+
+    const startReading = sortedReadings[0];
+    const startLiters = Math.round(Number(startReading.liters) || 8800);
+    const startPct = Math.round(Number(startReading.percent) || 55);
+
+    const rate = Math.max(0, Number(oil.dailyRateLiters) || 0);
+    const baseDate = oil.lastReadingDate || startReading.date;
+    const baseLiters = Math.round(((Number(oil.lastReadingPercent) || 0) / 100) * CAPACITY);
+    const daysSinceLastReading = diffDays(baseDate, todayIso);
+
+    const lit = Math.max(0, Math.min(CAPACITY, Math.round(baseLiters - daysSinceLastReading * rate)));
+    const pct = Math.round((lit / CAPACITY) * 100);
+    const reserveLit = lit - CRITICAL_LITERS;
+
+    const elapsedDays = diffDays(startReading.date, todayIso);
+    const totalUsedLiters = Math.max(0, startLiters - lit);
+    const totalUsedPct = Math.max(0, startPct - pct);
 
     // SVG-Tankhöhe dynamisch berechnen (y=18 ist 100%, y=136 ist 0%)
     const tankH = Math.round((pct / 100) * 118);
@@ -230,7 +279,7 @@
     document.getElementById('tankSvgLit').textContent = lit.toLocaleString('de-DE') + ' / 16.000 L';
 
     const statusBadge = document.getElementById('tankStatusBadge');
-    if (pct <= 25) {
+    if (pct <= CRITICAL_PCT) {
       statusBadge.textContent = 'Kritisch';
       statusBadge.className = 'badge badge-red';
     } else if (pct <= 35) {
@@ -244,12 +293,26 @@
     resEl.textContent = (reserveLit >= 0 ? '+' : '') + reserveLit.toLocaleString('de-DE') + ' L';
     resEl.className = 'stat-val ' + (reserveLit >= 0 ? 'green' : 'red');
 
-    document.getElementById('oDay').textContent = '~ ' + rate + ' L / Tag';
-    document.getElementById('oWeek').textContent = '~ ' + (rate * 7) + ' L / Wo.';
-    document.getElementById('oReach').textContent = '~ ' + reachWeeks.toFixed(1).replace('.', ',') + ' Wo.';
-    document.getElementById('oStartInfo').textContent = oil.startDate ? 'Startstand: ' + oil.startDate + ' (' + (oil.startPercent ?? 55) + ' %)' : 'Startstand: –';
-    document.getElementById('oDaysInfo').textContent = oil.daysElapsed ? oil.daysElapsed + ' Tage' : '';
-    document.getElementById('oTotal').textContent = oil.totalConsumedLiters ? Number(oil.totalConsumedLiters).toLocaleString('de-DE') + ' L' : '–';
+    document.getElementById('oStartInfo').textContent = 'Startstand: ' + formatDeDate(startReading.date) + ' (' + startPct + ' % / ' + startLiters.toLocaleString('de-DE') + ' L)';
+    document.getElementById('oDaysInfo').textContent = elapsedDays + (elapsedDays === 1 ? ' Tag' : ' Tage');
+    document.getElementById('oDay').textContent = '~ ' + Math.round(rate).toLocaleString('de-DE') + ' L / Tag';
+    document.getElementById('oWeek').textContent = '~ ' + Math.round(rate * 7).toLocaleString('de-DE') + ' L / Wo.';
+    document.getElementById('oTotal').textContent = totalUsedLiters.toLocaleString('de-DE') + ' L (' + totalUsedPct + ' %)';
+
+    const reachEl = document.getElementById('oReach');
+    if (rate > 0) {
+      if (lit <= CRITICAL_LITERS) {
+        reachEl.textContent = 'Meldebestand!';
+        reachEl.className = 'stat-val red';
+      } else {
+        const daysToCrit = (lit - CRITICAL_LITERS) / rate;
+        const weeksToCrit = daysToCrit / 7;
+        reachEl.textContent = '~ ' + weeksToCrit.toFixed(1).replace('.', ',') + ' Wo. (' + Math.round(daysToCrit) + ' T.)';
+        reachEl.className = 'stat-val yellow';
+      }
+    } else {
+      reachEl.textContent = '–';
+    }
 
     const hist = Array.isArray(oil.history) ? oil.history : [];
     document.getElementById('oHist').innerHTML = hist.length
@@ -257,7 +320,7 @@
       : '<p class="empty-text">Keine Ablesungen eingetragen.</p>';
     document.getElementById('oNote').textContent = (d.kellerNote || '').trim() || 'Keine Notizen hinterlegt.';
 
-const faults = Array.isArray(d.faults) ? d.faults : [];
+    const faults = Array.isArray(d.faults) ? d.faults : [];
     const openFaults = faults.filter(f => f && !f.done).length;
     document.getElementById('faultBadge').textContent = openFaults + ' offen';
     document.getElementById('oFaults').innerHTML = faults.length
