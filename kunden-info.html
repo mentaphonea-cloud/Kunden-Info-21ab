@@ -109,8 +109,82 @@
     .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
     .badge-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
     .badge-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
-    .tank-box { background: var(--card-inner); border: 1px solid #202938; border-radius: 14px; padding: 12px 10px 8px; margin-bottom: 10px; }
-    .tank-box svg { width: 100%; height: auto; display: block; }
+
+    /* Tank-Grafik (waagerechtes PNG tank-leer.png + dynamischer Füllstand & 25% Reserve) */
+    .tank-box {
+      position: relative;
+      background: #0b0e10;
+      border: 1px solid #202938;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .tank-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .oil-viewport {
+      position: absolute;
+      left: 31%;
+      right: 23%;
+      top: 26.5%;
+      bottom: 11.5%;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: 6px;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35);
+    }
+    .oil-level {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(180deg, rgba(255, 196, 61, 0.74) 0%, rgba(217, 130, 18, 0.80) 100%);
+      border-top: 2px solid rgba(255, 232, 163, 0.92);
+      transition: height 0.5s ease, background 0.3s ease;
+      z-index: 1;
+      mix-blend-mode: hard-light;
+    }
+    .oil-level.is-low {
+      background: linear-gradient(180deg, rgba(235, 77, 75, 0.86) 0%, rgba(179, 36, 36, 0.92) 100%);
+      border-top-color: #ff8e8b;
+    }
+    .reserve-zone {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 25%;
+      border-top: 2px dashed rgba(255, 91, 87, 0.88);
+      background: rgba(235, 77, 75, 0.16);
+      z-index: 2;
+    }
+    .reserve-label {
+      position: absolute;
+      right: 6px;
+      top: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ff6b68;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      letter-spacing: 0.02em;
+    }
+    .tank-overlay-text {
+      position: absolute;
+      left: 31%;
+      right: 23%;
+      top: 40%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+    }
+    .tank-overlay-pct { font-size: 1.3rem; font-weight: 800; color: #ffffff; line-height: 1.1; }
+    .tank-overlay-lit { font-size: 0.72rem; font-weight: 600; color: #fef3c7; }
+
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .stat { background: var(--card-inner); border: 1px solid #202938; border-radius: 12px; padding: 10px; }
@@ -216,7 +290,7 @@
       </div>
     </div>
 
-    <!-- Ansicht 3: Heizung (ohne Preisverlauf) -->
+    <!-- Ansicht 3: Heizung (mit tank-leer.png + dynamischem Füllstand & 25% Reservezone) -->
     <div id="view-heizung" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
         <div class="card-top">
@@ -224,22 +298,17 @@
           <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
         </div>
         <div class="tank-box">
-          <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="tankClip"><rect x="28" y="18" width="260" height="118" rx="59" ry="59" /></clipPath>
-              <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" /><stop offset="38%" stop-color="#d97706" />
-                <stop offset="40%" stop-color="#7f1d1d" /><stop offset="100%" stop-color="#450a0a" />
-              </linearGradient>
-            </defs>
-            <rect x="24" y="14" width="268" height="126" rx="63" ry="63" fill="#0b0f16" stroke="#334155" stroke-width="2.5" />
-            <g clip-path="url(#tankClip)">
-              <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
-              <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
-            </g>
-            <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
-            <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
-          </svg>
+          <img src="tank-leer.png" alt="Öltank Querschnitt" class="tank-image" />
+          <div class="oil-viewport">
+            <div class="oil-level" id="oilLevel"></div>
+            <div class="reserve-zone">
+              <span class="reserve-label">25% Reserve</span>
+            </div>
+          </div>
+          <div class="tank-overlay-text">
+            <div class="tank-overlay-pct" id="tankSvgPct">– %</div>
+            <div class="tank-overlay-lit" id="tankSvgLit">– / 16.000 L</div>
+          </div>
         </div>
         <div class="grid-3">
           <div class="stat"><div class="stat-label">Füllstand</div><div class="stat-val yellow" id="oPct">–</div></div>
@@ -384,17 +453,28 @@
     const pct = roundTenth((lit/CAPACITY)*100);
     const reserveLit = Math.round(lit - CRITICAL_LITERS);
 
-    const tankH = (pct/100)*118, tankY = 136 - tankH;
-    document.getElementById('tankFillRect').setAttribute('y', tankY.toFixed(1));
-    document.getElementById('tankFillRect').setAttribute('height', tankH.toFixed(1));
-    document.getElementById('tankFillLine').setAttribute('y1', tankY.toFixed(1));
-    document.getElementById('tankFillLine').setAttribute('y2', tankY.toFixed(1));
+    const isLow = pct <= CRITICAL_PCT;
+    const oilLevelEl = document.getElementById('oilLevel');
+    if (oilLevelEl) {
+      oilLevelEl.style.height = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+      oilLevelEl.classList.toggle('is-low', isLow);
+    }
+    const tankStatusBadge = document.getElementById('tankStatusBadge');
+    if (tankStatusBadge) {
+      tankStatusBadge.textContent = isLow ? 'Reserve (≤ 25 %)' : 'Ausreichend';
+      tankStatusBadge.className = 'badge ' + (isLow ? 'badge-red' : 'badge-green');
+    }
+
     document.getElementById('tankSvgPct').textContent = fmtPct(pct);
     document.getElementById('tankSvgLit').textContent = fmtLit(lit, 0) + ' / 16.000 L';
     document.getElementById('oPct').textContent = fmtPct(pct);
+    const oPctEl = document.getElementById('oPct');
+    if (oPctEl) oPctEl.className = 'stat-val ' + (isLow ? 'red' : 'yellow');
     const hHeat = document.getElementById('homeHeatMeta'); if (hHeat) hHeat.textContent = fmtPct(pct);
     document.getElementById('oLit').textContent = fmtLit(lit, 0);
     document.getElementById('oRes').textContent = (reserveLit >= 0 ? '+' : '') + fmtLit(reserveLit, 0);
+    const oResEl = document.getElementById('oRes');
+    if (oResEl) oResEl.className = 'stat-val ' + (reserveLit <= 0 ? 'red' : 'green');
     const elapsedDays = diffDays(startR.date, todayIso);
     document.getElementById('oStartInfo').textContent = 'Startstand: ' + fmtDeDate(startR.date) + ' (' + fmtPct(startPct) + ' / ' + fmtLit(startLit, 0) + ')';
     document.getElementById('oDaysInfo').textContent = elapsedDays + (elapsedDays === 1 ? ' Tag' : ' Tage');
