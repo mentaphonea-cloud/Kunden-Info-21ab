@@ -223,62 +223,23 @@
           <div class="card-title">🛢️ Erdheizöltank (16.000 L)</div>
           <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
         </div>
-        <div class="tank-box" style="padding:10px 8px 6px;background:radial-gradient(circle at 50% 45%,#162030 0%,#0c1119 100%);">
-          <div class="tank-container" style="position:relative;width:100%;max-width:640px;margin:0 auto;">
-            <img src="tank-leer.png" alt="Erdheizöltank" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='tank-leer.png.jpeg';}else{this.style.display='none';}" style="width:100%;display:block;border-radius:12px;" />
-            <svg id="oilOverlaySvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 1000 540" preserveAspectRatio="none">
-              <defs>
-                <!-- Exakte Schnittfenster-Maske passend zum Bild (0..1000 x 0..540) -->
-                <clipPath id="cutWindowClip">
-                  <path d="M 275 236 L 312 184 L 368 164 L 408 140 L 460 148 L 555 156 L 555 215 L 642 215 L 642 162 L 698 182 L 716 245 L 728 320 L 742 385 L 718 424 L 642 438 L 574 446 L 474 438 L 368 416 L 304 382 L 270 326 Z" />
-                </clipPath>
-                <!-- Tiefen-Farbverlauf für das Öl (heller Meniskus oben, sattes Bernstein, dunkler zur Rückwand) -->
-                <linearGradient id="oilBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.86" />
-                  <stop offset="28%" stop-color="#d97706" stop-opacity="0.90" />
-                  <stop offset="75%" stop-color="#9a3412" stop-opacity="0.92" />
-                  <stop offset="100%" stop-color="#451a03" stop-opacity="0.95" />
-                </linearGradient>
-                <linearGradient id="oilSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.75" />
-                  <stop offset="45%" stop-color="#fde68a" stop-opacity="0.92" />
-                  <stop offset="100%" stop-color="#d97706" stop-opacity="0.72" />
-                </linearGradient>
-                <!-- Rötliche 25%-Reservezone im unteren Bereich -->
-                <linearGradient id="critZoneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="rgba(239,68,68,0.20)" />
-                  <stop offset="100%" stop-color="rgba(153,27,27,0.55)" />
-                </linearGradient>
-              </defs>
-
-              <g clip-path="url(#cutWindowClip)">
-                <!-- Kritischer 25%-Reservebereich (unten im Schnittfenster: y=384 bis 446) -->
-                <rect x="260" y="384" width="495" height="66" fill="url(#critZoneGrad)" />
-                <!-- Ölfüllkörper (dynamisch per JS) -->
-                <rect id="tankFillRect" x="260" y="316" width="495" height="136" fill="url(#oilBodyGrad)" />
-                <!-- Rückwand-Schattierung für 3D-Tiefe bis zur hinteren Innenwand -->
-                <path id="tankBackWall" d="M 270 316 Q 430 296, 560 304 T 745 316 L 745 450 L 270 450 Z" fill="rgba(24,12,6,0.34)" />
-                <!-- Organische 3D-Wellenoberfläche -->
-                <path id="tankFillWave" d="M 265 316 Q 355 298, 455 316 T 645 314 T 752 318 L 752 332 Q 645 328, 455 330 T 265 330 Z" fill="url(#oilSurfaceGrad)" />
-                <!-- Gestrichelte rote 25%-Grenze -->
-                <line x1="275" y1="384" x2="735" y2="384" stroke="#fca5a5" stroke-width="3.2" stroke-dasharray="10 7" opacity="0.92" />
-                <text x="515" y="414" text-anchor="middle" fill="#fecaca" font-size="21" font-weight="700" style="text-shadow:0 2px 6px rgba(0,0,0,0.85);">25% Kritischer Reservebereich</text>
-              </g>
-
-              <!-- Marker an der rechten Skala (y=142 ist 100%, y=462 ist 0%) -->
-              <line id="tankMarkerLine" x1="812" y1="333" x2="862" y2="333" stroke="#fbbf24" stroke-width="3.2" />
-              <circle id="tankScaleDot" cx="835" cy="333" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3.5" />
-              <text id="tankScaleLbl" x="872" y="325" fill="#fbbf24" font-size="20" font-weight="800">Aktueller</text>
-              <text id="tankScaleSub" x="872" y="349" fill="#fde68a" font-size="19" font-weight="700">Stand: –%</text>
-            </svg>
-
-            <!-- Zentrale Prozent- und Literanzeige -->
-            <div style="position:absolute;left:34%;top:36%;width:34%;text-align:center;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,0.88);">
-              <div id="tankPctText" style="font-size:2rem;font-weight:800;color:#fff;line-height:1.05;">– %</div>
-              <div id="tankLitText" style="font-size:0.9rem;font-weight:700;color:#fef3c7;margin-top:2px;">– / 16.000 L</div>
-            </div>
-          </div>
-        </div>
+        <div class="tank-box">
+          <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="tankClip"><rect x="28" y="18" width="260" height="118" rx="59" ry="59" /></clipPath>
+              <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" /><stop offset="38%" stop-color="#d97706" />
+                <stop offset="40%" stop-color="#7f1d1d" /><stop offset="100%" stop-color="#450a0a" />
+              </linearGradient>
+            </defs>
+            <rect x="24" y="14" width="268" height="126" rx="63" ry="63" fill="#0b0f16" stroke="#334155" stroke-width="2.5" />
+            <g clip-path="url(#tankClip)">
+              <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
+              <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
+            </g>
+            <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
+            <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
+          </svg>
         </div>
         <div class="grid-3">
           <div class="stat"><div class="stat-label">Füllstand</div><div class="stat-val yellow" id="oPct">–</div></div>
@@ -423,37 +384,11 @@
     const pct = roundTenth((lit/CAPACITY)*100);
     const reserveLit = Math.round(lit - CRITICAL_LITERS);
 
-    const pRatio = Math.max(0, Math.min(1, pct / 100));
-    const oilLevelEl = document.getElementById('oilLevel');
-    
-    const tankPctTextEl = document.getElementById('tankPctText');
-    if (tankPctTextEl) tankPctTextEl.textContent = fmtPct(pct);
-    const tankLitTextEl = document.getElementById('tankLitText');
-    if (tankLitTextEl) tankLitTextEl.textContent = fmtLit(lit, 0) + ' / 16.000 L';
-    const winBottom = 448, winSpan = 296;
-    const oilH = pRatio * winSpan;
-    const oilY = winBottom - oilH;
-    const fillRectEl = document.getElementById('tankFillRect');
-    if (fillRectEl) { fillRectEl.setAttribute('y', oilY.toFixed(1)); fillRectEl.setAttribute('height', Math.max(0, oilH + 6).toFixed(1)); }
-    const backWallEl = document.getElementById('tankBackWall');
-    if (backWallEl) {
-      const by = (oilY - 12).toFixed(1);
-      backWallEl.setAttribute('d', 'M 270 ' + by + ' Q 430 ' + (oilY - 26).toFixed(1) + ', 560 ' + (oilY - 18).toFixed(1) + ' T 745 ' + by + ' L 745 452 L 270 452 Z');
-    }
-    const waveEl = document.getElementById('tankFillWave');
-    if (waveEl) {
-      const wy = oilY.toFixed(1);
-      waveEl.setAttribute('d', 'M 265 ' + wy + ' Q 355 ' + (oilY - 18).toFixed(1) + ', 455 ' + wy + ' T 645 ' + (oilY - 2).toFixed(1) + ' T 752 ' + (oilY + 2).toFixed(1) + ' L 752 ' + (oilY + 16).toFixed(1) + ' Q 645 ' + (oilY + 12).toFixed(1) + ', 455 ' + (oilY + 14).toFixed(1) + ' T 265 ' + (oilY + 14).toFixed(1) + ' Z');
-    }
-    const scaleY = 462 - pRatio * 320;
-    const markerLineEl = document.getElementById('tankMarkerLine');
-    if (markerLineEl) { markerLineEl.setAttribute('y1', scaleY.toFixed(1)); markerLineEl.setAttribute('y2', scaleY.toFixed(1)); }
-    const dotEl = document.getElementById('tankScaleDot');
-    if (dotEl) dotEl.setAttribute('cy', scaleY.toFixed(1));
-    const sLblEl = document.getElementById('tankScaleLbl');
-    if (sLblEl) sLblEl.setAttribute('y', (scaleY - 8).toFixed(1));
-    const sSubEl = document.getElementById('tankScaleSub');
-    if (sSubEl) { sSubEl.setAttribute('y', (scaleY + 16).toFixed(1)); sSubEl.textContent = 'Stand: ' + pct.toFixed(1).replace('.', ',') + '%'; }
+    const tankH = (pct/100)*118, tankY = 136 - tankH;
+    document.getElementById('tankFillRect').setAttribute('y', tankY.toFixed(1));
+    document.getElementById('tankFillRect').setAttribute('height', tankH.toFixed(1));
+    document.getElementById('tankFillLine').setAttribute('y1', tankY.toFixed(1));
+    document.getElementById('tankFillLine').setAttribute('y2', tankY.toFixed(1));
     document.getElementById('tankSvgPct').textContent = fmtPct(pct);
     document.getElementById('tankSvgLit').textContent = fmtLit(lit, 0) + ' / 16.000 L';
     document.getElementById('oPct').textContent = fmtPct(pct);
