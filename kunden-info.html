@@ -355,7 +355,7 @@
     function fmtDeDate(s) { if (!s) return ''; const p = s.split('-'); return p.length === 3 ? (p[2]+'.'+p[1]+'.'+p[0]) : s; }
     function toIso(t) { const m = String(t || '').match(/(\d{2})\.(\d{2})\.(\d{4})/); return m ? (m[3]+'-'+m[2]+'-'+m[1]) : ''; }
 
-    function showView(view) {
+    function applyView(view) {
       document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
       document.getElementById('view-heizung').classList.toggle('hidden', view !== 'heizung');
       document.getElementById('view-preise').classList.toggle('hidden', view !== 'preise');
@@ -366,6 +366,26 @@
       if (view === 'preise') { renderPrice(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function showView(view, fromHistory) {
+      applyView(view);
+      if (!fromHistory && window.history && window.history.pushState) {
+        const curState = (window.history.state && window.history.state.view) || 'home';
+        if (view === 'home' && curState !== 'home') {
+          window.history.back();
+        } else if (view !== curState) {
+          window.history.pushState({ view: view }, '', view === 'home' ? '#start' : ('#' + view));
+        }
+      }
+    }
+
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({ view: 'home' }, '', '#start');
+    }
+    window.addEventListener('popstate', function(e) {
+      const targetView = (e.state && e.state.view) ? e.state.view : 'home';
+      applyView(targetView);
+    });
 
     const now = new Date();
     const todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
