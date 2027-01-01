@@ -223,22 +223,58 @@
           <div class="card-title">🛢️ Erdheizöltank (16.000 L)</div>
           <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
         </div>
-        <div class="tank-box">
-          <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+        <div class="tank-box" style="padding:10px 6px 6px;">
+          <svg viewBox="0 0 380 198" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <clipPath id="tankClip"><rect x="28" y="18" width="260" height="118" rx="59" ry="59" /></clipPath>
+              <clipPath id="tankClip"><rect x="46" y="34" width="322" height="148" rx="74" ry="74" /></clipPath>
               <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" /><stop offset="38%" stop-color="#d97706" />
-                <stop offset="40%" stop-color="#7f1d1d" /><stop offset="100%" stop-color="#450a0a" />
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="35%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <linearGradient id="critGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(239,68,68,0.16)" />
+                <stop offset="100%" stop-color="rgba(220,38,38,0.34)" />
+              </linearGradient>
+              <linearGradient id="tankGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.10)" />
+                <stop offset="22%" stop-color="rgba(255,255,255,0.02)" />
+                <stop offset="100%" stop-color="rgba(0,0,0,0.28)" />
               </linearGradient>
             </defs>
-            <rect x="24" y="14" width="268" height="126" rx="63" ry="63" fill="#0b0f16" stroke="#334155" stroke-width="2.5" />
+            <!-- Domdeckel oben (ohne Rohrleitungen) -->
+            <rect x="183" y="16" width="48" height="20" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <rect x="175" y="11" width="64" height="7" rx="3.5" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+            <!-- Tank-Gehäuse (groß bis an den Rand) -->
+            <rect x="42" y="30" width="330" height="156" rx="78" ry="78" fill="#0b0f16" stroke="#475569" stroke-width="3" />
             <g clip-path="url(#tankClip)">
-              <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
-              <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
+              <!-- Kritischer 25%-Bereich (untere 37px von 148px -> y=145 bis y=182) -->
+              <rect x="46" y="145" width="322" height="37" fill="url(#critGrad)" />
+              <!-- Öl-Füllstand (wird per JS gesetzt) -->
+              <rect id="tankFillRect" x="46" y="122" width="322" height="60" fill="url(#oilGrad)" />
+              <!-- Lichtreflexion auf dem Tank -->
+              <rect x="46" y="34" width="322" height="148" fill="url(#tankGlass)" />
+              <!-- Rote gestrichelte 25%-Warnlinie -->
+              <line x1="46" y1="145" x2="368" y2="145" stroke="#f87171" stroke-width="1.8" stroke-dasharray="6 4" />
+              <!-- Leuchtende Öl-Pegellinie -->
+              <line id="tankFillLine" x1="46" y1="122" x2="368" y2="122" stroke="#fde68a" stroke-width="2.5" />
+              <text x="358" y="159" text-anchor="end" fill="#fca5a5" font-size="9.5" font-weight="700">25% Kritisch (4.000 L)</text>
             </g>
-            <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
-            <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
+            <!-- Prozentskala links am Rand -->
+            <line x1="39" y1="34" x2="39" y2="182" stroke="#475569" stroke-width="1.2" />
+            <line x1="33" y1="34" x2="39" y2="34" stroke="#94a3b8" stroke-width="1.4" />
+            <text x="30" y="37" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600">100%</text>
+            <line x1="34" y1="71" x2="39" y2="71" stroke="#64748b" stroke-width="1.2" />
+            <text x="30" y="74" text-anchor="end" fill="#94a3b8" font-size="9">75%</text>
+            <line x1="33" y1="108" x2="39" y2="108" stroke="#94a3b8" stroke-width="1.4" />
+            <text x="30" y="111" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600">50%</text>
+            <line x1="31" y1="145" x2="39" y2="145" stroke="#f87171" stroke-width="1.8" />
+            <text x="29" y="148" text-anchor="end" fill="#f87171" font-size="9.5" font-weight="800">25%</text>
+            <line x1="33" y1="182" x2="39" y2="182" stroke="#94a3b8" stroke-width="1.4" />
+            <text x="30" y="185" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600">0%</text>
+            <!-- Zentrale Prozent- & Literanzeige -->
+            <text id="tankSvgPct" x="207" y="102" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800">– %</text>
+            <text id="tankSvgLit" x="207" y="124" text-anchor="middle" fill="#fef3c7" font-size="13.5" font-weight="700">– / 16.000 L</text>
           </svg>
         </div>
         <div class="grid-3">
@@ -384,7 +420,7 @@
     const pct = roundTenth((lit/CAPACITY)*100);
     const reserveLit = Math.round(lit - CRITICAL_LITERS);
 
-    const tankH = (pct/100)*118, tankY = 136 - tankH;
+    const tankH = (pct/100)*148, tankY = 182 - tankH;
     document.getElementById('tankFillRect').setAttribute('y', tankY.toFixed(1));
     document.getElementById('tankFillRect').setAttribute('height', tankH.toFixed(1));
     document.getElementById('tankFillLine').setAttribute('y1', tankY.toFixed(1));
