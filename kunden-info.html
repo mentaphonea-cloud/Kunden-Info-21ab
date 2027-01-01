@@ -414,9 +414,9 @@
       const wy = oilY.toFixed(1);
       waveEl.setAttribute('d', 'M 170 ' + wy + ' Q 215 ' + (oilY - 7).toFixed(1) + ', 260 ' + wy + ' T 350 ' + wy + ' T 445 ' + wy + ' L 445 ' + (oilY + 9).toFixed(1) + ' L 170 ' + (oilY + 9).toFixed(1) + ' Z');
     }
+    const scaleY = 236 - pRatio * 160;
     const markerLineEl = document.getElementById('tankMarkerLine');
     if (markerLineEl) { markerLineEl.setAttribute('y1', scaleY.toFixed(1)); markerLineEl.setAttribute('y2', scaleY.toFixed(1)); }
-    const scaleY = 236 - pRatio * 160;
     const dotEl = document.getElementById('tankScaleDot');
     if (dotEl) dotEl.setAttribute('cy', scaleY.toFixed(1));
     const sLblEl = document.getElementById('tankScaleLbl');
