@@ -101,22 +101,6 @@
     .meta-yellow { color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.28); }
     .meta-blue { color: #60a5fa; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.3); }
     .meta-green { color: #34d399; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .btn-start {
-      background: linear-gradient(180deg, #253248 0%, #172030 100%);
-      border: 1.5px solid rgba(147, 197, 253, 0.48);
-      color: #f8fafc;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-    .btn-start:hover {
-      background: linear-gradient(180deg, #334666 0%, #1f2b40 100%);
-      transform: translateY(-1px);
-    }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
     .card-title { font-weight: 700; font-size: 0.96rem; }
@@ -162,7 +146,7 @@
     .note { margin-top: 12px; padding: 10px 12px; background: var(--card-inner); border-left: 3px solid var(--green); border-radius: 8px; font-size: 0.8rem; color: #cbd5e1; }
     .hidden { display: none !important; }
     .foot { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
-    @media (max-width: 420px) { .tile { padding: 16px; gap: 10px; } .tile-icon { width: 58px; height: 58px; } .tile-title { font-size: 1.24rem; } .tile-meta { font-size: 0.82rem; padding: 6px 10px; } .btn-start { padding: 10px 13px; font-size: 0.86rem; } }
+    @media (max-width: 420px) { .tile { padding: 16px; gap: 10px; } .tile-icon { width: 58px; height: 58px; } .tile-title { font-size: 1.24rem; } .tile-meta { font-size: 0.82rem; padding: 6px 10px; } }
   </style>
   <script>window.HM_BUNDLE = {"exportedAt":"1.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"01.01.2027, 15:57"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
 </head>
@@ -176,7 +160,6 @@
           <p id="hdrSub">Übersicht</p>
         </div>
       </div>
-      <button type="button" class="btn-start hidden" id="btnBackHome" onclick="showView('home')">← Start (Hauptmenü)</button>
     </div>
 
     <!-- Ansicht 1: Startseite (3 Themen, Screenshot-Stil) -->
@@ -360,7 +343,6 @@
       document.getElementById('view-heizung').classList.toggle('hidden', view !== 'heizung');
       document.getElementById('view-preise').classList.toggle('hidden', view !== 'preise');
       document.getElementById('view-muell').classList.toggle('hidden', view !== 'muell');
-      document.getElementById('btnBackHome').classList.toggle('hidden', view === 'home');
       const titles = { home: 'Hausverwaltung', heizung: 'Heizung', preise: 'Heizölpreise', muell: 'Müll-Abholtermine' };
       document.getElementById('hdrTitle').textContent = titles[view] || 'Hausverwaltung';
       const subEl = document.getElementById('hdrSub');
