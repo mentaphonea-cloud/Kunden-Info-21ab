@@ -224,137 +224,37 @@
           <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
         </div>
         <div class="tank-box" style="padding:10px 8px 6px;background:radial-gradient(circle at 50% 45%,#162030 0%,#0c1119 100%);">
-          <svg id="oilTankSvg" viewBox="0 0 640 285" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-            <defs>
-              <linearGradient id="tankGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#9ec097" />
-                <stop offset="18%" stop-color="#7fa379" />
-                <stop offset="65%" stop-color="#5d7f58" />
-                <stop offset="100%" stop-color="#3d573a" />
-              </linearGradient>
-              <linearGradient id="tankCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#88ab82" />
-                <stop offset="50%" stop-color="#658860" />
-                <stop offset="100%" stop-color="#405b3d" />
-              </linearGradient>
-              <linearGradient id="domeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#89ac82" />
-                <stop offset="45%" stop-color="#62855d" />
-                <stop offset="100%" stop-color="#3b5438" />
-              </linearGradient>
-              <linearGradient id="wallCutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#9ab894" />
-                <stop offset="100%" stop-color="#4c6948" />
-              </linearGradient>
-              <linearGradient id="cavityBg" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#2c352b" />
-                <stop offset="55%" stop-color="#3a3327" />
-                <stop offset="100%" stop-color="#4a2622" />
-              </linearGradient>
-              <linearGradient id="oilAmberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#e5a93c" />
-                <stop offset="45%" stop-color="#c47a1e" />
-                <stop offset="100%" stop-color="#8c4a12" />
-              </linearGradient>
-              <linearGradient id="critTintGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="rgba(239,68,68,0.22)" />
-                <stop offset="100%" stop-color="rgba(185,28,28,0.52)" />
-              </linearGradient>
-              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.55" />
-              </filter>
-              <clipPath id="cutWindowClip">
-                <path d="M 186 118 L 210 92 L 245 84 L 285 78 L 325 74 L 365 73 L 395 79 L 414 114 L 424 148 L 434 185 L 430 218 L 404 235 L 352 243 L 282 244 L 216 234 L 182 214 L 176 178 Z" />
-              </clipPath>
-            </defs>
-
-            <!-- Standfüße hinten & vorne -->
-            <g filter="url(#softShadow)">
-              <path d="M 155 215 L 188 215 L 176 248 L 136 248 Z" fill="#4f6d4a" stroke="#263824" stroke-width="2" />
-              <path d="M 164 222 L 180 222 L 172 242 L 152 242 Z" fill="#3a5237" />
-              <path d="M 382 216 L 416 216 L 432 256 L 392 256 Z" fill="#5c7d57" stroke="#263824" stroke-width="2" />
-              <path d="M 390 224 L 410 224 L 422 249 L 398 249 Z" fill="#435e3f" />
-            </g>
-
-            <!-- Hauptzylinder (grüner Erdtank) -->
-            <g filter="url(#softShadow)">
-              <path d="M 118 76 L 474 76 C 518 76, 544 112, 544 156 C 544 200, 518 236, 474 236 L 118 236 Z"
-                    fill="url(#tankGreenGrad)" stroke="#293d26" stroke-width="2.4" />
-              <!-- Linke Stirnseite -->
-              <ellipse cx="118" cy="156" rx="44" ry="80" fill="url(#tankCapGrad)" stroke="#293d26" stroke-width="2.4" />
-              <ellipse cx="114" cy="156" rx="34" ry="67" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
-              <!-- Obere Öse -->
-              <path d="M 222 76 C 222 61, 240 61, 240 76" fill="none" stroke="#6d8f68" stroke-width="7" />
-              <circle cx="231" cy="70" r="3.5" fill="#1b261a" />
-            </g>
-
-            <!-- Domschacht oben rechts -->
-            <g filter="url(#softShadow)">
-              <rect x="366" y="34" width="96" height="68" rx="4" fill="url(#domeGrad)" stroke="#283b25" stroke-width="2.2" />
-              <rect x="366" y="62" width="96" height="36" fill="#233221" opacity="0.72" />
-              <!-- Innere Leitungen im Dom -->
-              <rect x="394" y="54" width="9" height="48" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
-              <rect x="424" y="50" width="11" height="52" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" />
-              <path d="M 421 76 L 444 76 L 444 92 L 421 92 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.2" />
-              <!-- Domdeckel -->
-              <ellipse cx="414" cy="34" rx="56" ry="13" fill="#7fa379" stroke="#283b25" stroke-width="2.2" />
-              <ellipse cx="414" cy="31" rx="44" ry="9" fill="#5e7f59" stroke="#283b25" stroke-width="1.6" />
-              <ellipse cx="414" cy="30" rx="34" ry="6.5" fill="#72966c" />
-            </g>
-
-            <!-- Dicke Schnittkante des Fensters -->
-            <path d="M 181 115 L 206 87 L 243 79 L 285 73 L 326 69 L 368 68 L 400 75 L 420 112 L 430 147 L 440 186 L 436 222 L 408 241 L 352 249 L 280 250 L 212 240 L 177 218 L 171 178 Z"
-                  fill="url(#wallCutGrad)" stroke="#233320" stroke-width="2.6" />
-
-            <!-- Schnittfenster-Inhalt (dynamisch per JS) -->
-            <g clip-path="url(#cutWindowClip)">
-              <rect x="170" y="68" width="275" height="185" fill="url(#cavityBg)" />
-              <!-- Hintere Rohre im Tank -->
-              <rect x="394" y="68" width="9" height="182" fill="#94a3b8" opacity="0.55" />
-              <rect x="424" y="68" width="11" height="182" fill="#cbd5e1" opacity="0.6" />
-              <!-- Kritischer 25%-Reservebereich (unten: y=207 bis 250) -->
-              <rect id="critZoneRect" x="170" y="207" width="275" height="45" fill="url(#critTintGrad)" />
-              <!-- Ölfüllstand (dynamisch y & height) -->
+          <div class="tank-container" style="position:relative;width:100%;max-width:640px;margin:0 auto;">
+            <img src="tank-leer.png" alt="Erdheizöltank" onerror="this.style.display='none';document.getElementById('oilTankSvg').style.display='block';" style="width:100%;display:block;border-radius:12px;" />
+            <div id="oilClip" style="position:absolute;left:28%;top:26%;width:44%;height:58%;overflow:hidden;pointer-events:none;">
+              <div style="position:absolute;left:0;bottom:0;width:100%;height:25%;background:rgba(220,38,38,0.18);border-top:1.5px dashed #ef4444;"></div>
+              <div id="oilLevel" style="position:absolute;left:0;bottom:0;width:100%;height:40%;background:linear-gradient(180deg,rgba(245,158,11,0.88) 0%,rgba(180,83,9,0.92) 100%);border-top:2px solid #fde68a;transition:height 0.6s ease;"></div>
+            </div>
+            <div style="position:absolute;left:28%;top:42%;width:44%;text-align:center;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,0.85);">
+              <div id="tankPctText" style="font-size:2rem;font-weight:800;color:#fff;">– %</div>
+              <div id="tankLitText" style="font-size:0.95rem;font-weight:700;color:#fef3c7;">– / 16.000 L</div>
+            </div>
+            <svg id="oilTankSvg" viewBox="0 0 640 285" xmlns="http://www.w3.org/2000/svg" style="display:none;width:100%;height:auto;">
+              <defs>
+                <linearGradient id="tankGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#9ec097" />
+                  <stop offset="65%" stop-color="#5d7f58" />
+                  <stop offset="100%" stop-color="#3d573a" />
+                </linearGradient>
+                <linearGradient id="oilAmberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e5a93c" />
+                  <stop offset="100%" stop-color="#8c4a12" />
+                </linearGradient>
+              </defs>
+              <rect x="118" y="76" width="426" height="160" rx="44" fill="url(#tankGreenGrad)" />
               <rect id="tankFillRect" x="170" y="165" width="275" height="90" fill="url(#oilAmberGrad)" />
-              <!-- Wellenkante oben am Öl -->
-              <path id="tankFillWave" d="M 170 165 Q 215 157, 260 165 T 350 165 T 445 165 L 445 174 L 170 174 Z"
-                    fill="#f59e0b" opacity="0.85" />
-              <!-- Gestrichelte 25%-Warnlinie -->
-              <line id="critLine" x1="178" y1="207" x2="438" y2="207" stroke="#fca5a5" stroke-width="2" stroke-dasharray="6 4" />
-              <text x="304" y="226" text-anchor="middle" fill="#fecaca" font-size="12.5" font-weight="700" style="text-shadow:0 1px 3px rgba(0,0,0,0.85);">25% Kritischer Reservebereich</text>
-            </g>
-
-            <!-- Zentrale Prozent- und Literanzeige -->
-            <text id="tankSvgPct" x="304" y="140" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="800" style="text-shadow:0 2px 8px rgba(0,0,0,0.75);">– %</text>
-            <text id="tankSvgLit" x="304" y="164" text-anchor="middle" fill="#fef3c7" font-size="16" font-weight="700" style="text-shadow:0 1px 5px rgba(0,0,0,0.75);">– / 16.000 L</text>
-
-            <!-- Rechte Stirnseite des Tanks mit Prozentskala (y=76 = 100%, y=236 = 0%) -->
-            <ellipse cx="496" cy="156" rx="48" ry="80" fill="url(#tankCapGrad)" stroke="#293d26" stroke-width="2.2" opacity="0.92" />
-            <g font-family="system-ui, -apple-system, sans-serif">
-              <line x1="546" y1="76" x2="546" y2="236" stroke="#cbd5e1" stroke-width="2" />
-              <!-- Teilstriche -->
-              <line x1="538" y1="76" x2="554" y2="76" stroke="#e2e8f0" stroke-width="2" />
-              <text x="560" y="81" fill="#e2e8f0" font-size="14" font-weight="700">100%</text>
-              <line x1="541" y1="96" x2="551" y2="96" stroke="#94a3b8" stroke-width="1.3" />
-              <line x1="538" y1="116" x2="554" y2="116" stroke="#cbd5e1" stroke-width="1.8" />
-              <text x="560" y="121" fill="#cbd5e1" font-size="14" font-weight="700">75%</text>
-              <line x1="541" y1="136" x2="551" y2="136" stroke="#94a3b8" stroke-width="1.3" />
-              <line x1="538" y1="156" x2="554" y2="156" stroke="#cbd5e1" stroke-width="1.8" />
-              <text x="560" y="161" fill="#cbd5e1" font-size="14" font-weight="700">50%</text>
-              <line x1="541" y1="176" x2="551" y2="176" stroke="#94a3b8" stroke-width="1.3" />
-              <line x1="538" y1="196" x2="554" y2="196" stroke="#f87171" stroke-width="2.2" />
-              <text x="560" y="201" fill="#f87171" font-size="14" font-weight="800">25%</text>
-              <line x1="541" y1="216" x2="551" y2="216" stroke="#94a3b8" stroke-width="1.3" />
-              <line x1="538" y1="236" x2="554" y2="236" stroke="#e2e8f0" stroke-width="2" />
-              <text x="560" y="241" fill="#cbd5e1" font-size="14" font-weight="700">0%</text>
-
-              <!-- Aktueller Stand Marker an der Skala -->
-              <line id="tankMarkerLine" x1="518" y1="171" x2="582" y2="171" stroke="#fbbf24" stroke-width="2" />
-              <circle id="tankScaleDot" cx="546" cy="171" r="7" fill="#fbbf24" stroke="#0f172a" stroke-width="2.5" />
+              <text id="tankSvgPct" x="304" y="140" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="800">– %</text>
+              <text id="tankSvgLit" x="304" y="164" text-anchor="middle" fill="#fef3c7" font-size="16" font-weight="700">– / 16.000 L</text>
+              <circle id="tankScaleDot" cx="546" cy="171" r="7" fill="#fbbf24" />
               <text id="tankScaleLbl" x="586" y="167" fill="#fbbf24" font-size="12.5" font-weight="800">Aktueller</text>
               <text id="tankScaleSub" x="586" y="182" fill="#fde68a" font-size="12" font-weight="700">Stand: –%</text>
-            </g>
-          </svg>
+            </svg>
+          </div>
         </div>
         </div>
         <div class="grid-3">
@@ -501,21 +401,20 @@
     const reserveLit = Math.round(lit - CRITICAL_LITERS);
 
     const pRatio = Math.max(0, Math.min(1, pct / 100));
+    const oilLevelEl = document.getElementById('oilLevel');
+    if (oilLevelEl) oilLevelEl.style.height = (pRatio * 100).toFixed(1) + '%';
+    const tankPctTextEl = document.getElementById('tankPctText');
+    if (tankPctTextEl) tankPctTextEl.textContent = fmtPct(pct);
+    const tankLitTextEl = document.getElementById('tankLitText');
+    if (tankLitTextEl) tankLitTextEl.textContent = fmtLit(lit, 0) + ' / 16.000 L';
     const winBottom = 246, winSpan = 173;
     const oilH = pRatio * winSpan;
     const oilY = winBottom - oilH;
     const fillRectEl = document.getElementById('tankFillRect');
     if (fillRectEl) { fillRectEl.setAttribute('y', oilY.toFixed(1)); fillRectEl.setAttribute('height', Math.max(0, oilH + 4).toFixed(1)); }
-    const waveEl = document.getElementById('tankFillWave');
-    if (waveEl) {
-      const wy = oilY.toFixed(1);
-      waveEl.setAttribute('d', 'M 170 ' + wy + ' Q 215 ' + (oilY - 8).toFixed(1) + ', 260 ' + wy + ' T 350 ' + wy + ' T 445 ' + wy + ' L 445 ' + (oilY + 9).toFixed(1) + ' L 170 ' + (oilY + 9).toFixed(1) + ' Z');
-    }
     const scaleY = 236 - pRatio * 160;
     const dotEl = document.getElementById('tankScaleDot');
     if (dotEl) dotEl.setAttribute('cy', scaleY.toFixed(1));
-    const markerLineEl = document.getElementById('tankMarkerLine');
-    if (markerLineEl) { markerLineEl.setAttribute('y1', scaleY.toFixed(1)); markerLineEl.setAttribute('y2', scaleY.toFixed(1)); }
     const sLblEl = document.getElementById('tankScaleLbl');
     if (sLblEl) sLblEl.setAttribute('y', (scaleY - 4).toFixed(1));
     const sSubEl = document.getElementById('tankScaleSub');
