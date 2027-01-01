@@ -3,141 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Heizung – Kunden-Info</title>
+  <title>Kunden-Info – Ramlinger Straße 21a</title>
   <style>
     :root {
-      --bg: #0c1017;
-      --card: #141a24;
-      --card-inner: #0e131b;
-      --border: #253042;
-      --text: #e6edf3;
-      --muted: #8b9bb4;
-      --green: #34d399;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --green-border: rgba(16, 185, 129, 0.35);
-      --blue: #60a5fa;
-      --blue-bg: rgba(59, 130, 246, 0.15);
-      --blue-border: rgba(59, 130, 246, 0.4);
-      --yellow: #fbbf24;
-      --yellow-bg: rgba(245, 158, 11, 0.15);
-      --yellow-border: rgba(245, 158, 11, 0.35);
-      --red: #f87171;
-      --red-bg: rgba(239, 68, 68, 0.15);
-      --red-border: rgba(239, 68, 68, 0.35);
+      --bg: #0c1017; --card: #141a24; --card-inner: #0e131b; --border: #253042;
+      --text: #e6edf3; --muted: #8b9bb4; --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14); --green-border: rgba(16, 185, 129, 0.35);
+      --blue: #60a5fa; --yellow: #fbbf24; --yellow-bg: rgba(245, 158, 11, 0.15);
+      --yellow-border: rgba(245, 158, 11, 0.35); --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.15); --red-border: rgba(239, 68, 68, 0.35);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 14px; background: var(--bg); color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .header {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 14px;
-    }
+    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+    .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .header { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
     .header-left { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #041d15; font-weight: 800; display: grid; place-items: center; font-size: 1rem;
-    }
-    .header h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+    .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #041d15; font-weight: 800; display: grid; place-items: center; font-size: 1rem; }
+    .header h1 { margin: 0; font-size: 1.05rem; }
     .header p { margin: 2px 0 0; font-size: 0.72rem; color: var(--muted); }
-    .btn-start {
-      background: #1d2534; border: 1px solid #303d54; color: #dbeafe;
-      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem;
-      font-weight: 600; text-decoration: none;
+    .btn-start { background: #1d2534; border: 1px solid #303d54; color: #dbeafe; padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .portal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+    .tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 10px; padding: 28px 16px;
+      background: linear-gradient(180deg, #192130 0%, var(--card) 100%);
+      border: 1px solid var(--border); border-radius: 20px; color: var(--text);
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 15px;
-    }
-    .card-top {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 8px; margin-bottom: 12px;
-    }
-    .card-title { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 6px; }
+    .tile:hover { transform: translateY(-3px); border-color: var(--green); }
+    .tile-icon { width: 82px; height: 82px; border-radius: 24px; display: grid; place-items: center; font-size: 2.8rem; border: 1px solid rgba(255,255,255,0.14); }
+    .icon-muell { background: linear-gradient(145deg, rgba(16,185,129,0.28), rgba(6,78,59,0.55)); }
+    .icon-oil { background: linear-gradient(145deg, rgba(245,158,11,0.3), rgba(120,53,15,0.55)); }
+    .tile-title { font-size: 1.12rem; font-weight: 800; }
+    .tile-sub { font-size: 0.78rem; color: var(--muted); }
+    .tile-meta { font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--card-inner); border: 1px solid var(--border); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+    .card-title { font-weight: 700; font-size: 0.96rem; }
     .card-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
-    .badge {
-      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      white-space: nowrap; border: 1px solid transparent;
-    }
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
     .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
     .badge-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
     .badge-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
-    .tank-box {
-      background: var(--card-inner); border: 1px solid #202938;
-      border-radius: 14px; padding: 12px 10px 8px; margin-bottom: 10px;
-    }
+    .tank-box { background: var(--card-inner); border: 1px solid #202938; border-radius: 14px; padding: 12px 10px 8px; margin-bottom: 10px; }
     .tank-box svg { width: 100%; height: auto; display: block; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat {
-      background: var(--card-inner); border: 1px solid #202938;
-      border-radius: 12px; padding: 10px;
-    }
+    .stat { background: var(--card-inner); border: 1px solid #202938; border-radius: 12px; padding: 10px; }
     .stat-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
     .stat-val { font-size: 1.02rem; font-weight: 700; }
-    .yellow { color: var(--yellow); }
-    .blue { color: var(--blue); }
-    .green { color: var(--green); }
-    .red { color: var(--red); }
-    .info-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--card-inner); border: 1px solid #202938;
-      border-radius: 10px; padding: 8px 11px; font-size: 0.76rem;
-      color: #cbd5e1; margin-bottom: 10px;
-    }
-    .info-bar span:last-child { color: var(--muted); }
-    .empty-text { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 10px 0 4px; margin: 0; }
+    .yellow { color: var(--yellow); } .blue { color: var(--blue); } .green { color: var(--green); } .red { color: var(--red); }
+    .info-bar { display: flex; justify-content: space-between; align-items: center; background: var(--card-inner); border: 1px solid #202938; border-radius: 10px; padding: 8px 11px; font-size: 0.76rem; color: #cbd5e1; margin-bottom: 10px; }
     .history-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
-    .history-item {
-      background: var(--card-inner); border: 1px solid #202938;
-      border-radius: 10px; padding: 9px 11px; font-size: 0.78rem;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .notes-box {
-      background: var(--card-inner); border: 1px solid #202938;
-      border-radius: 10px; padding: 11px; font-size: 0.78rem; color: var(--muted);
-    }
-    .footnote { font-size: 0.72rem; color: var(--muted); text-align: center; margin: 4px 0 0; }
-
-    /* Heizölpreisverlauf (Kunden-Info) */
-    .price-range-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
-    }
-    .range-btn {
-      background: #1d2534; border: 1px solid #303d54; color: #dbeafe;
-      padding: 6px 4px; border-radius: 8px; font-size: 0.72rem; font-weight: 600;
-      cursor: pointer; text-align: center;
-    }
-    .range-btn.active {
-      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
-      color: #fff; border-color: rgba(147, 197, 253, 0.55);
-    }
-    .price-chart-box {
-      position: relative; background: var(--card-inner); border: 1px solid #202938;
-      border-radius: 12px; padding: 9px 10px; margin-top: 8px; margin-bottom: 6px;
-      cursor: crosshair; touch-action: none;
-    }
+    .history-item { background: var(--card-inner); border: 1px solid #202938; border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; display: flex; align-items: center; gap: 8px; }
+    .notes-box { background: var(--card-inner); border: 1px solid #202938; border-radius: 10px; padding: 11px; font-size: 0.78rem; color: var(--muted); }
+    .empty-text { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 10px 0 4px; margin: 0; }
+    .price-range-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .range-btn { background: #1d2534; border: 1px solid #303d54; color: #dbeafe; padding: 6px 4px; border-radius: 8px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .range-btn.active { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; border-color: rgba(147, 197, 253, 0.55); }
+    .price-chart-box { position: relative; background: var(--card-inner); border: 1px solid #202938; border-radius: 12px; padding: 9px 10px; margin-top: 8px; margin-bottom: 6px; cursor: crosshair; touch-action: none; }
     .price-chart-svg { width: 100%; height: 140px; display: block; overflow: visible; }
-    .price-tooltip {
-      position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(96, 165, 250, 0.65); color: #f8fafc; padding: 4px 8px;
-      border-radius: 7px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.6); transform: translate(-50%, -115%);
-      opacity: 0; transition: opacity 0.1s ease; z-index: 10;
-    }
+    .price-tooltip { position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(96, 165, 250, 0.65); color: #f8fafc; padding: 4px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; transform: translate(-50%, -115%); opacity: 0; transition: opacity 0.1s ease; z-index: 10; }
     .price-tooltip.visible { opacity: 1; }
     .price-tooltip span { display: block; font-size: 0.64rem; font-weight: 600; color: #93c5fd; }
     .price-note { font-size: 0.68rem; color: var(--muted); line-height: 1.35; margin: 4px 0 0; }
-    .price-live-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 0.68rem; color: var(--green); margin-top: 4px;
-    }
+    .price-live-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.68rem; color: var(--green); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 0.76rem; color: var(--muted); padding: 8px 10px; background: var(--card-inner); border-bottom: 1px solid var(--border); }
+    td { padding: 10px; border-bottom: 1px solid #1e2736; vertical-align: top; font-size: 0.84rem; }
+    .cat-row td { background: rgba(14, 19, 27, 0.85); font-weight: 700; }
+    .cat-title { display: inline-flex; align-items: center; gap: 8px; }
+    .icon { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.8rem; }
+    .dates { display: flex; flex-direction: column; gap: 3px; }
+    .next { color: var(--green); font-weight: 700; }
+    .past { color: var(--muted); text-decoration: line-through; opacity: 0.72; }
+    .subbox { background: var(--card-inner); border-left: 3px solid var(--yellow); padding: 8px 10px; border-radius: 6px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.4; }
+    .subbox a { color: #60a5fa; }
+    .note { margin-top: 12px; padding: 10px 12px; background: var(--card-inner); border-left: 3px solid var(--green); border-radius: 8px; font-size: 0.8rem; color: #cbd5e1; }
+    .hidden { display: none !important; }
+    .foot { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+    @media (max-width: 460px) { .portal-grid { grid-template-columns: 1fr; } }
   </style>
-  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"01.01.2027, 15:57"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","exportedAt":"1.1.2027"};</script>
+  <script>window.HM_BUNDLE = {"exportedAt":"1.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"01.01.2027, 15:57"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};<\/script>
 </head>
 <body>
   <div class="wrap">
@@ -145,493 +92,272 @@
       <div class="header-left">
         <div class="logo">HM</div>
         <div>
-          <h1>Heizung</h1>
-          <p>Tankstand, Heizölverbrauch, Preis &amp; Wartung</p>
+          <h1 id="hdrTitle">Kunden-Info</h1>
+          <p id="hdrSub">Ramlinger Straße 21a • Übersicht</p>
         </div>
       </div>
-      <a class="btn-start" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">← Start</a>
+      <button type="button" class="btn-start hidden" id="btnBackHome" onclick="showView('home')">← Start</button>
     </div>
 
-    <div class="card">
-      <div class="card-top">
-        <div class="card-title">🛢️ Erdheizöltank (16.000 L)</div>
-        <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
-      </div>
-      <div class="tank-box">
-        <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <clipPath id="tankClip">
-              <rect x="28" y="18" width="260" height="118" rx="59" ry="59" />
-            </clipPath>
-            <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f59e0b" />
-              <stop offset="38%" stop-color="#d97706" />
-              <stop offset="40%" stop-color="#7f1d1d" />
-              <stop offset="100%" stop-color="#450a0a" />
-            </linearGradient>
-          </defs>
-          <rect x="24" y="14" width="268" height="126" rx="63" ry="63" fill="#0b0f16" stroke="#334155" stroke-width="2.5" />
-          <g clip-path="url(#tankClip)">
-            <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
-            <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
-            <line id="tankFillLineCrit" x1="28" y1="106.5" x2="288" y2="106.5" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4" />
-          </g>
-          <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
-          <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
-          <text x="305" y="24" fill="#94a3b8" font-size="9.5" font-weight="600">100%</text>
-          <text x="305" y="79" fill="#94a3b8" font-size="9.5" font-weight="600">50%</text>
-          <text x="305" y="109" fill="#f87171" font-size="9.5" font-weight="700">25% !</text>
-          <text x="305" y="138" fill="#94a3b8" font-size="9.5" font-weight="600">0%</text>
-        </svg>
-      </div>
-      <div class="grid-3">
-        <div class="stat"><div class="stat-label">Füllstand</div><div class="stat-val yellow" id="oPct">–</div></div>
-        <div class="stat"><div class="stat-label">Inhalt</div><div class="stat-val green" id="oLit">–</div></div>
-        <div class="stat"><div class="stat-label">Bis 25,0 %</div><div class="stat-val green" id="oRes">–</div></div>
+    <!-- Ansicht 1: Startseite -->
+    <div id="view-home">
+      <div class="portal-grid">
+        <button type="button" class="tile" onclick="showView('muell')">
+          <div class="tile-icon icon-muell">🗑️</div>
+          <div class="tile-title">Müll</div>
+          <div class="tile-sub">Abholtermine &amp; Rhythmus</div>
+          <div class="tile-meta green" id="homeMuellMeta">AHA Kalender</div>
+        </button>
+        <button type="button" class="tile" onclick="showView('heizoel')">
+          <div class="tile-icon icon-oil">🛢️</div>
+          <div class="tile-title">Heizöl</div>
+          <div class="tile-sub">Tankstand &amp; Preisverlauf</div>
+          <div class="tile-meta yellow" id="homeOilMeta">16.000 L Erdtank</div>
+        </button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <div class="card-title">📊 Heizölverbrauch</div>
-          <div class="card-sub">Errechnete Werte</div>
+    <!-- Ansicht 2: Müll -->
+    <div id="view-muell" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">🗑️ Nächste Abfuhrtermine</div>
+          <span class="badge badge-green">Burgdorf</span>
         </div>
-        <span class="badge badge-green">Berechnet</span>
-      </div>
-      <div class="info-bar">
-        <span id="oStartInfo">Startstand: –</span>
-        <span id="oDaysInfo">–</span>
-      </div>
-      <div class="grid-2">
-        <div class="stat"><div class="stat-label">Tagesverbrauch</div><div class="stat-val green" id="oDay">–</div></div>
-        <div class="stat"><div class="stat-label">Wochenverbrauch</div><div class="stat-val blue" id="oWeek">–</div></div>
-        <div class="stat"><div class="stat-label">Gesamtverbrauch</div><div class="stat-val" id="oTotal">–</div></div>
-        <div class="stat"><div class="stat-label">Reichweite bis 25,0 %</div><div class="stat-val yellow" id="oReach">–</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <div class="card-title">📈 Heizölpreisverlauf</div>
-          <div class="card-sub">Burgdorf (31303) / Region Hannover</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Objekt</th><th>Nächste Termine</th><th>Rhythmus</th></tr></thead>
+            <tbody id="ahaBody"></tbody>
+          </table>
         </div>
-        <span class="badge badge-green" id="pRangeBadge">Heute</span>
+        <div class="note"><strong>6 Uhr:</strong> Bitte stellen Sie Altpapiertonne und Gelbe Tonne am Abholtag bis 6:00 Uhr am Fahrbahnrand bereit.</div>
       </div>
-
-      <div class="price-range-bar">
-        <button type="button" class="range-btn active" data-range="today" onclick="selectPriceRange('today')">Heute</button>
-        <button type="button" class="range-btn" data-range="3m" onclick="selectPriceRange('3m')">3 Mon.</button>
-        <button type="button" class="range-btn" data-range="6m" onclick="selectPriceRange('6m')">6 Mon.</button>
-        <button type="button" class="range-btn" data-range="12m" onclick="selectPriceRange('12m')">12 Mon.</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="stat"><div class="stat-label" id="pAvgLabel">Ø Preis (100 L)</div><div class="stat-val yellow" id="pAvgVal">–</div></div>
-        <div class="stat"><div class="stat-label" id="pSpanLabel">Spanne</div><div class="stat-val blue" id="pSpanVal">–</div></div>
-      </div>
-
-      <div class="price-chart-box" id="pChartBox">
-        <div class="price-tooltip" id="pTooltip"></div>
-        <svg id="pSvg" class="price-chart-svg" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="pAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="rgba(59, 130, 246, 0.42)" />
-              <stop offset="100%" stop-color="rgba(59, 130, 246, 0.02)" />
-            </linearGradient>
-          </defs>
-          <line x1="38" y1="18" x2="348" y2="18" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-          <line x1="38" y1="60" x2="348" y2="60" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-          <line x1="38" y1="102" x2="348" y2="102" stroke="rgba(255,255,255,0.14)" />
-          <text id="pYMax" x="32" y="21" text-anchor="end" fill="#94a3b8" font-size="9">200 €</text>
-          <text id="pYMid" x="32" y="63" text-anchor="end" fill="#94a3b8" font-size="9">135 €</text>
-          <text id="pYMin" x="32" y="105" text-anchor="end" fill="#94a3b8" font-size="9">70 €</text>
-          <line id="pHoverGuide" x1="0" y1="16" x2="0" y2="102" stroke="rgba(251, 191, 36, 0.55)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
-          <polygon id="pArea" points="" fill="url(#pAreaGrad)" />
-          <polyline id="pLine" points="" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          <g id="pDots"></g>
-          <circle id="pHoverDot" cx="0" cy="0" r="5" fill="#34d399" stroke="#0f172a" stroke-width="1.8" opacity="0" pointer-events="none" />
-          <rect id="pHoverOverlay" x="44" y="10" width="300" height="96" fill="transparent" />
-          <g id="pLabels"></g>
-        </svg>
-      </div>
-      <div class="price-live-row" id="pLiveRow"></div>
-      <p class="price-note" id="pFootnote"></p>
     </div>
 
-    <div class="card">
-      <div class="card-top">
-        <div class="card-title">🛠️ Störungen &amp; Reparaturen</div>
-        <span class="badge badge-red" id="faultBadge">0 offen</span>
+    <!-- Ansicht 3: Heizöl -->
+    <div id="view-heizoel" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">🛢️ Erdheizöltank (16.000 L)</div>
+          <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
+        </div>
+        <div class="tank-box">
+          <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="tankClip"><rect x="28" y="18" width="260" height="118" rx="59" ry="59" /></clipPath>
+              <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" /><stop offset="38%" stop-color="#d97706" />
+                <stop offset="40%" stop-color="#7f1d1d" /><stop offset="100%" stop-color="#450a0a" />
+              </linearGradient>
+            </defs>
+            <rect x="24" y="14" width="268" height="126" rx="63" ry="63" fill="#0b0f16" stroke="#334155" stroke-width="2.5" />
+            <g clip-path="url(#tankClip)">
+              <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
+              <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
+            </g>
+            <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
+            <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="stat"><div class="stat-label">Füllstand</div><div class="stat-val yellow" id="oPct">–</div></div>
+          <div class="stat"><div class="stat-label">Inhalt</div><div class="stat-val green" id="oLit">–</div></div>
+          <div class="stat"><div class="stat-label">Bis 25,0 %</div><div class="stat-val green" id="oRes">–</div></div>
+        </div>
       </div>
-      <div id="oFaults"><p class="empty-text">Keine Störungen eingetragen.</p></div>
+
+      <div class="card">
+        <div class="card-top">
+          <div><div class="card-title">📊 Heizölverbrauch</div><div class="card-sub">Errechnete Werte</div></div>
+          <span class="badge badge-green">Berechnet</span>
+        </div>
+        <div class="info-bar"><span id="oStartInfo">Startstand: –</span><span id="oDaysInfo">–</span></div>
+        <div class="grid-2">
+          <div class="stat"><div class="stat-label">Tagesverbrauch</div><div class="stat-val green" id="oDay">–</div></div>
+          <div class="stat"><div class="stat-label">Wochenverbrauch</div><div class="stat-val blue" id="oWeek">–</div></div>
+          <div class="stat"><div class="stat-label">Gesamtverbrauch</div><div class="stat-val" id="oTotal">–</div></div>
+          <div class="stat"><div class="stat-label">Reichweite bis 25,0 %</div><div class="stat-val yellow" id="oReach">–</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div><div class="card-title">📈 Heizölpreisverlauf</div><div class="card-sub">Burgdorf (31303) / Region Hannover</div></div>
+          <span class="badge badge-green" id="pRangeBadge">Heute</span>
+        </div>
+        <div class="price-range-bar">
+          <button type="button" class="range-btn active" data-range="today" onclick="selectPriceRange('today')">Heute</button>
+          <button type="button" class="range-btn" data-range="3m" onclick="selectPriceRange('3m')">3 Mon.</button>
+          <button type="button" class="range-btn" data-range="6m" onclick="selectPriceRange('6m')">6 Mon.</button>
+          <button type="button" class="range-btn" data-range="12m" onclick="selectPriceRange('12m')">12 Mon.</button>
+        </div>
+        <div class="grid-2">
+          <div class="stat"><div class="stat-label" id="pAvgLabel">Ø Preis (100 L)</div><div class="stat-val yellow" id="pAvgVal">–</div></div>
+          <div class="stat"><div class="stat-label" id="pSpanLabel">Spanne</div><div class="stat-val blue" id="pSpanVal">–</div></div>
+        </div>
+        <div class="price-chart-box" id="pChartBox">
+          <div class="price-tooltip" id="pTooltip"></div>
+          <svg id="pSvg" class="price-chart-svg" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid meet">
+            <defs><linearGradient id="pAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="rgba(59,130,246,0.42)" /><stop offset="100%" stop-color="rgba(59,130,246,0.02)" /></linearGradient></defs>
+            <line x1="38" y1="18" x2="348" y2="18" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+            <line x1="38" y1="60" x2="348" y2="60" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+            <line x1="38" y1="102" x2="348" y2="102" stroke="rgba(255,255,255,0.14)" />
+            <text id="pYMax" x="32" y="21" text-anchor="end" fill="#94a3b8" font-size="9">200 €</text>
+            <text id="pYMid" x="32" y="63" text-anchor="end" fill="#94a3b8" font-size="9">135 €</text>
+            <text id="pYMin" x="32" y="105" text-anchor="end" fill="#94a3b8" font-size="9">70 €</text>
+            <line id="pHoverGuide" x1="0" y1="16" x2="0" y2="102" stroke="rgba(251,191,36,0.55)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
+            <polygon id="pArea" points="" fill="url(#pAreaGrad)" />
+            <polyline id="pLine" points="" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <g id="pDots"></g>
+            <circle id="pHoverDot" cx="0" cy="0" r="5" fill="#34d399" stroke="#0f172a" stroke-width="1.8" opacity="0" pointer-events="none" />
+            <rect id="pHoverOverlay" x="44" y="10" width="300" height="96" fill="transparent" />
+            <g id="pLabels"></g>
+          </svg>
+        </div>
+        <div class="price-live-row" id="pLiveRow"></div>
+        <p class="price-note" id="pFootnote"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="card-title">🛠️ Störungen &amp; Reparaturen</div><span class="badge badge-red" id="faultBadge">0 offen</span></div>
+        <div id="oFaults"><p class="empty-text">Keine Störungen eingetragen.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="card-title">🔧 Anstehende Wartungen</div><span class="badge badge-yellow" id="maintBadge">0 offen</span></div>
+        <div id="oMaints"><p class="empty-text">Keine Wartungen eingetragen.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="card-title">📜 Ablesehistorie</div><span class="badge badge-yellow">Verlauf</span></div>
+        <div class="history-list" id="oHist"></div>
+        <div class="card-top" style="margin-bottom:8px;"><div class="card-title">📝 Notizen Heizungskeller</div></div>
+        <div class="notes-box" id="oNote">Keine Notizen hinterlegt.</div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-top">
-        <div class="card-title">🔧 Anstehende Wartungen</div>
-        <span class="badge badge-yellow" id="maintBadge">0 offen</span>
-      </div>
-      <div id="oMaints"><p class="empty-text">Keine Wartungen eingetragen.</p></div>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-title">📜 Ablesehistorie</div>
-        <span class="badge badge-yellow">Verlauf</span>
-      </div>
-      <div class="history-list" id="oHist"></div>
-      <div class="card-top" style="margin-bottom:8px;">
-        <div class="card-title">📝 Notizen Heizungskeller</div>
-      </div>
-      <div class="notes-box" id="oNote">Keine Notizen hinterlegt.</div>
-    </div>
-
-    <p class="footnote" id="metaStand"></p>
+    <p class="foot" id="metaStand"></p>
   </div>
 
   <script>
-    const d = window.HM_EMBEDDED_DATA || {};
-    const CAPACITY = 16000;
-    const CRITICAL_PCT = 25;
-    const CRITICAL_LITERS = 4000;
-    const MS_PER_DAY = 1000 * 60 * 60 * 24;
-
+    const b = window.HM_BUNDLE || {};
+    const CAPACITY = 16000, CRITICAL_PCT = 25, CRITICAL_LITERS = 4000, MS_PER_DAY = 86400000;
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     function roundTenth(v) { return Math.round(Number(v) * 10) / 10; }
-    function formatPctDe(v) { return (Number.isFinite(v) ? v : 0).toFixed(1).replace('.', ',') + ' %'; }
-    function formatLiterDe(v, decimals = 0) {
-      return (Number.isFinite(v) ? v : 0).toLocaleString('de-DE', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
-      }) + ' L';
-    }
-    function parseIso(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
-      const parts = isoStr.split('-').map(Number);
-      return new Date(parts[0], parts[1] - 1, parts[2]);
-    }
-    function diffDays(startIso, endIso) {
-      const s = parseIso(startIso);
-      const e = parseIso(endIso);
-      if (!s || !e) return 0;
-      return Math.max(0, Math.round((e - s) / MS_PER_DAY));
-    }
-    function formatDeDate(isoStr) {
-      if (!isoStr) return '';
-      const p = isoStr.split('-');
-      return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : isoStr;
-    }
+    function fmtPct(v) { return (Number.isFinite(v) ? v : 0).toFixed(1).replace('.', ',') + ' %'; }
+    function fmtLit(v, dec = 0) { return (Number.isFinite(v) ? v : 0).toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + ' L'; }
+    function fmtEur(v) { return Number(v).toFixed(2).replace('.', ',') + ' €'; }
+    function parseIso(s) { if (!s || !/^d{4}-d{2}-d{2}$/.test(s)) return null; const p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+    function diffDays(a, b) { const s = parseIso(a), e = parseIso(b); return (!s || !e) ? 0 : Math.max(0, Math.round((e - s) / MS_PER_DAY)); }
+    function fmtDeDate(s) { if (!s) return ''; const p = s.split('-'); return p.length === 3 ? (p[2]+'.'+p[1]+'.'+p[0]) : s; }
+    function toIso(t) { const m = String(t || '').match(/(d{2}).(d{2}).(d{4})/); return m ? (m[3]+'-'+m[2]+'-'+m[1]) : ''; }
 
-    const oil = d.oil || {
-      dailyRateLiters: 80,
-      lastReadingDate: '2026-12-16',
-      lastReadingPercent: 45.0,
-      readings: [
-        { date: '2026-11-26', percent: 55.0, liters: 8800 },
-        { date: '2026-12-16', percent: 45.0, liters: 7200 }
-      ],
-      history: []
-    };
+    function showView(view) {
+      document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+      document.getElementById('view-muell').classList.toggle('hidden', view !== 'muell');
+      document.getElementById('view-heizoel').classList.toggle('hidden', view !== 'heizoel');
+      document.getElementById('btnBackHome').classList.toggle('hidden', view === 'home');
+      document.getElementById('hdrTitle').textContent = view === 'muell' ? 'Müll-Abholtermine' : (view === 'heizoel' ? 'Heizung' : 'Kunden-Info');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     const now = new Date();
-    const todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-
-    const sortedReadings = Array.isArray(oil.readings) && oil.readings.length > 0
-      ? [...oil.readings].sort((a, b) => a.date.localeCompare(b.date))
-      : [{ date: '2026-11-26', percent: 55.0, liters: 8800 }];
-
-    const startReading = sortedReadings[0];
-    const startPct = roundTenth(Number(startReading.percent) || 55.0);
-    const startLiters = typeof startReading.liters === 'number'
-      ? Number(startReading.liters)
-      : (startPct / 100) * CAPACITY;
-
+    const todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    const oil = b.oil || { dailyRateLiters: 80, lastReadingDate: '2026-12-16', lastReadingPercent: 45.0, readings: [{ date: '2026-11-26', percent: 55.0, liters: 8800 }], history: [] };
+    const sortedR = (Array.isArray(oil.readings) && oil.readings.length) ? [...oil.readings].sort((a,b) => a.date.localeCompare(b.date)) : [{ date: '2026-11-26', percent: 55.0, liters: 8800 }];
+    const startR = sortedR[0];
+    const startPct = roundTenth(Number(startR.percent) || 55.0);
+    const startLit = typeof startR.liters === 'number' ? Number(startR.liters) : (startPct/100)*CAPACITY;
     const rate = Math.max(0, Number(oil.dailyRateLiters) || 0);
-    const baseDate = oil.lastReadingDate || startReading.date;
-    const baseLiters = ((Number(oil.lastReadingPercent) || 0) / 100) * CAPACITY;
-    const daysSinceLastReading = diffDays(baseDate, todayIso);
+    const baseLit = ((Number(oil.lastReadingPercent) || 0)/100)*CAPACITY;
+    const lit = Math.max(0, Math.min(CAPACITY, baseLit - diffDays(oil.lastReadingDate || startR.date, todayIso) * rate));
+    const pct = roundTenth((lit/CAPACITY)*100);
+    const reserveLit = Math.round(lit - CRITICAL_LITERS);
 
-    const lit = Math.max(0, Math.min(CAPACITY, baseLiters - daysSinceLastReading * rate));
-    const pct = roundTenth((lit / CAPACITY) * 100);
-    const reserveLit = lit - CRITICAL_LITERS;
-
-    const elapsedDays = diffDays(startReading.date, todayIso);
-    const totalUsedLiters = Math.max(0, startLiters - lit);
-    const totalUsedPct = Math.max(0, roundTenth(startPct - pct));
-
-    const tankH = (pct / 100) * 118;
-    const tankY = 136 - tankH;
+    const tankH = (pct/100)*118, tankY = 136 - tankH;
     document.getElementById('tankFillRect').setAttribute('y', tankY.toFixed(1));
     document.getElementById('tankFillRect').setAttribute('height', tankH.toFixed(1));
     document.getElementById('tankFillLine').setAttribute('y1', tankY.toFixed(1));
     document.getElementById('tankFillLine').setAttribute('y2', tankY.toFixed(1));
-    document.getElementById('tankSvgPct').textContent = formatPctDe(pct);
-    document.getElementById('tankSvgLit').textContent = formatLiterDe(lit, 0) + ' / 16.000 L';
-
-    const statusBadge = document.getElementById('tankStatusBadge');
-    if (pct <= CRITICAL_PCT) {
-      statusBadge.textContent = 'Kritisch';
-      statusBadge.className = 'badge badge-red';
-    } else if (pct <= 35) {
-      statusBadge.textContent = 'Niedrig';
-      statusBadge.className = 'badge badge-yellow';
-    }
-
-    document.getElementById('oPct').textContent = formatPctDe(pct);
-    document.getElementById('oLit').textContent = formatLiterDe(lit, 0);
-    const resEl = document.getElementById('oRes');
-    const reserveRounded = Math.round(reserveLit);
-    resEl.textContent = (reserveRounded >= 0 ? '+' : '') + formatLiterDe(reserveRounded, 0);
-    resEl.className = 'stat-val ' + (reserveRounded >= 0 ? 'green' : 'red');
-
-    document.getElementById('oStartInfo').textContent = 'Startstand: ' + formatDeDate(startReading.date) + ' (' + formatPctDe(startPct) + ' / ' + formatLiterDe(startLiters, 0) + ')';
+    document.getElementById('tankSvgPct').textContent = fmtPct(pct);
+    document.getElementById('tankSvgLit').textContent = fmtLit(lit, 0) + ' / 16.000 L';
+    document.getElementById('oPct').textContent = fmtPct(pct);
+    document.getElementById('oLit').textContent = fmtLit(lit, 0);
+    document.getElementById('oRes').textContent = (reserveLit >= 0 ? '+' : '') + fmtLit(reserveLit, 0);
+    const elapsedDays = diffDays(startR.date, todayIso);
+    document.getElementById('oStartInfo').textContent = 'Startstand: ' + fmtDeDate(startR.date) + ' (' + fmtPct(startPct) + ' / ' + fmtLit(startLit, 0) + ')';
     document.getElementById('oDaysInfo').textContent = elapsedDays + (elapsedDays === 1 ? ' Tag' : ' Tage');
-    document.getElementById('oDay').textContent = '~ ' + formatLiterDe(rate, 1) + ' / Tag';
-    document.getElementById('oWeek').textContent = '~ ' + formatLiterDe(rate * 7, 1) + ' / Wo.';
-    document.getElementById('oTotal').textContent = formatLiterDe(totalUsedLiters, 0) + ' (' + formatPctDe(totalUsedPct) + ')';
+    document.getElementById('oDay').textContent = '~ ' + fmtLit(rate, 1) + ' / Tag';
+    document.getElementById('oWeek').textContent = '~ ' + fmtLit(rate*7, 1) + ' / Wo.';
+    document.getElementById('oTotal').textContent = fmtLit(Math.max(0, startLit - lit), 0) + ' (' + fmtPct(Math.max(0, roundTenth(startPct - pct))) + ')';
+    document.getElementById('oReach').textContent = rate > 0 ? (lit <= CRITICAL_LITERS ? 'Meldebestand!' : '~ ' + ((lit-CRITICAL_LITERS)/rate/7).toFixed(1).replace('.', ',') + ' Wo.') : '–';
 
-    const reachEl = document.getElementById('oReach');
-    if (rate > 0) {
-      if (lit <= CRITICAL_LITERS) {
-        reachEl.textContent = 'Meldebestand!';
-        reachEl.className = 'stat-val red';
-      } else {
-        const daysToCrit = (lit - CRITICAL_LITERS) / rate;
-        const weeksToCrit = daysToCrit / 7;
-        reachEl.textContent = '~ ' + weeksToCrit.toFixed(1).replace('.', ',') + ' Wo. (' + Math.round(daysToCrit) + ' T.)';
-        reachEl.className = 'stat-val yellow';
-      }
-    } else {
-      reachEl.textContent = '–';
-    }
-
-    // Heizölpreisverlauf (Kunden-Info mit wöchentlichem Hover)
-    const latestLivePrice = (d.oilPrice && Number.isFinite(Number(d.oilPrice.price))) ? Number(d.oilPrice.price) : 140.44;
-    const latestLiveDate = (d.oilPrice && d.oilPrice.updatedAt) ? d.oilPrice.updatedAt : (d.exportedAt || '01.01.2027');
+    const latestLivePrice = (b.oilPrice && Number.isFinite(Number(b.oilPrice.price))) ? Number(b.oilPrice.price) : 140.44;
+    const latestLiveDate = (b.oilPrice && b.oilPrice.updatedAt) ? b.oilPrice.updatedAt : (b.exportedAt || '01.01.2027');
+    document.getElementById('homeOilMeta').textContent = fmtEur(latestLivePrice) + ' / 100 L';
 
     const PRICE_DATA = {
-      today: {
-        badge: 'Heute', avgLabel: 'Ø Tagespreis (100 L)', spanLabel: 'Spanne heute',
-        note: 'Burgdorf (31303) / Region Hannover, 3.000 L inkl. MwSt. (Tagesverlauf).',
-        weeklyHover: false,
-        points: [
-          { label: '06:00', val: 141.90 },
-          { label: '09:00', val: 141.85 },
-          { label: '12:00', val: 141.20 },
-          { label: '15:00', val: latestLivePrice },
-          { label: 'Jetzt', val: latestLivePrice }
-        ]
-      },
-      '3m': {
-        badge: '3 Monate', avgLabel: 'Ø 3 Monate (100 L)', spanLabel: '3-Monats-Spanne',
-        note: 'Maus/Finger über die Kurve bewegen für wöchentliche Werte (Okt. 2026 – Jan. 2027).',
-        weeklyHover: true, weeksCount: 13, startDate: '2026-10-02',
-        points: [
-          { label: 'Okt 26', val: 175.23 },
-          { label: 'Nov 26', val: 163.84 },
-          { label: 'Anf. Dez', val: 151.40 },
-          { label: 'Mit. Dez', val: 145.54 },
-          { label: 'Aktuell', val: latestLivePrice }
-        ]
-      },
-      '6m': {
-        badge: '6 Monate', avgLabel: 'Ø 6 Monate (100 L)', spanLabel: '6-Monats-Spanne',
-        note: 'Maus/Finger über die Kurve bewegen für wöchentliche Werte (Jul. 2026 – Jan. 2027).',
-        weeklyHover: true, weeksCount: 26, startDate: '2026-07-03',
-        points: [
-          { label: 'Jul 26', val: 121.00 },
-          { label: 'Aug 26', val: 128.90 },
-          { label: 'Okt 26', val: 175.23 },
-          { label: 'Nov 26', val: 163.84 },
-          { label: 'Aktuell', val: latestLivePrice }
-        ]
-      },
-      '12m': {
-        badge: '12 Monate', avgLabel: 'Ø 12 Monate (100 L)', spanLabel: '12-Monats-Spanne',
-        note: 'Maus/Finger über die Kurve bewegen für alle 52 Wochenwerte (Jan. 2026 – Jan. 2027).',
-        weeklyHover: true, weeksCount: 52, startDate: '2026-01-02',
-        points: [
-          { label: 'Jan 26', val: 88.30 },
-          { label: 'Jun 26', val: 116.50 },
-          { label: 'Sep 26', val: 179.54 },
-          { label: 'Dez 26', val: 145.54 },
-          { label: 'Aktuell', val: latestLivePrice }
-        ]
-      }
+      today: { badge: 'Heute', avgLabel: 'Ø Tagespreis (100 L)', spanLabel: 'Spanne heute', note: 'Burgdorf (31303) / Region Hannover, 3.000 L inkl. MwSt.', weeklyHover: false, points: [{ label: '06:00', val: 141.90 }, { label: '09:00', val: 141.85 }, { label: '12:00', val: 141.20 }, { label: '15:00', val: latestLivePrice }, { label: 'Jetzt', val: latestLivePrice }] },
+      '3m': { badge: '3 Monate', avgLabel: 'Ø 3 Monate (100 L)', spanLabel: '3-Monats-Spanne', note: 'Maus/Finger über Kurve für Wochenwerte.', weeklyHover: true, weeksCount: 13, startDate: '2026-10-02', points: [{ label: 'Okt 26', val: 175.23 }, { label: 'Nov 26', val: 163.84 }, { label: 'Anf. Dez', val: 151.40 }, { label: 'Mit. Dez', val: 145.54 }, { label: 'Aktuell', val: latestLivePrice }] },
+      '6m': { badge: '6 Monate', avgLabel: 'Ø 6 Monate (100 L)', spanLabel: '6-Monats-Spanne', note: 'Maus/Finger über Kurve für Wochenwerte.', weeklyHover: true, weeksCount: 26, startDate: '2026-07-03', points: [{ label: 'Jul 26', val: 121.00 }, { label: 'Aug 26', val: 128.90 }, { label: 'Okt 26', val: 175.23 }, { label: 'Nov 26', val: 163.84 }, { label: 'Aktuell', val: latestLivePrice }] },
+      '12m': { badge: '12 Monate', avgLabel: 'Ø 12 Monate (100 L)', spanLabel: '12-Monats-Spanne', note: 'Maus/Finger über Kurve für 52 Wochenwerte.', weeklyHover: true, weeksCount: 52, startDate: '2026-01-02', points: [{ label: 'Jan 26', val: 88.30 }, { label: 'Jun 26', val: 116.50 }, { label: 'Sep 26', val: 179.54 }, { label: 'Dez 26', val: 145.54 }, { label: 'Aktuell', val: latestLivePrice }] }
     };
-
-    let activeRange = 'today';
-    let curCoords = [];
-    let curWeeks = [];
-
-    function fmtEur(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
-    function isoWeek(dateObj) {
-      const dd = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
-      const dn = dd.getUTCDay() || 7;
-      dd.setUTCDate(dd.getUTCDate() + 4 - dn);
-      const ys = new Date(Date.UTC(dd.getUTCFullYear(), 0, 1));
-      return Math.ceil((((dd - ys) / 86400000) + 1) / 7);
-    }
-
-    function buildWeeks(cfg, coords) {
-      if (!cfg.weeklyHover || !cfg.weeksCount || coords.length < 2) return [];
-      const start = parseIso(cfg.startDate) || new Date(2026, 0, 2);
-      const out = [];
-      for (let w = 0; w <= cfg.weeksCount; w++) {
-        const t = w / cfg.weeksCount;
-        const sf = t * (coords.length - 1);
-        const si = Math.min(coords.length - 2, Math.floor(sf));
-        const lt = sf - si;
-        const c0 = coords[si], c1 = coords[si + 1];
-        const x = c0.x + (c1.x - c0.x) * lt;
-        const y = c0.y + (c1.y - c0.y) * lt;
-        const val = c0.val + (c1.val - c0.val) * lt;
-        const sd = new Date(start.getTime() + w * 7 * MS_PER_DAY);
-        const kw = isoWeek(sd);
-        const ds = sd.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-        out.push({ x, y, val, label: w === cfg.weeksCount ? ('Aktuell (KW ' + kw + ')') : ('KW ' + kw + ' • ' + ds) });
-      }
-      return out;
-    }
-
-    function hidePTip() {
-      document.getElementById('pTooltip').classList.remove('visible');
-      document.getElementById('pHoverGuide').setAttribute('opacity', '0');
-      document.getElementById('pHoverDot').setAttribute('opacity', '0');
-    }
-
-    function showPTip(xSvg, ySvg, label, val) {
-      const box = document.getElementById('pChartBox');
-      const svg = document.getElementById('pSvg');
-      const tip = document.getElementById('pTooltip');
-      const br = box.getBoundingClientRect();
-      const sr = svg.getBoundingClientRect();
-      tip.innerHTML = '<span>' + esc(label) + '</span>' + fmtEur(val) + ' / 100 L';
-      tip.style.left = ((sr.left - br.left) + xSvg * (sr.width / 360)) + 'px';
-      tip.style.top = ((sr.top - br.top) + ySvg * (sr.height / 132)) + 'px';
-      tip.classList.add('visible');
-      const g = document.getElementById('pHoverGuide');
-      g.setAttribute('x1', xSvg.toFixed(1));
-      g.setAttribute('x2', xSvg.toFixed(1));
-      g.setAttribute('opacity', '1');
-      const hd = document.getElementById('pHoverDot');
-      hd.setAttribute('cx', xSvg.toFixed(1));
-      hd.setAttribute('cy', ySvg.toFixed(1));
-      hd.setAttribute('opacity', '1');
-    }
-
-    function scrubPrice(clientX) {
-      const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today;
-      const sr = document.getElementById('pSvg').getBoundingClientRect();
-      if (sr.width <= 0) return;
-      const xSvg = ((clientX - sr.left) / sr.width) * 360;
-      const list = (cfg.weeklyHover && curWeeks.length) ? curWeeks : curCoords;
-      if (!list.length) return;
-      let best = list[0], bd = Math.abs(xSvg - best.x);
-      for (let i = 1; i < list.length; i++) {
-        const dd = Math.abs(xSvg - list[i].x);
-        if (dd < bd) { bd = dd; best = list[i]; }
-      }
-      showPTip(best.x, best.y, best.label, best.val);
-    }
-
+    let activeRange = 'today', curCoords = [], curWeeks = [];
+    function isoWeek(dt) { const d = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate())); const dn = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate()+4-dn); const ys = new Date(Date.UTC(d.getUTCFullYear(),0,1)); return Math.ceil((((d-ys)/86400000)+1)/7); }
+    function buildWeeks(cfg, coords) { if (!cfg.weeklyHover || !cfg.weeksCount || coords.length < 2) return []; const start = parseIso(cfg.startDate) || new Date(2026,0,2); const out = []; for (let w=0; w<=cfg.weeksCount; w++) { const t = w/cfg.weeksCount, sf = t*(coords.length-1), si = Math.min(coords.length-2, Math.floor(sf)), lt = sf-si, c0 = coords[si], c1 = coords[si+1]; const sd = new Date(start.getTime()+w*7*MS_PER_DAY), kw = isoWeek(sd), ds = sd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}); out.push({ x: c0.x+(c1.x-c0.x)*lt, y: c0.y+(c1.y-c0.y)*lt, val: c0.val+(c1.val-c0.val)*lt, label: w===cfg.weeksCount ? ('Aktuell (KW '+kw+')') : ('KW '+kw+' • '+ds) }); } return out; }
+    function hidePTip() { document.getElementById('pTooltip').classList.remove('visible'); document.getElementById('pHoverGuide').setAttribute('opacity','0'); document.getElementById('pHoverDot').setAttribute('opacity','0'); }
+    function showPTip(x,y,lbl,val) { const box = document.getElementById('pChartBox'), svg = document.getElementById('pSvg'), tip = document.getElementById('pTooltip'), br = box.getBoundingClientRect(), sr = svg.getBoundingClientRect(); tip.innerHTML = '<span>'+esc(lbl)+'</span>'+fmtEur(val)+' / 100 L'; tip.style.left = ((sr.left-br.left)+x*(sr.width/360))+'px'; tip.style.top = ((sr.top-br.top)+y*(sr.height/132))+'px'; tip.classList.add('visible'); const g = document.getElementById('pHoverGuide'); g.setAttribute('x1',x.toFixed(1)); g.setAttribute('x2',x.toFixed(1)); g.setAttribute('opacity','1'); const hd = document.getElementById('pHoverDot'); hd.setAttribute('cx',x.toFixed(1)); hd.setAttribute('cy',y.toFixed(1)); hd.setAttribute('opacity','1'); }
+    function scrubPrice(cx) { const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today, sr = document.getElementById('pSvg').getBoundingClientRect(); if (!sr.width) return; const xSvg = ((cx-sr.left)/sr.width)*360, list = (cfg.weeklyHover && curWeeks.length) ? curWeeks : curCoords; if (!list.length) return; let best = list[0], bd = Math.abs(xSvg-best.x); for (let i=1;i<list.length;i++){ const d = Math.abs(xSvg-list[i].x); if (d<bd){bd=d;best=list[i];}} showPTip(best.x,best.y,best.label,best.val); }
     function renderPrice() {
       const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today;
-      document.getElementById('pRangeBadge').textContent = cfg.badge;
-      document.getElementById('pAvgLabel').textContent = cfg.avgLabel;
-      document.getElementById('pSpanLabel').textContent = cfg.spanLabel;
-      document.getElementById('pFootnote').textContent = cfg.note;
-
-      const vals = cfg.points.map(p => p.val);
-      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-      document.getElementById('pAvgVal').textContent = fmtEur(avg);
-      document.getElementById('pSpanVal').textContent = fmtEur(Math.min(...vals)) + ' – ' + fmtEur(Math.max(...vals));
-
-      const pad = Math.max(2, (Math.max(...vals) - Math.min(...vals)) * 0.18);
-      const yMin = Math.floor((Math.min(...vals) - pad) / 5) * 5;
-      const yMax = Math.ceil((Math.max(...vals) + pad) / 5) * 5;
-      const yMid = Math.round((yMin + yMax) / 2);
-      document.getElementById('pYMax').textContent = yMax + ' €';
-      document.getElementById('pYMid').textContent = yMid + ' €';
-      document.getElementById('pYMin').textContent = yMin + ' €';
-
-      const pl = 44, pr = 344, pt = 18, pb = 102, sv = Math.max(1, yMax - yMin);
-      curCoords = cfg.points.map((p, i) => ({
-        x: cfg.points.length === 1 ? 194 : pl + (i / (cfg.points.length - 1)) * (pr - pl),
-        y: pb - ((p.val - yMin) / sv) * (pb - pt),
-        label: p.label,
-        val: p.val
-      }));
+      document.getElementById('pRangeBadge').textContent = cfg.badge; document.getElementById('pAvgLabel').textContent = cfg.avgLabel; document.getElementById('pSpanLabel').textContent = cfg.spanLabel; document.getElementById('pFootnote').textContent = cfg.note;
+      const vals = cfg.points.map(p=>p.val), avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+      document.getElementById('pAvgVal').textContent = fmtEur(avg); document.getElementById('pSpanVal').textContent = fmtEur(Math.min(...vals))+' – '+fmtEur(Math.max(...vals));
+      const pad = Math.max(2,(Math.max(...vals)-Math.min(...vals))*0.18), yMin = Math.floor((Math.min(...vals)-pad)/5)*5, yMax = Math.ceil((Math.max(...vals)+pad)/5)*5, yMid = Math.round((yMin+yMax)/2);
+      document.getElementById('pYMax').textContent = yMax+' €'; document.getElementById('pYMid').textContent = yMid+' €'; document.getElementById('pYMin').textContent = yMin+' €';
+      const pl=44,pr=344,pt=18,pb=102,sv=Math.max(1,yMax-yMin);
+      curCoords = cfg.points.map((p,i)=>({ x: cfg.points.length===1?194:pl+(i/(cfg.points.length-1))*(pr-pl), y: pb-((p.val-yMin)/sv)*(pb-pt), label:p.label, val:p.val }));
       curWeeks = buildWeeks(cfg, curCoords);
-
-      document.getElementById('pLine').setAttribute('points', curCoords.map(c => c.x.toFixed(1) + ',' + c.y.toFixed(1)).join(' '));
-      document.getElementById('pArea').setAttribute('points', [
-        curCoords[0].x.toFixed(1) + ',' + pb,
-        ...curCoords.map(c => c.x.toFixed(1) + ',' + c.y.toFixed(1)),
-        curCoords[curCoords.length - 1].x.toFixed(1) + ',' + pb
-      ].join(' '));
-
-      document.getElementById('pDots').innerHTML = curCoords.map(c =>
-        '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.6" pointer-events="none" />'
-      ).join('');
-      document.getElementById('pLabels').innerHTML = curCoords.map(c =>
-        '<text x="' + c.x.toFixed(1) + '" y="120" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600">' + esc(c.label) + '</text>'
-      ).join('');
-
-      document.getElementById('pLiveRow').innerHTML =
-        '<span>Stand: ' + esc(latestLiveDate) + ' (' + fmtEur(latestLivePrice) + ' / 100 L)</span>' +
-        '<a href="https://www.heizoel24.de/heizoelpreise/niedersachsen/region-hannover/burgdorf-31303" target="_blank" rel="noopener" style="color:#60a5fa;text-decoration:none;">HeizOel24 ↗</a>';
+      document.getElementById('pLine').setAttribute('points', curCoords.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)).join(' '));
+      document.getElementById('pArea').setAttribute('points', [curCoords[0].x.toFixed(1)+','+pb, ...curCoords.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)), curCoords[curCoords.length-1].x.toFixed(1)+','+pb].join(' '));
+      document.getElementById('pDots').innerHTML = curCoords.map(c=>'<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.6" pointer-events="none"/>').join('');
+      document.getElementById('pLabels').innerHTML = curCoords.map(c=>'<text x="'+c.x.toFixed(1)+'" y="120" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600">'+esc(c.label)+'</text>').join('');
+      document.getElementById('pLiveRow').innerHTML = '<span>Stand: '+esc(latestLiveDate)+' ('+fmtEur(latestLivePrice)+' / 100 L)</span>';
     }
-
-    function selectPriceRange(key) {
-      if (!PRICE_DATA[key]) return;
-      activeRange = key;
-      hidePTip();
-      document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', b.dataset.range === key));
-      renderPrice();
-    }
-
-    const pOverlay = document.getElementById('pHoverOverlay');
-    if (pOverlay) {
-      pOverlay.addEventListener('mousemove', e => scrubPrice(e.clientX));
-      pOverlay.addEventListener('mouseleave', hidePTip);
-      pOverlay.addEventListener('touchmove', e => {
-        if (e.touches && e.touches[0]) scrubPrice(e.touches[0].clientX);
-      }, { passive: true });
-      pOverlay.addEventListener('touchend', hidePTip);
-    }
+    function selectPriceRange(k) { if(!PRICE_DATA[k]) return; activeRange=k; hidePTip(); document.querySelectorAll('.range-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.range===k)); renderPrice(); }
+    const ov = document.getElementById('pHoverOverlay');
+    ov.addEventListener('mousemove', e=>scrubPrice(e.clientX)); ov.addEventListener('mouseleave', hidePTip);
+    ov.addEventListener('touchmove', e=>{ if(e.touches&&e.touches[0]) scrubPrice(e.touches[0].clientX); }, {passive:true}); ov.addEventListener('touchend', hidePTip);
     renderPrice();
 
     const hist = Array.isArray(oil.history) ? oil.history : [];
-    document.getElementById('oHist').innerHTML = hist.length
-      ? hist.map(h => '<div class="history-item">🛢️ <span>' + esc(h) + '</span></div>').join('')
-      : '<p class="empty-text">Keine Ablesungen eingetragen.</p>';
-    document.getElementById('oNote').textContent = (d.kellerNote || '').trim() || 'Keine Notizen hinterlegt.';
+    document.getElementById('oHist').innerHTML = hist.length ? hist.map(h=>'<div class="history-item">🛢️ <span>'+esc(h)+'</span></div>').join('') : '<p class="empty-text">Keine Ablesungen eingetragen.</p>';
+    document.getElementById('oNote').textContent = (b.kellerNote || '').trim() || 'Keine Notizen hinterlegt.';
+    const faults = Array.isArray(b.faults) ? b.faults : [];
+    document.getElementById('faultBadge').textContent = faults.filter(f=>f&&!f.done).length+' offen';
+    document.getElementById('oFaults').innerHTML = faults.length ? '<div class="history-list" style="margin-bottom:0">'+faults.map(f=>{const it=typeof f==='string'?{text:f}:(f||{});return '<div class="history-item">'+(it.done?'✅ ':'⚠️ ')+'<span>'+esc(it.text||it.title||'')+'</span></div>';}).join('')+'</div>' : '<p class="empty-text">Keine Störungen eingetragen.</p>';
+    const maints = Array.isArray(b.maints) ? b.maints : [];
+    document.getElementById('maintBadge').textContent = maints.filter(m=>m&&!m.done).length+' offen';
+    document.getElementById('oMaints').innerHTML = maints.length ? '<div class="history-list" style="margin-bottom:0">'+maints.map(m=>'<div class="history-item">'+(m.done?'✅ ':'🔧 ')+'<span>'+esc(m.text)+'</span></div>').join('')+'</div>' : '<p class="empty-text">Keine Wartungen eingetragen.</p>';
 
-    const faults = Array.isArray(d.faults) ? d.faults : [];
-    const openFaults = faults.filter(f => f && !f.done).length;
-    document.getElementById('faultBadge').textContent = openFaults + ' offen';
-    document.getElementById('oFaults').innerHTML = faults.length
-      ? '<div class="history-list" style="margin-bottom:0">' + faults.map(f => {
-          const item = (typeof f === 'string') ? { text: f } : (f || {});
-          const rawDate = item.date || item.createdAt || item.datum || d.exportedAt || '';
-          const dateLabel = rawDate ? '<span style="color:var(--muted);font-size:0.72rem;margin-left:auto;white-space:nowrap;">' + esc(rawDate) + '</span>' : '';
-          return '<div class="history-item">' + (item.done ? '✅ ' : '⚠️ ') + '<span>' + esc(item.text || item.title || '') + '</span>' + dateLabel + '</div>';
-        }).join('') + '</div>'
-      : '<p class="empty-text">Keine Störungen eingetragen.</p>';
-
-    const maints = Array.isArray(d.maints) ? d.maints : [];
-    const openMaints = maints.filter(m => m && !m.done).length;
-    document.getElementById('maintBadge').textContent = openMaints + ' offen';
-    document.getElementById('oMaints').innerHTML = maints.length
-      ? '<div class="history-list" style="margin-bottom:0">' + maints.map(m => '<div class="history-item">' + (m.done ? '✅ ' : '🔧 ') + '<span>' + esc(m.text) + '</span></div>').join('') + '</div>'
-      : '<p class="empty-text">Keine Wartungen eingetragen.</p>';
-
-    if (d.exportedAt) {
-      document.getElementById('metaStand').textContent = 'Stand Export: ' + d.exportedAt + ' • Nur Informationsanzeige';
-    }
+    const fallbackAha = [
+      { title: 'Restabfall', icon: '🗑️', color: '#475569', frequency: '14-täglich', dates: ['Freitag, 18.12.2026', 'Samstag, 02.01.2027 *', 'Freitag, 15.01.2027'] },
+      { title: 'Bioabfall', icon: '🍂', color: '#78350f', frequency: '14-täglich', dates: ['Donnerstag, 24.12.2026 *', 'Freitag, 08.01.2027', 'Freitag, 22.01.2027'] },
+      { title: 'Papier', icon: '📰', color: '#1d4ed8', frequency: '14-täglich', dates: ['Donnerstag, 24.12.2026 *', 'Freitag, 08.01.2027', 'Freitag, 22.01.2027'] },
+      { title: 'Leichtverpackungen', icon: '♻️', color: '#ca8a04', frequency: '14-täglich', subbox: 'Abfuhr der Gelben Tonne 14-täglich durch REMONDIS. Infos: <a href="https://www.gelbetonne-region-hannover.de" target="_blank" rel="noopener">gelbetonne-region-hannover.de</a>', dates: ['Montag, 21.12.2026 *', 'Dienstag, 05.01.2027', 'Dienstag, 19.01.2027'] },
+      { title: 'Weihnachtsbäume', icon: '🎄', color: '#15803d', frequency: '14-täglich', dates: ['Freitag, 08.01.2027', 'Freitag, 22.01.2027'] }
+    ];
+    const aha = b.aha || {};
+    const cats = (Array.isArray(aha.categories) && aha.categories.length) ? aha.categories : fallbackAha;
+    document.getElementById('ahaBody').innerHTML = cats.map(c => {
+      const sub = c.subbox ? '<tr><td colspan="3"><div class="subbox">'+c.subbox+'</div></td></tr>' : '';
+      const list = c.dates || [];
+      const nextIdx = list.findIndex(x => { const iso = toIso(x); return !iso || iso >= todayIso; });
+      const lines = list.map((dStr,i)=>{ const iso=toIso(dStr); const cls=(iso&&iso<todayIso)?'past':(i===nextIdx?'next':''); return '<span class="'+cls+'">'+esc(dStr)+(i===nextIdx?' (nächster Termin)':'')+'</span>'; }).join('');
+      return '<tr class="cat-row"><td colspan="3"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span>'+esc(c.title)+'</span></td></tr>'+sub+'<tr><td style="color:var(--muted);">Ramlinger Straße 21a</td><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
+    }).join('');
+    if (aha.updatedAt) document.getElementById('homeMuellMeta').textContent = 'Stand ' + aha.updatedAt.split(',')[0];
+    if (b.exportedAt) document.getElementById('metaStand').textContent = 'Stand Export: ' + b.exportedAt + ' • Nur Informationsanzeige';
   </script>
 </body>
 </html>
