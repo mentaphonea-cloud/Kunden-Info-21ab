@@ -151,9 +151,9 @@
     table { width: 100%; border-collapse: collapse; }
     th { text-align: left; font-size: 0.76rem; color: var(--muted); padding: 8px 10px; background: var(--card-inner); border-bottom: 1px solid var(--border); }
     td { padding: 10px; border-bottom: 1px solid #1e2736; vertical-align: top; font-size: 0.84rem; }
-    .cat-row td { background: rgba(14, 19, 27, 0.85); font-weight: 700; }
-    .cat-title { display: inline-flex; align-items: center; gap: 8px; }
-    .icon { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.8rem; }
+    .cat-row td { background: rgba(14, 19, 27, 0.92); font-weight: 700; padding: 8px 10px; vertical-align: middle; }
+    .cat-title { display: flex; align-items: stretch; gap: 14px; font-size: 1.05rem; min-height: 58px; }
+    .icon { width: 56px; height: 56px; min-height: 100%; border-radius: 14px; display: inline-grid; place-items: center; font-size: 1.9rem; line-height: 1; flex-shrink: 0; align-self: stretch; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
     .dates { display: flex; flex-direction: column; gap: 3px; }
     .next { color: var(--green); font-weight: 700; }
     .past { color: var(--muted); text-decoration: line-through; opacity: 0.72; }
@@ -483,7 +483,7 @@
       const list = c.dates || [];
       const nextIdx = list.findIndex(x => { const iso = toIso(x); return !iso || iso >= todayIso; });
       const lines = list.map((dStr,i)=>{ const iso=toIso(dStr); const cls=(iso&&iso<todayIso)?'past':(i===nextIdx?'next':''); return '<span class="'+cls+'">'+esc(dStr)+(i===nextIdx?' (nächster Termin)':'')+'</span>'; }).join('');
-      return '<tr class="cat-row"><td colspan="2"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span>'+esc(c.title)+'</span></td></tr>'+sub+'<tr><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
+      return '<tr class="cat-row"><td colspan="2"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span><span style="display:flex;align-items:center;">'+esc(c.title)+'</span></span></td></tr>'+sub+'<tr><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
     }).join('');
     if (aha.updatedAt) document.getElementById('homeMuellMeta').textContent = 'Stand ' + aha.updatedAt.split(',')[0];
     if (b.exportedAt) document.getElementById('metaStand').textContent = 'Stand Export: ' + b.exportedAt + ' • Nur Informationsanzeige';
