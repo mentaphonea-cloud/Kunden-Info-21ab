@@ -616,13 +616,15 @@
     const muellSubEl = document.getElementById('homeMuellSub');
     if (nextCat) {
       const nextStr = (Array.isArray(nextCat.dates) ? nextCat.dates.find(d => toIso(d) === nextCat._nextIso) : '') || '';
-      const dm = nextStr.match(/(d{2}.d{2}.d{4})/);
-      const cleanDate = dm ? dm[1] : nextStr.replace(/s**$/, '');
+      const dm = nextStr.match(/(\d{2}\.\d{2}\.\d{4})/);
+      const cleanDate = dm ? dm[1] : nextStr.replace(/\s*\*$/, '');
       if (muellMetaEl) {
-        muellMetaEl.textContent = dm ? (nextCat.title + ' • ' + dm[1]) : (nextCat.title + ' • ' + cleanDate);
+        muellMetaEl.style.textAlign = 'center';
+        muellMetaEl.style.lineHeight = '1.25';
+        muellMetaEl.innerHTML = '<div style="font-size:0.78rem; font-weight:800;">' + esc(nextCat.title) + '</div><div style="font-size:0.86rem; font-weight:700;">' + esc(cleanDate) + '</div>';
       }
       if (muellSubEl) {
-        muellSubEl.textContent = 'Nächste Abholung: ' + (dm ? dm[1] : cleanDate) + ' (' + nextCat.title + ')';
+        muellSubEl.textContent = 'Nächste Abholung: ' + cleanDate + ' (' + nextCat.title + ')';
       }
     } else if (muellMetaEl && aha.updatedAt) {
       muellMetaEl.textContent = 'Stand ' + aha.updatedAt.split(',')[0];
