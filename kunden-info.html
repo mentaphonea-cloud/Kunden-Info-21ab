@@ -455,17 +455,21 @@
       { title: 'Restabfall', icon: '🗑️', color: '#475569', frequency: '14-täglich', dates: ['Freitag, 18.12.2026', 'Samstag, 02.01.2027 *', 'Freitag, 15.01.2027'] },
       { title: 'Bioabfall', icon: '🍂', color: '#78350f', frequency: '14-täglich', dates: ['Donnerstag, 24.12.2026 *', 'Freitag, 08.01.2027', 'Freitag, 22.01.2027'] },
       { title: 'Papier', icon: '📰', color: '#1d4ed8', frequency: '14-täglich', dates: ['Donnerstag, 24.12.2026 *', 'Freitag, 08.01.2027', 'Freitag, 22.01.2027'] },
-      { title: 'Leichtverpackungen', icon: '♻️', color: '#ca8a04', frequency: '14-täglich', subbox: 'Abfuhr der Gelben Tonne 14-täglich durch REMONDIS. Infos: <a href="https://www.gelbetonne-region-hannover.de" target="_blank" rel="noopener">gelbetonne-region-hannover.de</a>', dates: ['Montag, 21.12.2026 *', 'Dienstag, 05.01.2027', 'Dienstag, 19.01.2027'] },
+      { title: 'Leichtverpackungen', icon: '♻️', color: '#ca8a04', frequency: '14-täglich', dates: ['Montag, 21.12.2026 *', 'Dienstag, 05.01.2027', 'Dienstag, 19.01.2027'] },
       { title: 'Weihnachtsbäume', icon: '🎄', color: '#15803d', frequency: '14-täglich', dates: ['Freitag, 08.01.2027', 'Freitag, 22.01.2027'] }
     ];
     const aha = b.aha || {};
-    const cats = (Array.isArray(aha.categories) && aha.categories.length) ? aha.categories : fallbackAha;
+    const rawCats = (Array.isArray(aha.categories) && aha.categories.length) ? [...aha.categories] : [...fallbackAha];
+    const cats = rawCats.map(c => {
+      const list = Array.isArray(c.dates) ? c.dates : [];
+      const nextDateObj = list.map(d => toIso(d)).find(iso => iso && iso >= todayIso) || '9999-12-31';
+      return { ...c, _nextIso: nextDateObj };
+    }).sort((a, b) => a._nextIso.localeCompare(b._nextIso));
     document.getElementById('ahaBody').innerHTML = cats.map(c => {
-      const sub = c.subbox ? '<tr><td colspan="2"><div class="subbox">'+c.subbox+'</div></td></tr>' : '';
-      const list = c.dates || [];
+      const list = Array.isArray(c.dates) ? c.dates : [];
       const nextIdx = list.findIndex(x => { const iso = toIso(x); return !iso || iso >= todayIso; });
       const lines = list.map((dStr,i)=>{ const iso=toIso(dStr); const cls=(iso&&iso<todayIso)?'past':(i===nextIdx?'next':''); return '<span class="'+cls+'">'+esc(dStr)+(i===nextIdx?' (nächster Termin)':'')+'</span>'; }).join('');
-      return '<tr class="cat-row"><td colspan="2"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span><span style="display:flex;align-items:center;">'+esc(c.title)+'</span></span></td></tr>'+sub+'<tr><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
+      return '<tr class="cat-row"><td colspan="2"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span><span style="display:flex;align-items:center;">'+esc(c.title)+'</span></span></td></tr><tr><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
     }).join('');
     if (aha.updatedAt) document.getElementById('homeMuellMeta').textContent = 'Stand ' + aha.updatedAt.split(',')[0];
     if (b.exportedAt) document.getElementById('metaStand').textContent = 'Stand Export: ' + b.exportedAt + ' • Nur Informationsanzeige';
