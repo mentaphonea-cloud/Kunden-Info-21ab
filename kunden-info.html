@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kunden-Info – Ramlinger Straße 21a</title>
+  <title>Hausverwaltung</title>
   <style>
     :root {
       --bg: #0c1017; --card: #141a24; --card-inner: #0e131b; --border: #253042;
@@ -172,8 +172,8 @@
       <div class="header-left">
         <div class="logo">HM</div>
         <div>
-          <h1 id="hdrTitle">Kunden-Info</h1>
-          <p id="hdrSub">Ramlinger Straße 21a • Übersicht</p>
+          <h1 id="hdrTitle">Hausverwaltung</h1>
+          <p id="hdrSub">Übersicht</p>
         </div>
       </div>
       <button type="button" class="btn-start hidden" id="btnBackHome" onclick="showView('home')">← Start (Hauptmenü)</button>
@@ -181,7 +181,7 @@
 
     <!-- Ansicht 1: Startseite (3 Themen, Screenshot-Stil) -->
     <div id="view-home">
-      <div class="portal-heading">Kunden-Info</div>
+      <div class="portal-heading">Hausverwaltung</div>
       <div class="portal-grid">
         <button type="button" class="tile" onclick="showView('heizung')">
           <div class="tile-top">
@@ -225,7 +225,7 @@
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Objekt</th><th>Nächste Termine</th><th>Rhythmus</th></tr></thead>
+            <thead><tr><th>Nächste Termine</th><th>Rhythmus</th></tr></thead>
             <tbody id="ahaBody"></tbody>
           </table>
         </div>
@@ -361,8 +361,10 @@
       document.getElementById('view-preise').classList.toggle('hidden', view !== 'preise');
       document.getElementById('view-muell').classList.toggle('hidden', view !== 'muell');
       document.getElementById('btnBackHome').classList.toggle('hidden', view === 'home');
-      const titles = { home: 'Kunden-Info', heizung: 'Heizung', preise: 'Heizölpreise', muell: 'Müll-Abholtermine' };
-      document.getElementById('hdrTitle').textContent = titles[view] || 'Kunden-Info';
+      const titles = { home: 'Hausverwaltung', heizung: 'Heizung', preise: 'Heizölpreise', muell: 'Müll-Abholtermine' };
+      document.getElementById('hdrTitle').textContent = titles[view] || 'Hausverwaltung';
+      const subEl = document.getElementById('hdrSub');
+      if (subEl) { subEl.textContent = view === 'home' ? 'Übersicht' : 'Objektinfo'; }
       if (view === 'preise') { renderPrice(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -477,11 +479,11 @@
     const aha = b.aha || {};
     const cats = (Array.isArray(aha.categories) && aha.categories.length) ? aha.categories : fallbackAha;
     document.getElementById('ahaBody').innerHTML = cats.map(c => {
-      const sub = c.subbox ? '<tr><td colspan="3"><div class="subbox">'+c.subbox+'</div></td></tr>' : '';
+      const sub = c.subbox ? '<tr><td colspan="2"><div class="subbox">'+c.subbox+'</div></td></tr>' : '';
       const list = c.dates || [];
       const nextIdx = list.findIndex(x => { const iso = toIso(x); return !iso || iso >= todayIso; });
       const lines = list.map((dStr,i)=>{ const iso=toIso(dStr); const cls=(iso&&iso<todayIso)?'past':(i===nextIdx?'next':''); return '<span class="'+cls+'">'+esc(dStr)+(i===nextIdx?' (nächster Termin)':'')+'</span>'; }).join('');
-      return '<tr class="cat-row"><td colspan="3"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span>'+esc(c.title)+'</span></td></tr>'+sub+'<tr><td style="color:var(--muted);">Ramlinger Straße 21a</td><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
+      return '<tr class="cat-row"><td colspan="2"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span>'+esc(c.title)+'</span></td></tr>'+sub+'<tr><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
     }).join('');
     if (aha.updatedAt) document.getElementById('homeMuellMeta').textContent = 'Stand ' + aha.updatedAt.split(',')[0];
     if (b.exportedAt) document.getElementById('metaStand').textContent = 'Stand Export: ' + b.exportedAt + ' • Nur Informationsanzeige';
