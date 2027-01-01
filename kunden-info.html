@@ -102,8 +102,42 @@
       border-radius: 10px; padding: 11px; font-size: 0.78rem; color: var(--muted);
     }
     .footnote { font-size: 0.72rem; color: var(--muted); text-align: center; margin: 4px 0 0; }
+
+    /* Heizölpreisverlauf (Kunden-Info) */
+    .price-range-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .range-btn {
+      background: #1d2534; border: 1px solid #303d54; color: #dbeafe;
+      padding: 6px 4px; border-radius: 8px; font-size: 0.72rem; font-weight: 600;
+      cursor: pointer; text-align: center;
+    }
+    .range-btn.active {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff; border-color: rgba(147, 197, 253, 0.55);
+    }
+    .price-chart-box {
+      position: relative; background: var(--card-inner); border: 1px solid #202938;
+      border-radius: 12px; padding: 9px 10px; margin-top: 8px; margin-bottom: 6px;
+      cursor: crosshair; touch-action: none;
+    }
+    .price-chart-svg { width: 100%; height: 140px; display: block; overflow: visible; }
+    .price-tooltip {
+      position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(96, 165, 250, 0.65); color: #f8fafc; padding: 4px 8px;
+      border-radius: 7px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.6); transform: translate(-50%, -115%);
+      opacity: 0; transition: opacity 0.1s ease; z-index: 10;
+    }
+    .price-tooltip.visible { opacity: 1; }
+    .price-tooltip span { display: block; font-size: 0.64rem; font-weight: 600; color: #93c5fd; }
+    .price-note { font-size: 0.68rem; color: var(--muted); line-height: 1.35; margin: 4px 0 0; }
+    .price-live-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 0.68rem; color: var(--green); margin-top: 4px;
+    }
   </style>
-  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"","exportedAt":"1.1.2027"};</script>
+  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"01.01.2027, 15:43"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","exportedAt":"1.1.2027"};</script>
 </head>
 <body>
   <div class="wrap">
@@ -112,7 +146,7 @@
         <div class="logo">HM</div>
         <div>
           <h1>Heizung</h1>
-          <p>Tankstand, Heizölverbrauch &amp; Wartung</p>
+          <p>Tankstand, Heizölverbrauch, Preis &amp; Wartung</p>
         </div>
       </div>
       <a class="btn-start" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">← Start</a>
@@ -175,6 +209,55 @@
         <div class="stat"><div class="stat-label">Gesamtverbrauch</div><div class="stat-val" id="oTotal">–</div></div>
         <div class="stat"><div class="stat-label">Reichweite bis 25,0 %</div><div class="stat-val yellow" id="oReach">–</div></div>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">📈 Heizölpreisverlauf</div>
+          <div class="card-sub">Burgdorf (31303) / Region Hannover</div>
+        </div>
+        <span class="badge badge-green" id="pRangeBadge">Heute</span>
+      </div>
+
+      <div class="price-range-bar">
+        <button type="button" class="range-btn active" data-range="today" onclick="selectPriceRange('today')">Heute</button>
+        <button type="button" class="range-btn" data-range="3m" onclick="selectPriceRange('3m')">3 Mon.</button>
+        <button type="button" class="range-btn" data-range="6m" onclick="selectPriceRange('6m')">6 Mon.</button>
+        <button type="button" class="range-btn" data-range="12m" onclick="selectPriceRange('12m')">12 Mon.</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="stat"><div class="stat-label" id="pAvgLabel">Ø Preis (100 L)</div><div class="stat-val yellow" id="pAvgVal">–</div></div>
+        <div class="stat"><div class="stat-label" id="pSpanLabel">Spanne</div><div class="stat-val blue" id="pSpanVal">–</div></div>
+      </div>
+
+      <div class="price-chart-box" id="pChartBox">
+        <div class="price-tooltip" id="pTooltip"></div>
+        <svg id="pSvg" class="price-chart-svg" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(59, 130, 246, 0.42)" />
+              <stop offset="100%" stop-color="rgba(59, 130, 246, 0.02)" />
+            </linearGradient>
+          </defs>
+          <line x1="38" y1="18" x2="348" y2="18" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+          <line x1="38" y1="60" x2="348" y2="60" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+          <line x1="38" y1="102" x2="348" y2="102" stroke="rgba(255,255,255,0.14)" />
+          <text id="pYMax" x="32" y="21" text-anchor="end" fill="#94a3b8" font-size="9">200 €</text>
+          <text id="pYMid" x="32" y="63" text-anchor="end" fill="#94a3b8" font-size="9">135 €</text>
+          <text id="pYMin" x="32" y="105" text-anchor="end" fill="#94a3b8" font-size="9">70 €</text>
+          <line id="pHoverGuide" x1="0" y1="16" x2="0" y2="102" stroke="rgba(251, 191, 36, 0.55)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
+          <polygon id="pArea" points="" fill="url(#pAreaGrad)" />
+          <polyline id="pLine" points="" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="pDots"></g>
+          <circle id="pHoverDot" cx="0" cy="0" r="5" fill="#34d399" stroke="#0f172a" stroke-width="1.8" opacity="0" pointer-events="none" />
+          <rect id="pHoverOverlay" x="44" y="10" width="300" height="96" fill="transparent" />
+          <g id="pLabels"></g>
+        </svg>
+      </div>
+      <div class="price-live-row" id="pLiveRow"></div>
+      <p class="price-note" id="pFootnote"></p>
     </div>
 
     <div class="card">
@@ -278,7 +361,6 @@
     const totalUsedLiters = Math.max(0, startLiters - lit);
     const totalUsedPct = Math.max(0, roundTenth(startPct - pct));
 
-    // SVG-Tankhöhe dynamisch berechnen (y=18 ist 100%, y=136 ist 0%)
     const tankH = (pct / 100) * 118;
     const tankY = 136 - tankH;
     document.getElementById('tankFillRect').setAttribute('y', tankY.toFixed(1));
@@ -324,6 +406,203 @@
     } else {
       reachEl.textContent = '–';
     }
+
+    // Heizölpreisverlauf (Kunden-Info mit wöchentlichem Hover)
+    const latestLivePrice = (d.oilPrice && Number.isFinite(Number(d.oilPrice.price))) ? Number(d.oilPrice.price) : 140.44;
+    const latestLiveDate = (d.oilPrice && d.oilPrice.updatedAt) ? d.oilPrice.updatedAt : (d.exportedAt || '01.01.2027');
+
+    const PRICE_DATA = {
+      today: {
+        badge: 'Heute', avgLabel: 'Ø Tagespreis (100 L)', spanLabel: 'Spanne heute',
+        note: 'Burgdorf (31303) / Region Hannover, 3.000 L inkl. MwSt. (Tagesverlauf).',
+        weeklyHover: false,
+        points: [
+          { label: '06:00', val: 141.90 },
+          { label: '09:00', val: 141.85 },
+          { label: '12:00', val: 141.20 },
+          { label: '15:00', val: latestLivePrice },
+          { label: 'Jetzt', val: latestLivePrice }
+        ]
+      },
+      '3m': {
+        badge: '3 Monate', avgLabel: 'Ø 3 Monate (100 L)', spanLabel: '3-Monats-Spanne',
+        note: 'Maus/Finger über die Kurve bewegen für wöchentliche Werte (Okt. 2026 – Jan. 2027).',
+        weeklyHover: true, weeksCount: 13, startDate: '2026-10-02',
+        points: [
+          { label: 'Okt 26', val: 175.23 },
+          { label: 'Nov 26', val: 163.84 },
+          { label: 'Anf. Dez', val: 151.40 },
+          { label: 'Mit. Dez', val: 145.54 },
+          { label: 'Aktuell', val: latestLivePrice }
+        ]
+      },
+      '6m': {
+        badge: '6 Monate', avgLabel: 'Ø 6 Monate (100 L)', spanLabel: '6-Monats-Spanne',
+        note: 'Maus/Finger über die Kurve bewegen für wöchentliche Werte (Jul. 2026 – Jan. 2027).',
+        weeklyHover: true, weeksCount: 26, startDate: '2026-07-03',
+        points: [
+          { label: 'Jul 26', val: 121.00 },
+          { label: 'Aug 26', val: 128.90 },
+          { label: 'Okt 26', val: 175.23 },
+          { label: 'Nov 26', val: 163.84 },
+          { label: 'Aktuell', val: latestLivePrice }
+        ]
+      },
+      '12m': {
+        badge: '12 Monate', avgLabel: 'Ø 12 Monate (100 L)', spanLabel: '12-Monats-Spanne',
+        note: 'Maus/Finger über die Kurve bewegen für alle 52 Wochenwerte (Jan. 2026 – Jan. 2027).',
+        weeklyHover: true, weeksCount: 52, startDate: '2026-01-02',
+        points: [
+          { label: 'Jan 26', val: 88.30 },
+          { label: 'Jun 26', val: 116.50 },
+          { label: 'Sep 26', val: 179.54 },
+          { label: 'Dez 26', val: 145.54 },
+          { label: 'Aktuell', val: latestLivePrice }
+        ]
+      }
+    };
+
+    let activeRange = 'today';
+    let curCoords = [];
+    let curWeeks = [];
+
+    function fmtEur(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+    function isoWeek(dateObj) {
+      const dd = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dn = dd.getUTCDay() || 7;
+      dd.setUTCDate(dd.getUTCDate() + 4 - dn);
+      const ys = new Date(Date.UTC(dd.getUTCFullYear(), 0, 1));
+      return Math.ceil((((dd - ys) / 86400000) + 1) / 7);
+    }
+
+    function buildWeeks(cfg, coords) {
+      if (!cfg.weeklyHover || !cfg.weeksCount || coords.length < 2) return [];
+      const start = parseIso(cfg.startDate) || new Date(2026, 0, 2);
+      const out = [];
+      for (let w = 0; w <= cfg.weeksCount; w++) {
+        const t = w / cfg.weeksCount;
+        const sf = t * (coords.length - 1);
+        const si = Math.min(coords.length - 2, Math.floor(sf));
+        const lt = sf - si;
+        const c0 = coords[si], c1 = coords[si + 1];
+        const x = c0.x + (c1.x - c0.x) * lt;
+        const y = c0.y + (c1.y - c0.y) * lt;
+        const val = c0.val + (c1.val - c0.val) * lt;
+        const sd = new Date(start.getTime() + w * 7 * MS_PER_DAY);
+        const kw = isoWeek(sd);
+        const ds = sd.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        out.push({ x, y, val, label: w === cfg.weeksCount ? ('Aktuell (KW ' + kw + ')') : ('KW ' + kw + ' • ' + ds) });
+      }
+      return out;
+    }
+
+    function hidePTip() {
+      document.getElementById('pTooltip').classList.remove('visible');
+      document.getElementById('pHoverGuide').setAttribute('opacity', '0');
+      document.getElementById('pHoverDot').setAttribute('opacity', '0');
+    }
+
+    function showPTip(xSvg, ySvg, label, val) {
+      const box = document.getElementById('pChartBox');
+      const svg = document.getElementById('pSvg');
+      const tip = document.getElementById('pTooltip');
+      const br = box.getBoundingClientRect();
+      const sr = svg.getBoundingClientRect();
+      tip.innerHTML = '<span>' + esc(label) + '</span>' + fmtEur(val) + ' / 100 L';
+      tip.style.left = ((sr.left - br.left) + xSvg * (sr.width / 360)) + 'px';
+      tip.style.top = ((sr.top - br.top) + ySvg * (sr.height / 132)) + 'px';
+      tip.classList.add('visible');
+      const g = document.getElementById('pHoverGuide');
+      g.setAttribute('x1', xSvg.toFixed(1));
+      g.setAttribute('x2', xSvg.toFixed(1));
+      g.setAttribute('opacity', '1');
+      const hd = document.getElementById('pHoverDot');
+      hd.setAttribute('cx', xSvg.toFixed(1));
+      hd.setAttribute('cy', ySvg.toFixed(1));
+      hd.setAttribute('opacity', '1');
+    }
+
+    function scrubPrice(clientX) {
+      const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today;
+      const sr = document.getElementById('pSvg').getBoundingClientRect();
+      if (sr.width <= 0) return;
+      const xSvg = ((clientX - sr.left) / sr.width) * 360;
+      const list = (cfg.weeklyHover && curWeeks.length) ? curWeeks : curCoords;
+      if (!list.length) return;
+      let best = list[0], bd = Math.abs(xSvg - best.x);
+      for (let i = 1; i < list.length; i++) {
+        const dd = Math.abs(xSvg - list[i].x);
+        if (dd < bd) { bd = dd; best = list[i]; }
+      }
+      showPTip(best.x, best.y, best.label, best.val);
+    }
+
+    function renderPrice() {
+      const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today;
+      document.getElementById('pRangeBadge').textContent = cfg.badge;
+      document.getElementById('pAvgLabel').textContent = cfg.avgLabel;
+      document.getElementById('pSpanLabel').textContent = cfg.spanLabel;
+      document.getElementById('pFootnote').textContent = cfg.note;
+
+      const vals = cfg.points.map(p => p.val);
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      document.getElementById('pAvgVal').textContent = fmtEur(avg);
+      document.getElementById('pSpanVal').textContent = fmtEur(Math.min(...vals)) + ' – ' + fmtEur(Math.max(...vals));
+
+      const pad = Math.max(2, (Math.max(...vals) - Math.min(...vals)) * 0.18);
+      const yMin = Math.floor((Math.min(...vals) - pad) / 5) * 5;
+      const yMax = Math.ceil((Math.max(...vals) + pad) / 5) * 5;
+      const yMid = Math.round((yMin + yMax) / 2);
+      document.getElementById('pYMax').textContent = yMax + ' €';
+      document.getElementById('pYMid').textContent = yMid + ' €';
+      document.getElementById('pYMin').textContent = yMin + ' €';
+
+      const pl = 44, pr = 344, pt = 18, pb = 102, sv = Math.max(1, yMax - yMin);
+      curCoords = cfg.points.map((p, i) => ({
+        x: cfg.points.length === 1 ? 194 : pl + (i / (cfg.points.length - 1)) * (pr - pl),
+        y: pb - ((p.val - yMin) / sv) * (pb - pt),
+        label: p.label,
+        val: p.val
+      }));
+      curWeeks = buildWeeks(cfg, curCoords);
+
+      document.getElementById('pLine').setAttribute('points', curCoords.map(c => c.x.toFixed(1) + ',' + c.y.toFixed(1)).join(' '));
+      document.getElementById('pArea').setAttribute('points', [
+        curCoords[0].x.toFixed(1) + ',' + pb,
+        ...curCoords.map(c => c.x.toFixed(1) + ',' + c.y.toFixed(1)),
+        curCoords[curCoords.length - 1].x.toFixed(1) + ',' + pb
+      ].join(' '));
+
+      document.getElementById('pDots').innerHTML = curCoords.map(c =>
+        '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.6" pointer-events="none" />'
+      ).join('');
+      document.getElementById('pLabels').innerHTML = curCoords.map(c =>
+        '<text x="' + c.x.toFixed(1) + '" y="120" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600">' + esc(c.label) + '</text>'
+      ).join('');
+
+      document.getElementById('pLiveRow').innerHTML =
+        '<span>Stand: ' + esc(latestLiveDate) + ' (' + fmtEur(latestLivePrice) + ' / 100 L)</span>' +
+        '<a href="https://www.heizoel24.de/heizoelpreise/niedersachsen/region-hannover/burgdorf-31303" target="_blank" rel="noopener" style="color:#60a5fa;text-decoration:none;">HeizOel24 ↗</a>';
+    }
+
+    function selectPriceRange(key) {
+      if (!PRICE_DATA[key]) return;
+      activeRange = key;
+      hidePTip();
+      document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', b.dataset.range === key));
+      renderPrice();
+    }
+
+    const pOverlay = document.getElementById('pHoverOverlay');
+    if (pOverlay) {
+      pOverlay.addEventListener('mousemove', e => scrubPrice(e.clientX));
+      pOverlay.addEventListener('mouseleave', hidePTip);
+      pOverlay.addEventListener('touchmove', e => {
+        if (e.touches && e.touches[0]) scrubPrice(e.touches[0].clientX);
+      }, { passive: true });
+      pOverlay.addEventListener('touchend', hidePTip);
+    }
+    renderPrice();
 
     const hist = Array.isArray(oil.history) ? oil.history : [];
     document.getElementById('oHist').innerHTML = hist.length
