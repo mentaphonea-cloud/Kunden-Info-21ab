@@ -22,21 +22,23 @@
     .header h1 { margin: 0; font-size: 1.05rem; }
     .header p { margin: 2px 0 0; font-size: 0.72rem; color: var(--muted); }
     .btn-start { background: #1d2534; border: 1px solid #303d54; color: #dbeafe; padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    .portal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+    .portal-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
     .tile {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 10px; padding: 28px 16px;
+      display: flex; flex-direction: row; align-items: center; text-align: left;
+      gap: 14px; padding: 14px 16px; width: 100%;
       background: linear-gradient(180deg, #192130 0%, var(--card) 100%);
-      border: 1px solid var(--border); border-radius: 20px; color: var(--text);
+      border: 1px solid var(--border); border-radius: 18px; color: var(--text);
       cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .tile:hover { transform: translateY(-3px); border-color: var(--green); }
-    .tile-icon { width: 82px; height: 82px; border-radius: 24px; display: grid; place-items: center; font-size: 2.8rem; border: 1px solid rgba(255,255,255,0.14); }
+    .tile:hover { transform: translateY(-2px); border-color: var(--green); }
+    .tile-icon { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 2rem; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14); }
+    .icon-heat { background: linear-gradient(145deg, rgba(245,158,11,0.32), rgba(120,53,15,0.6)); }
+    .icon-price { background: linear-gradient(145deg, rgba(59,130,246,0.32), rgba(30,58,138,0.6)); }
     .icon-muell { background: linear-gradient(145deg, rgba(16,185,129,0.28), rgba(6,78,59,0.55)); }
-    .icon-oil { background: linear-gradient(145deg, rgba(245,158,11,0.3), rgba(120,53,15,0.55)); }
-    .tile-title { font-size: 1.12rem; font-weight: 800; }
-    .tile-sub { font-size: 0.78rem; color: var(--muted); }
-    .tile-meta { font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--card-inner); border: 1px solid var(--border); }
+    .tile-body { flex: 1; min-width: 0; }
+    .tile-title { font-size: 1.06rem; font-weight: 800; line-height: 1.2; }
+    .tile-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .tile-meta { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--card-inner); border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
     .card-title { font-weight: 700; font-size: 0.96rem; }
@@ -82,7 +84,7 @@
     .note { margin-top: 12px; padding: 10px 12px; background: var(--card-inner); border-left: 3px solid var(--green); border-radius: 8px; font-size: 0.8rem; color: #cbd5e1; }
     .hidden { display: none !important; }
     .foot { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
-    @media (max-width: 460px) { .portal-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 380px) { .tile { padding: 12px; gap: 10px; } .tile-icon { width: 50px; height: 50px; font-size: 1.7rem; } .tile-meta { display: none; } }
   </style>
   <script>window.HM_BUNDLE = {"exportedAt":"1.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"01.01.2027, 15:57"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
 </head>
@@ -99,20 +101,32 @@
       <button type="button" class="btn-start hidden" id="btnBackHome" onclick="showView('home')">← Start</button>
     </div>
 
-    <!-- Ansicht 1: Startseite -->
+    <!-- Ansicht 1: Startseite (3 Themen, Smartphone-kompakt) -->
     <div id="view-home">
       <div class="portal-grid">
+        <button type="button" class="tile" onclick="showView('heizung')">
+          <div class="tile-icon icon-heat">🛢️</div>
+          <div class="tile-body">
+            <div class="tile-title">Heizung</div>
+            <div class="tile-sub">Tankstand, Verbrauch &amp; Wartung</div>
+          </div>
+          <div class="tile-meta yellow" id="homeHeatMeta">16.000 L</div>
+        </button>
+        <button type="button" class="tile" onclick="showView('preise')">
+          <div class="tile-icon icon-price">📈</div>
+          <div class="tile-body">
+            <div class="tile-title">Heizölpreise</div>
+            <div class="tile-sub">Preisverläufe</div>
+          </div>
+          <div class="tile-meta blue" id="homeOilMeta">– € / 100 L</div>
+        </button>
         <button type="button" class="tile" onclick="showView('muell')">
           <div class="tile-icon icon-muell">🗑️</div>
-          <div class="tile-title">Müll</div>
-          <div class="tile-sub">Abholtermine &amp; Rhythmus</div>
+          <div class="tile-body">
+            <div class="tile-title">Müll</div>
+            <div class="tile-sub">Abholtermine &amp; Rhythmus</div>
+          </div>
           <div class="tile-meta green" id="homeMuellMeta">AHA Kalender</div>
-        </button>
-        <button type="button" class="tile" onclick="showView('heizoel')">
-          <div class="tile-icon icon-oil">🛢️</div>
-          <div class="tile-title">Heizöl</div>
-          <div class="tile-sub">Tankstand &amp; Preisverlauf</div>
-          <div class="tile-meta yellow" id="homeOilMeta">16.000 L Erdtank</div>
         </button>
       </div>
     </div>
@@ -134,8 +148,8 @@
       </div>
     </div>
 
-    <!-- Ansicht 3: Heizöl -->
-    <div id="view-heizoel" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+    <!-- Ansicht 3: Heizung (ohne Preisverlauf) -->
+    <div id="view-heizung" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
         <div class="card-top">
           <div class="card-title">🛢️ Erdheizöltank (16.000 L)</div>
@@ -181,6 +195,26 @@
       </div>
 
       <div class="card">
+        <div class="card-top"><div class="card-title">🛠️ Störungen &amp; Reparaturen</div><span class="badge badge-red" id="faultBadge">0 offen</span></div>
+        <div id="oFaults"><p class="empty-text">Keine Störungen eingetragen.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="card-title">🔧 Anstehende Wartungen</div><span class="badge badge-yellow" id="maintBadge">0 offen</span></div>
+        <div id="oMaints"><p class="empty-text">Keine Wartungen eingetragen.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="card-title">📜 Ablesehistorie</div><span class="badge badge-yellow">Verlauf</span></div>
+        <div class="history-list" id="oHist"></div>
+        <div class="card-top" style="margin-bottom:8px;"><div class="card-title">📝 Notizen Heizungskeller</div></div>
+        <div class="notes-box" id="oNote">Keine Notizen hinterlegt.</div>
+      </div>
+    </div>
+
+    <!-- Ansicht 4: Heizölpreise -->
+    <div id="view-preise" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
         <div class="card-top">
           <div><div class="card-title">📈 Heizölpreisverlauf</div><div class="card-sub">Burgdorf (31303) / Region Hannover</div></div>
           <span class="badge badge-green" id="pRangeBadge">Heute</span>
@@ -218,22 +252,6 @@
         <p class="price-note" id="pFootnote"></p>
       </div>
 
-      <div class="card">
-        <div class="card-top"><div class="card-title">🛠️ Störungen &amp; Reparaturen</div><span class="badge badge-red" id="faultBadge">0 offen</span></div>
-        <div id="oFaults"><p class="empty-text">Keine Störungen eingetragen.</p></div>
-      </div>
-
-      <div class="card">
-        <div class="card-top"><div class="card-title">🔧 Anstehende Wartungen</div><span class="badge badge-yellow" id="maintBadge">0 offen</span></div>
-        <div id="oMaints"><p class="empty-text">Keine Wartungen eingetragen.</p></div>
-      </div>
-
-      <div class="card">
-        <div class="card-top"><div class="card-title">📜 Ablesehistorie</div><span class="badge badge-yellow">Verlauf</span></div>
-        <div class="history-list" id="oHist"></div>
-        <div class="card-top" style="margin-bottom:8px;"><div class="card-title">📝 Notizen Heizungskeller</div></div>
-        <div class="notes-box" id="oNote">Keine Notizen hinterlegt.</div>
-      </div>
     </div>
 
     <p class="foot" id="metaStand"></p>
@@ -254,10 +272,13 @@
 
     function showView(view) {
       document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+      document.getElementById('view-heizung').classList.toggle('hidden', view !== 'heizung');
+      document.getElementById('view-preise').classList.toggle('hidden', view !== 'preise');
       document.getElementById('view-muell').classList.toggle('hidden', view !== 'muell');
-      document.getElementById('view-heizoel').classList.toggle('hidden', view !== 'heizoel');
       document.getElementById('btnBackHome').classList.toggle('hidden', view === 'home');
-      document.getElementById('hdrTitle').textContent = view === 'muell' ? 'Müll-Abholtermine' : (view === 'heizoel' ? 'Heizung' : 'Kunden-Info');
+      const titles = { home: 'Kunden-Info', heizung: 'Heizung', preise: 'Heizölpreise', muell: 'Müll-Abholtermine' };
+      document.getElementById('hdrTitle').textContent = titles[view] || 'Kunden-Info';
+      if (view === 'preise') { renderPrice(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -282,6 +303,7 @@
     document.getElementById('tankSvgPct').textContent = fmtPct(pct);
     document.getElementById('tankSvgLit').textContent = fmtLit(lit, 0) + ' / 16.000 L';
     document.getElementById('oPct').textContent = fmtPct(pct);
+    const hHeat = document.getElementById('homeHeatMeta'); if (hHeat) hHeat.textContent = fmtPct(pct);
     document.getElementById('oLit').textContent = fmtLit(lit, 0);
     document.getElementById('oRes').textContent = (reserveLit >= 0 ? '+' : '') + fmtLit(reserveLit, 0);
     const elapsedDays = diffDays(startR.date, todayIso);
