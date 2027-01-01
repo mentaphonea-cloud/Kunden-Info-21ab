@@ -22,22 +22,22 @@
     .header h1 { margin: 0; font-size: 1.05rem; }
     .header p { margin: 2px 0 0; font-size: 0.72rem; color: var(--muted); }
     .btn-start { background: #1d2534; border: 1px solid #303d54; color: #dbeafe; padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    .portal-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .portal-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
     .tile {
       display: flex; flex-direction: row; align-items: center; text-align: left;
-      gap: 14px; padding: 14px 16px; width: 100%;
+      gap: 16px; padding: 20px 18px; width: 100%; min-height: 112px;
       background: linear-gradient(180deg, #192130 0%, var(--card) 100%);
-      border: 1px solid var(--border); border-radius: 18px; color: var(--text);
+      border: 1px solid var(--border); border-radius: 22px; color: var(--text);
       cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .tile:hover { transform: translateY(-2px); border-color: var(--green); }
-    .tile-icon { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 2rem; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14); }
+    .tile-icon { width: 74px; height: 74px; border-radius: 20px; display: grid; place-items: center; font-size: 2.65rem; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14); }
     .icon-heat { background: linear-gradient(145deg, rgba(245,158,11,0.32), rgba(120,53,15,0.6)); }
     .icon-price { background: linear-gradient(145deg, rgba(59,130,246,0.32), rgba(30,58,138,0.6)); }
     .icon-muell { background: linear-gradient(145deg, rgba(16,185,129,0.28), rgba(6,78,59,0.55)); }
     .tile-body { flex: 1; min-width: 0; }
-    .tile-title { font-size: 1.06rem; font-weight: 800; line-height: 1.2; }
-    .tile-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .tile-title { font-size: 1.24rem; font-weight: 800; line-height: 1.2; }
+    .tile-sub { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
     .tile-meta { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--card-inner); border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
@@ -84,7 +84,7 @@
     .note { margin-top: 12px; padding: 10px 12px; background: var(--card-inner); border-left: 3px solid var(--green); border-radius: 8px; font-size: 0.8rem; color: #cbd5e1; }
     .hidden { display: none !important; }
     .foot { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
-    @media (max-width: 380px) { .tile { padding: 12px; gap: 10px; } .tile-icon { width: 50px; height: 50px; font-size: 1.7rem; } .tile-meta { display: none; } }
+    @media (max-width: 420px) { .tile { padding: 16px 14px; gap: 12px; min-height: 98px; } .tile-icon { width: 62px; height: 62px; font-size: 2.2rem; } .tile-title { font-size: 1.12rem; } .tile-meta { display: none; } }
   </style>
   <script>window.HM_BUNDLE = {"exportedAt":"1.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"01.01.2027, 15:57"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
 </head>
@@ -105,7 +105,7 @@
     <div id="view-home">
       <div class="portal-grid">
         <button type="button" class="tile" onclick="showView('heizung')">
-          <div class="tile-icon icon-heat">🛢️</div>
+          <div class="tile-icon icon-heat" style="color:#fbbf24;"><svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6c0 2.2-2 2.2-2 4.4M22 6c0 2.2-2 2.2-2 4.4M31 6c0 2.2-2 2.2-2 4.4"/><rect x="8" y="15" width="28" height="20" rx="4"/><line x1="14" y1="15" x2="14" y2="35"/><line x1="22" y1="15" x2="22" y2="35"/><line x1="30" y1="15" x2="30" y2="35"/><line x1="11" y1="35" x2="11" y2="39"/><line x1="33" y1="35" x2="33" y2="39"/></svg></div>
           <div class="tile-body">
             <div class="tile-title">Heizung</div>
             <div class="tile-sub">Tankstand, Verbrauch &amp; Wartung</div>
