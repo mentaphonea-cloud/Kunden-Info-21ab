@@ -103,7 +103,7 @@
     }
     .footnote { font-size: 0.72rem; color: var(--muted); text-align: center; margin: 4px 0 0; }
   </style>
-  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":67.09677419354838,"lastReadingDate":"2026-12-27","lastReadingPercent":42,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2026-12-27","percent":42,"liters":6720}],"history":["01.01.2027: Ablesung 40 % (6.400 L von 16.000 L)","27.12.2026: Ablesung 42 % (6.720 L von 16.000 L)","26.12.2026: Ablesung 42 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55 % (8.800 L von 16.000 L)"]},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"","exportedAt":"1.1.2027"};</script>
+  <script>window.HM_EMBEDDED_DATA = {"oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"maints":[],"kellerNote":"","exportedAt":"1.1.2027"};</script>
 </head>
 <body>
   <div class="wrap">
@@ -140,7 +140,7 @@
           <g clip-path="url(#tankClip)">
             <rect id="tankFillRect" x="28" y="85" width="260" height="55" fill="url(#oilGrad)" />
             <line id="tankFillLine" x1="28" y1="85" x2="288" y2="85" stroke="#fcd34d" stroke-width="2" />
-            <line x1="28" y1="106.5" x2="288" y2="106.5" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line id="tankFillLineCrit" x1="28" y1="106.5" x2="288" y2="106.5" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4" />
           </g>
           <text id="tankSvgPct" x="158" y="69" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">– %</text>
           <text id="tankSvgLit" x="158" y="87" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">– / 16.000 L</text>
@@ -153,7 +153,7 @@
       <div class="grid-3">
         <div class="stat"><div class="stat-label">Füllstand</div><div class="stat-val yellow" id="oPct">–</div></div>
         <div class="stat"><div class="stat-label">Inhalt</div><div class="stat-val green" id="oLit">–</div></div>
-        <div class="stat"><div class="stat-label">Bis 25 %</div><div class="stat-val green" id="oRes">–</div></div>
+        <div class="stat"><div class="stat-label">Bis 25,0 %</div><div class="stat-val green" id="oRes">–</div></div>
       </div>
     </div>
 
@@ -173,7 +173,7 @@
         <div class="stat"><div class="stat-label">Tagesverbrauch</div><div class="stat-val green" id="oDay">–</div></div>
         <div class="stat"><div class="stat-label">Wochenverbrauch</div><div class="stat-val blue" id="oWeek">–</div></div>
         <div class="stat"><div class="stat-label">Gesamtverbrauch</div><div class="stat-val" id="oTotal">–</div></div>
-        <div class="stat"><div class="stat-label">Reichweite bis 25 %</div><div class="stat-val yellow" id="oReach">–</div></div>
+        <div class="stat"><div class="stat-label">Reichweite bis 25,0 %</div><div class="stat-val yellow" id="oReach">–</div></div>
       </div>
     </div>
 
@@ -216,6 +216,14 @@
     const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function roundTenth(v) { return Math.round(Number(v) * 10) / 10; }
+    function formatPctDe(v) { return (Number.isFinite(v) ? v : 0).toFixed(1).replace('.', ',') + ' %'; }
+    function formatLiterDe(v, decimals = 0) {
+      return (Number.isFinite(v) ? v : 0).toLocaleString('de-DE', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }) + ' L';
+    }
     function parseIso(isoStr) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
       const parts = isoStr.split('-').map(Number);
@@ -236,10 +244,10 @@
     const oil = d.oil || {
       dailyRateLiters: 80,
       lastReadingDate: '2026-12-16',
-      lastReadingPercent: 45,
+      lastReadingPercent: 45.0,
       readings: [
-        { date: '2026-11-26', percent: 55, liters: 8800 },
-        { date: '2026-12-16', percent: 45, liters: 7200 }
+        { date: '2026-11-26', percent: 55.0, liters: 8800 },
+        { date: '2026-12-16', percent: 45.0, liters: 7200 }
       ],
       history: []
     };
@@ -249,34 +257,36 @@
 
     const sortedReadings = Array.isArray(oil.readings) && oil.readings.length > 0
       ? [...oil.readings].sort((a, b) => a.date.localeCompare(b.date))
-      : [{ date: '2026-11-26', percent: 55, liters: 8800 }];
+      : [{ date: '2026-11-26', percent: 55.0, liters: 8800 }];
 
     const startReading = sortedReadings[0];
-    const startLiters = Math.round(Number(startReading.liters) || 8800);
-    const startPct = Math.round(Number(startReading.percent) || 55);
+    const startPct = roundTenth(Number(startReading.percent) || 55.0);
+    const startLiters = typeof startReading.liters === 'number'
+      ? Number(startReading.liters)
+      : (startPct / 100) * CAPACITY;
 
     const rate = Math.max(0, Number(oil.dailyRateLiters) || 0);
     const baseDate = oil.lastReadingDate || startReading.date;
-    const baseLiters = Math.round(((Number(oil.lastReadingPercent) || 0) / 100) * CAPACITY);
+    const baseLiters = ((Number(oil.lastReadingPercent) || 0) / 100) * CAPACITY;
     const daysSinceLastReading = diffDays(baseDate, todayIso);
 
-    const lit = Math.max(0, Math.min(CAPACITY, Math.round(baseLiters - daysSinceLastReading * rate)));
-    const pct = Math.round((lit / CAPACITY) * 100);
+    const lit = Math.max(0, Math.min(CAPACITY, baseLiters - daysSinceLastReading * rate));
+    const pct = roundTenth((lit / CAPACITY) * 100);
     const reserveLit = lit - CRITICAL_LITERS;
 
     const elapsedDays = diffDays(startReading.date, todayIso);
     const totalUsedLiters = Math.max(0, startLiters - lit);
-    const totalUsedPct = Math.max(0, startPct - pct);
+    const totalUsedPct = Math.max(0, roundTenth(startPct - pct));
 
     // SVG-Tankhöhe dynamisch berechnen (y=18 ist 100%, y=136 ist 0%)
-    const tankH = Math.round((pct / 100) * 118);
+    const tankH = (pct / 100) * 118;
     const tankY = 136 - tankH;
-    document.getElementById('tankFillRect').setAttribute('y', tankY);
-    document.getElementById('tankFillRect').setAttribute('height', tankH);
-    document.getElementById('tankFillLine').setAttribute('y1', tankY);
-    document.getElementById('tankFillLine').setAttribute('y2', tankY);
-    document.getElementById('tankSvgPct').textContent = pct + ' %';
-    document.getElementById('tankSvgLit').textContent = lit.toLocaleString('de-DE') + ' / 16.000 L';
+    document.getElementById('tankFillRect').setAttribute('y', tankY.toFixed(1));
+    document.getElementById('tankFillRect').setAttribute('height', tankH.toFixed(1));
+    document.getElementById('tankFillLine').setAttribute('y1', tankY.toFixed(1));
+    document.getElementById('tankFillLine').setAttribute('y2', tankY.toFixed(1));
+    document.getElementById('tankSvgPct').textContent = formatPctDe(pct);
+    document.getElementById('tankSvgLit').textContent = formatLiterDe(lit, 0) + ' / 16.000 L';
 
     const statusBadge = document.getElementById('tankStatusBadge');
     if (pct <= CRITICAL_PCT) {
@@ -287,17 +297,18 @@
       statusBadge.className = 'badge badge-yellow';
     }
 
-    document.getElementById('oPct').textContent = pct + ' %';
-    document.getElementById('oLit').textContent = lit.toLocaleString('de-DE') + ' L';
+    document.getElementById('oPct').textContent = formatPctDe(pct);
+    document.getElementById('oLit').textContent = formatLiterDe(lit, 0);
     const resEl = document.getElementById('oRes');
-    resEl.textContent = (reserveLit >= 0 ? '+' : '') + reserveLit.toLocaleString('de-DE') + ' L';
-    resEl.className = 'stat-val ' + (reserveLit >= 0 ? 'green' : 'red');
+    const reserveRounded = Math.round(reserveLit);
+    resEl.textContent = (reserveRounded >= 0 ? '+' : '') + formatLiterDe(reserveRounded, 0);
+    resEl.className = 'stat-val ' + (reserveRounded >= 0 ? 'green' : 'red');
 
-    document.getElementById('oStartInfo').textContent = 'Startstand: ' + formatDeDate(startReading.date) + ' (' + startPct + ' % / ' + startLiters.toLocaleString('de-DE') + ' L)';
+    document.getElementById('oStartInfo').textContent = 'Startstand: ' + formatDeDate(startReading.date) + ' (' + formatPctDe(startPct) + ' / ' + formatLiterDe(startLiters, 0) + ')';
     document.getElementById('oDaysInfo').textContent = elapsedDays + (elapsedDays === 1 ? ' Tag' : ' Tage');
-    document.getElementById('oDay').textContent = '~ ' + Math.round(rate).toLocaleString('de-DE') + ' L / Tag';
-    document.getElementById('oWeek').textContent = '~ ' + Math.round(rate * 7).toLocaleString('de-DE') + ' L / Wo.';
-    document.getElementById('oTotal').textContent = totalUsedLiters.toLocaleString('de-DE') + ' L (' + totalUsedPct + ' %)';
+    document.getElementById('oDay').textContent = '~ ' + formatLiterDe(rate, 1) + ' / Tag';
+    document.getElementById('oWeek').textContent = '~ ' + formatLiterDe(rate * 7, 1) + ' / Wo.';
+    document.getElementById('oTotal').textContent = formatLiterDe(totalUsedLiters, 0) + ' (' + formatPctDe(totalUsedPct) + ')';
 
     const reachEl = document.getElementById('oReach');
     if (rate > 0) {
