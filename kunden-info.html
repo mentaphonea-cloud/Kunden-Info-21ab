@@ -609,13 +609,13 @@
     document.getElementById('pOrderBadge').textContent = orderOpen+' offen';
     function formatOrderTwoLines(it) {
       const raw = String((it && (it.text || it.title)) || '');
-      const idx = raw.search(/d[d.,]*s*€s*/s*100s*L/i);
+      const idx = raw.search(/\d[\d.,]*\s*€\s*\/\s*100\s*L/i);
       if (idx > 0) {
-        const line1 = raw.slice(0, idx).replace(/s*[•|·-]s*$/, '').trim();
+        const line1 = raw.slice(0, idx).replace(/\s*[•|·-]\s*$/, '').trim();
         const line2 = raw.slice(idx).trim();
         return '<div class="order-lines"><span>'+esc(line1)+'</span><span>'+esc(line2)+'</span></div>';
       }
-      const parts = raw.split(/s*•s*/);
+      const parts = raw.split(/\s*•\s*/);
       if (parts.length >= 3) {
         const line1 = parts.slice(0, 2).join(' • ');
         const line2 = parts.slice(2).join(' • ');
