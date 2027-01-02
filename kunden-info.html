@@ -283,8 +283,20 @@
     .hidden { display: none !important; }
     .foot { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
     @media (max-width: 420px) { .tile { padding: 16px; gap: 10px; } .tile-icon { width: 58px; height: 58px; } .tile-title { font-size: 1.24rem; } .tile-meta { font-size: 0.82rem; padding: 6px 10px; } }
+    .fbh-stage { position: relative; width: 100%; max-width: 260px; aspect-ratio: 1 / 1; margin: 0 auto 10px; border-radius: 12px; overflow: hidden; background: #0b0e14; border: 1px solid #202938; }
+    .fbh-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .fbh-needle-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .fbh-dig { position: absolute; left: 50%; top: 72.5%; transform: translate(-50%, -50%); background: rgba(11,15,21,0.96); border: 1px solid rgba(52,211,153,0.45); border-radius: 7px; padding: 2px 8px; z-index: 3; font-size: 1rem; font-weight: 800; color: #34d399; white-space: nowrap; }
+    .fbh-dig.is-crit { border-color: rgba(248,113,113,0.7); color: #f87171; }
+    .fbh-pill { position: absolute; left: 50%; top: 86.5%; transform: translate(-50%, -50%); z-index: 3; background: rgba(8,22,18,0.95); border: 1px solid rgba(52,211,153,0.5); color: #34d399; border-radius: 999px; padding: 1px 10px; font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+    .fbh-pill.is-crit { background: rgba(34,10,12,0.95); border-color: rgba(248,113,113,0.7); color: #f87171; }
+    .fbh-btn-row { display: flex; gap: 8px; margin-top: 8px; }
+    .fbh-btn { flex: 1; background: #1d2534; border: 1px solid #303d54; color: #e6edf3; padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .fbh-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999; }
+    .fbh-modal-bg.open { display: flex; }
+    .fbh-modal { width: min(540px, 96vw); background: #141a24; border: 1px solid #253042; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 88vh; overflow-y: auto; }
   </style>
-  <script>window.HM_BUNDLE = {"exportedAt":"2.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"02.01.2027, 06:55"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"orders":[{"date":"2027-01-02","deliveryDate":"2027-02-19","liters":6000,"price100":139.43,"total":"8.365,80 €","text":"Lieferung bis 19.02.2027 • 6.000 L • 139,43 € / 100 L • Gesamt: 8.365,80 €","done":false},{"date":"2026-11-15","deliveryDate":"2026-11-27","liters":6000,"price100":165.31,"total":"9.918,60 €","text":"Lieferung bis 27.11.2026 • 6.000 L • 165,31 € / 100 L • Gesamt: 9.918,60 €","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
+  <script>window.HM_BUNDLE = {"exportedAt":"2.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"02.01.2027, 06:55"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"orders":[{"date":"2027-01-02","deliveryDate":"2027-02-19","liters":6000,"price100":139.43,"total":"8.365,80 €","text":"Lieferung bis 19.02.2027 • 6.000 L • 139,43 € / 100 L • Gesamt: 8.365,80 €","done":false},{"date":"2026-11-15","deliveryDate":"2026-11-27","liters":6000,"price100":165.31,"total":"9.918,60 €","text":"Lieferung bis 27.11.2026 • 6.000 L • 165,31 € / 100 L • Gesamt: 9.918,60 €","done":true}],"maints":[],"fbh":[{"date":"2026-12-28","temp":37},{"date":"2026-12-30","temp":38.5},{"date":"2027-01-01","temp":36},{"date":"2027-01-02","temp":40}],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
 </head>
 <body>
   <div class="wrap">
@@ -389,6 +401,28 @@
       </div>
 
       <div class="card">
+        <div class="card-top">
+          <div><div class="card-title">🌡️ Fußbodenheizung - Vorlauftemperatur</div><div class="card-sub">Soll: 35–40 °C • Kritisch ab 42 °C</div></div>
+          <span class="badge badge-green" id="fbhBadge">Normal</span>
+        </div>
+        <div class="fbh-stage">
+          <img src="vorlauf-skala.jpeg" alt="Fußbodenheizung Vorlauftemperatur" class="fbh-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='vorlauf-skala.png';}" />
+          <svg class="fbh-needle-svg" viewBox="0 0 200 200">
+            <g id="fbhExportNeedle" transform="rotate(0 100 99)">
+              <polygon points="97.2,107 100,32 102.8,107 100,117" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9" />
+              <circle cx="100" cy="99" r="6.5" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="100" cy="99" r="2.2" fill="#0f172a" />
+            </g>
+          </svg>
+          <div class="fbh-dig" id="fbhExportDig">36,0 °C</div>
+          <div class="fbh-pill" id="fbhExportPill">✓ Normal</div>
+        </div>
+        <div class="fbh-btn-row">
+          <button type="button" class="fbh-btn" onclick="openFbhModal()">📈 Verlauf &amp; Diagramm anzeigen</button>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-top"><div class="card-title">🛠️ Störungen &amp; Reparaturen</div><span class="badge badge-red" id="faultBadge">0 offen</span></div>
         <div id="oFaults"><p class="empty-text">Keine Störungen eingetragen.</p></div>
       </div>
@@ -464,6 +498,18 @@
     </div>
 
     <p class="foot" id="metaStand"></p>
+  </div>
+  <div class="fbh-modal-bg" id="fbhModalBg" onclick="if(event.target===this) closeFbhModal()">
+    <div class="fbh-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>📈 Vorlauftemperatur-Verlauf</strong>
+        <button type="button" class="fbh-btn" style="flex:0 0 auto; padding:4px 10px;" onclick="closeFbhModal()">✕</button>
+      </div>
+      <div style="background:#0e131b; border:1px solid #202938; border-radius:12px; padding:8px;">
+        <svg id="fbhModalSvg" viewBox="0 0 520 175" style="width:100%; height:175px; display:block;"></svg>
+      </div>
+      <div id="fbhModalList" class="history-list" style="margin-bottom:0;"></div>
+    </div>
   </div>
 
   <script>
@@ -779,6 +825,38 @@
       muellMetaEl.textContent = 'Stand ' + aha.updatedAt.split(',')[0];
     }
     if (b.exportedAt) document.getElementById('metaStand').textContent = 'Stand Export: ' + b.exportedAt + ' • Nur Informationsanzeige';
+    const fbhList = (Array.isArray(b.fbh) && b.fbh.length) ? [...b.fbh].sort((a,c)=>a.date.localeCompare(c.date)) : [{ date: todayIso, temp: 36.0 }];
+    const latestFbh = fbhList[fbhList.length - 1] || { date: todayIso, temp: 36.0 };
+    const fbhTemp = Math.max(0, Math.min(60, Number(latestFbh.temp) || 36.0));
+    const fbhDeg = -135 + (fbhTemp / 60) * 270;
+    const fbhCrit = fbhTemp >= 42;
+    const fbhSoll = fbhTemp >= 35 && fbhTemp <= 40;
+    const eNeedle = document.getElementById('fbhExportNeedle');
+    if (eNeedle) eNeedle.setAttribute('transform', 'rotate(' + fbhDeg.toFixed(1) + ' 100 99)');
+    const eDig = document.getElementById('fbhExportDig');
+    if (eDig) { eDig.textContent = fbhTemp.toFixed(1).replace('.', ',') + ' °C'; eDig.classList.toggle('is-crit', fbhCrit); }
+    const ePill = document.getElementById('fbhExportPill');
+    const eBadge = document.getElementById('fbhBadge');
+    if (ePill) { ePill.textContent = fbhCrit ? '⚠ Kritisch' : '✓ Normal'; ePill.classList.toggle('is-crit', fbhCrit); }
+    if (eBadge) { eBadge.textContent = fbhCrit ? 'Kritisch (≥ 42 °C)' : (fbhSoll ? 'Soll-Bereich' : 'Normal'); eBadge.className = 'badge ' + (fbhCrit ? 'badge-red' : 'badge-green'); }
+    function openFbhModal() {
+      const mList = document.getElementById('fbhModalList');
+      if (mList) mList.innerHTML = [...fbhList].reverse().map(r => '<div class="history-item">🌡️ <span>' + esc(fmtDeDate(r.date)) + ' – <strong>' + Number(r.temp).toFixed(1).replace('.', ',') + ' °C</strong></span></div>').join('');
+      const mSvg = document.getElementById('fbhModalSvg');
+      if (mSvg) {
+        const pl=38, pr=502, pt=16, pb=145, yMin=20, yMax=60;
+        const yp = v => pb - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * (pb - pt);
+        const yCrit = yp(42);
+        let g = '<rect x="'+pl+'" y="'+pt+'" width="'+(pr-pl)+'" height="'+(yCrit-pt)+'" fill="rgba(239,68,68,0.15)" />';
+        g += '<line x1="'+pl+'" y1="'+yCrit+'" x2="'+pr+'" y2="'+yCrit+'" stroke="#ef4444" stroke-dasharray="4 3" />';
+        const coords = fbhList.map((r,i)=>({ x: fbhList.length===1?(pl+pr)/2:pl+(i/(fbhList.length-1))*(pr-pl), y: yp(r.temp), r }));
+        g += '<polyline points="'+coords.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)).join(' ')+'" fill="none" stroke="#34d399" stroke-width="2.5" />';
+        coords.forEach(c => { g += '<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="4" fill="'+(c.r.temp>=42?'#ef4444':'#34d399')+'" />'; g += '<text x="'+c.x.toFixed(1)+'" y="'+(pb+18)+'" text-anchor="middle" fill="#94a3b8" font-size="9">'+esc(fmtDeDate(c.r.date).slice(0,5))+'</text>'; });
+        mSvg.innerHTML = g;
+      }
+      document.getElementById('fbhModalBg').classList.add('open');
+    }
+    function closeFbhModal() { document.getElementById('fbhModalBg').classList.remove('open'); }
   </script>
 </body>
 </html>
