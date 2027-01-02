@@ -609,25 +609,28 @@
     document.getElementById('pOrderBadge').textContent = orderOpen+' offen';
     function formatOrderTwoLines(it) {
       const raw = String((it && (it.text || it.title)) || '');
-      const idx = raw.search(/\d[\d.,]*\s*€\s*\/\s*100\s*L/i);
+      const dateStr = (it && it.date) ? fmtDeDate(it.date) : '';
+      const hasDateAlready = /bestellts+am/i.test(raw);
+      const withDate = (dateStr && !hasDateAlready) ? ('Bestellt am ' + dateStr + (raw ? ' • ' + raw : '')) : raw;
+      const idx = withDate.search(/\d[\d.,]*\s*€\s*\/\s*100\s*L/i);
       if (idx > 0) {
-        const line1 = raw.slice(0, idx).replace(/\s*[•|·-]\s*$/, '').trim();
-        const line2 = raw.slice(idx).trim();
+        const line1 = withDate.slice(0, idx).replace(/\s*[•|·-]\s*$/, '').trim();
+        const line2 = withDate.slice(idx).trim();
         return '<div class="order-lines"><span>'+esc(line1)+'</span><span>'+esc(line2)+'</span></div>';
       }
-      const parts = raw.split(/\s*•\s*/);
+      const parts = withDate.split(/\s*•\s*/);
       if (parts.length >= 3) {
         const line1 = parts.slice(0, 2).join(' • ');
         const line2 = parts.slice(2).join(' • ');
         return '<div class="order-lines"><span>'+esc(line1)+'</span><span>'+esc(line2)+'</span></div>';
       }
-      return '<div class="order-lines"><span>'+esc(raw)+'</span></div>';
+      return '<div class="order-lines"><span>'+esc(withDate)+'</span></div>';
     }
     const orderHtml = orders.length ? '<div class="history-list" style="margin-bottom:0">'+orders.map(o=>{
       const it = typeof o === 'string' ? { text: o, done: false } : (o || {});
       const isDone = Boolean(it.done);
       const cls = isDone ? 'is-done' : 'is-pending';
-      const statusHtml = isDone ? '<span class="order-status is-done">✅ Erledigt</span>' : '<span class="order-status is-pending">⏳ Anstehend</span>';
+      const statusHtml = isDone ? '<span class="order-status is-done" title="Erledigt" aria-label="Erledigt">✅</span>' : '<span class="order-status is-pending" title="Anstehend" aria-label="Anstehend">⏳</span>';
       return '<div class="order-item '+cls+'">'+formatOrderTwoLines(it)+statusHtml+'</div>';
     }).join('')+'</div>' : '<p class="empty-text">Keine Bestellungen eingetragen.</p>';
     document.getElementById('oOrders').innerHTML = orderHtml;
