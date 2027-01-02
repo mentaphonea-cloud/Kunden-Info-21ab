@@ -353,7 +353,7 @@
           <span class="badge badge-green" id="tankStatusBadge">Ausreichend</span>
         </div>
         <div class="tank-box">
-          <img src="tank-leer.png" alt="Öltank Querschnitt" class="tank-image" />
+          <img src="tank-leer.jpeg" alt="Öltank Querschnitt" class="tank-image" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='tank-leer.png';}" />
           <div class="oil-clip-mask">
             <div class="oil-viewport">
               <div class="oil-level" id="oilLevel"></div>
@@ -416,7 +416,10 @@
       <div class="card">
         <div class="card-top">
           <div><div class="card-title">📈 Heizölpreisverlauf</div><div class="card-sub">Burgdorf (31303) / Region Hannover</div></div>
-          <span class="badge badge-green" id="pRangeBadge">Heute</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+            <button type="button" id="pRefreshBtn" onclick="fetchLiveOilPrice(true)" style="background:#1e293b; border:1px solid rgba(96,165,250,0.45); color:#93c5fd; padding:3px 9px; border-radius:999px; font-size:0.7rem; font-weight:600; cursor:pointer;">🔄 Aktualisieren</button>
+            <span class="badge badge-green" id="pRangeBadge">Heute</span>
+          </div>
         </div>
         <div class="price-range-bar">
           <button type="button" class="range-btn active" data-range="today" onclick="selectPriceRange('today')">Heute</button>
@@ -556,17 +559,27 @@
     document.getElementById('homeOilMeta').textContent = fmtEur(latestLivePrice) + ' / 100 L';
 
     const PRICE_DATA = {
-      today: { badge: 'Heute', avgLabel: 'Ø Tagespreis (100 L)', spanLabel: 'Spanne heute', note: 'Burgdorf (31303) / Region Hannover, 6.000 L inkl. MwSt.', weeklyHover: false, points: [{ label: '06:00', val: 141.90 }, { label: '09:00', val: 141.85 }, { label: '12:00', val: 141.20 }, { label: '15:00', val: latestLivePrice }, { label: 'Jetzt', val: latestLivePrice }] },
+      today: { badge: 'Heute', avgLabel: 'Ø Tagespreis (100 L)', spanLabel: 'Spanne heute', note: 'Burgdorf (31303) / Region Hannover, 6.000 L inkl. MwSt. (Maus über Kurve für Stundenverlauf).', hourlyHover: true, weeklyHover: false, points: [{ label: '06:00', val: 141.90 }, { label: '09:00', val: 141.85 }, { label: '12:00', val: 141.20 }, { label: '15:00', val: latestLivePrice }, { label: 'Jetzt', val: latestLivePrice }] },
       '3m': { badge: '3 Monate', avgLabel: 'Ø 3 Monate (100 L)', spanLabel: '3-Monats-Spanne', note: 'Maus/Finger über Kurve für Wochenwerte.', weeklyHover: true, weeksCount: 13, startDate: '2026-10-02', points: [{ label: 'Okt 26', val: 175.23 }, { label: 'Nov 26', val: 163.84 }, { label: 'Anf. Dez', val: 151.40 }, { label: 'Mit. Dez', val: 145.54 }, { label: 'Aktuell', val: latestLivePrice }] },
       '6m': { badge: '6 Monate', avgLabel: 'Ø 6 Monate (100 L)', spanLabel: '6-Monats-Spanne', note: 'Maus/Finger über Kurve für Wochenwerte.', weeklyHover: true, weeksCount: 26, startDate: '2026-07-03', points: [{ label: 'Jul 26', val: 121.00 }, { label: 'Aug 26', val: 128.90 }, { label: 'Okt 26', val: 175.23 }, { label: 'Nov 26', val: 163.84 }, { label: 'Aktuell', val: latestLivePrice }] },
       '12m': { badge: '12 Monate', avgLabel: 'Ø 12 Monate (100 L)', spanLabel: '12-Monats-Spanne', note: 'Maus/Finger über Kurve für 52 Wochenwerte.', weeklyHover: true, weeksCount: 52, startDate: '2026-01-02', points: [{ label: 'Jan 26', val: 88.30 }, { label: 'Jun 26', val: 116.50 }, { label: 'Sep 26', val: 179.54 }, { label: 'Dez 26', val: 145.54 }, { label: 'Aktuell', val: latestLivePrice }] }
     };
-    let activeRange = 'today', curCoords = [], curWeeks = [];
+    let activeRange = 'today', curCoords = [], curWeeks = [], curHours = [];
+    function buildHours(cfg, coords) {
+      if (!cfg.hourlyHover || coords.length < 2) return [];
+      const startH = 6, endH = Math.max(15, Math.min(23, new Date().getHours())), steps = Math.max(1, endH - startH), out = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, sf = t * (coords.length - 1), si = Math.min(coords.length - 2, Math.floor(sf)), lt = sf - si, c0 = coords[si], c1 = coords[si + 1];
+        const hh = String(startH + i).padStart(2, '0');
+        out.push({ x: c0.x + (c1.x - c0.x) * lt, y: c0.y + (c1.y - c0.y) * lt, val: c0.val + (c1.val - c0.val) * lt, label: i === steps ? ('Jetzt (' + hh + ':00 Uhr)') : (hh + ':00 Uhr') });
+      }
+      return out;
+    }
     function isoWeek(dt) { const d = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate())); const dn = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate()+4-dn); const ys = new Date(Date.UTC(d.getUTCFullYear(),0,1)); return Math.ceil((((d-ys)/86400000)+1)/7); }
     function buildWeeks(cfg, coords) { if (!cfg.weeklyHover || !cfg.weeksCount || coords.length < 2) return []; const start = parseIso(cfg.startDate) || new Date(2026,0,2); const out = []; for (let w=0; w<=cfg.weeksCount; w++) { const t = w/cfg.weeksCount, sf = t*(coords.length-1), si = Math.min(coords.length-2, Math.floor(sf)), lt = sf-si, c0 = coords[si], c1 = coords[si+1]; const sd = new Date(start.getTime()+w*7*MS_PER_DAY), kw = isoWeek(sd), ds = sd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}); out.push({ x: c0.x+(c1.x-c0.x)*lt, y: c0.y+(c1.y-c0.y)*lt, val: c0.val+(c1.val-c0.val)*lt, label: w===cfg.weeksCount ? ('Aktuell (KW '+kw+')') : ('KW '+kw+' • '+ds) }); } return out; }
     function hidePTip() { document.getElementById('pTooltip').classList.remove('visible'); document.getElementById('pHoverGuide').setAttribute('opacity','0'); document.getElementById('pHoverDot').setAttribute('opacity','0'); }
     function showPTip(x,y,lbl,val) { const box = document.getElementById('pChartBox'), svg = document.getElementById('pSvg'), tip = document.getElementById('pTooltip'), br = box.getBoundingClientRect(), sr = svg.getBoundingClientRect(); tip.innerHTML = '<span>'+esc(lbl)+'</span>'+fmtEur(val)+' / 100 L'; tip.style.left = ((sr.left-br.left)+x*(sr.width/360))+'px'; tip.style.top = ((sr.top-br.top)+y*(sr.height/132))+'px'; tip.classList.add('visible'); const g = document.getElementById('pHoverGuide'); g.setAttribute('x1',x.toFixed(1)); g.setAttribute('x2',x.toFixed(1)); g.setAttribute('opacity','1'); const hd = document.getElementById('pHoverDot'); hd.setAttribute('cx',x.toFixed(1)); hd.setAttribute('cy',y.toFixed(1)); hd.setAttribute('opacity','1'); }
-    function scrubPrice(cx) { const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today, sr = document.getElementById('pSvg').getBoundingClientRect(); if (!sr.width) return; const xSvg = ((cx-sr.left)/sr.width)*360, list = (cfg.weeklyHover && curWeeks.length) ? curWeeks : curCoords; if (!list.length) return; let best = list[0], bd = Math.abs(xSvg-best.x); for (let i=1;i<list.length;i++){ const d = Math.abs(xSvg-list[i].x); if (d<bd){bd=d;best=list[i];}} showPTip(best.x,best.y,best.label,best.val); }
+    function scrubPrice(cx) { const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today, sr = document.getElementById('pSvg').getBoundingClientRect(); if (!sr.width) return; const xSvg = ((cx-sr.left)/sr.width)*360, list = (cfg.hourlyHover && curHours.length) ? curHours : ((cfg.weeklyHover && curWeeks.length) ? curWeeks : curCoords); if (!list.length) return; let best = list[0], bd = Math.abs(xSvg-best.x); for (let i=1;i<list.length;i++){ const d = Math.abs(xSvg-list[i].x); if (d<bd){bd=d;best=list[i];}} showPTip(best.x,best.y,best.label,best.val); }
     function renderPrice() {
       const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today;
       document.getElementById('pRangeBadge').textContent = cfg.badge; document.getElementById('pAvgLabel').textContent = cfg.avgLabel; document.getElementById('pSpanLabel').textContent = cfg.spanLabel; document.getElementById('pFootnote').textContent = cfg.note;
@@ -576,6 +589,7 @@
       document.getElementById('pYMax').textContent = yMax+' €'; document.getElementById('pYMid').textContent = yMid+' €'; document.getElementById('pYMin').textContent = yMin+' €';
       const pl=44,pr=344,pt=18,pb=102,sv=Math.max(1,yMax-yMin);
       curCoords = cfg.points.map((p,i)=>({ x: cfg.points.length===1?194:pl+(i/(cfg.points.length-1))*(pr-pl), y: pb-((p.val-yMin)/sv)*(pb-pt), label:p.label, val:p.val }));
+      curHours = buildHours(cfg, curCoords);
       curWeeks = buildWeeks(cfg, curCoords);
       document.getElementById('pLine').setAttribute('points', curCoords.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)).join(' '));
       document.getElementById('pArea').setAttribute('points', [curCoords[0].x.toFixed(1)+','+pb, ...curCoords.map(c=>c.x.toFixed(1)+','+c.y.toFixed(1)), curCoords[curCoords.length-1].x.toFixed(1)+','+pb].join(' '));
@@ -588,6 +602,78 @@
     ov.addEventListener('mousemove', e=>scrubPrice(e.clientX)); ov.addEventListener('mouseleave', hidePTip);
     ov.addEventListener('touchmove', e=>{ if(e.touches&&e.touches[0]) scrubPrice(e.touches[0].clientX); }, {passive:true}); ov.addEventListener('touchend', hidePTip);
     renderPrice();
+
+    const TARGET_OIL_URL = 'https://www.heizoel24.de/heizoelpreise/niedersachsen/region-hannover/burgdorf-31303';
+    const LIVE_PRICE_CACHE_KEY = 'hm_kunden_oil_price_live_v1';
+
+    function parseOilPriceFromHtml(htmlText) {
+      const patterns = [
+        /(\d{2,3},\d{2})\s*€\s*(?:pro\s*100\s*Liter|\/\s*100\s*l)/i,
+        /6\.000\s*Liter[^€]{0,120}(\d{2,3},\d{2})\s*€/i
+      ];
+      for (const re of patterns) {
+        const m = htmlText.match(re);
+        if (m && m[1]) {
+          const num = parseFloat(m[1].replace(',', '.'));
+          if (num >= 60 && num <= 300) return num;
+        }
+      }
+      return null;
+    }
+
+    function applyUpdatedOilPrice(val, dateStr) {
+      const rounded = Math.round(val * 100) / 100;
+      PRICE_DATA.today.points[PRICE_DATA.today.points.length - 1].val = rounded;
+      ['3m', '6m', '12m'].forEach(k => {
+        PRICE_DATA[k].points[PRICE_DATA[k].points.length - 1].val = rounded;
+      });
+      const homeMeta = document.getElementById('homeOilMeta');
+      if (homeMeta) homeMeta.textContent = fmtEur(rounded) + ' / 100 L';
+      renderPrice();
+      const liveRow = document.getElementById('pLiveRow');
+      if (liveRow) liveRow.innerHTML = '<span>✓ Live: ' + fmtEur(rounded) + ' / 100 L (' + esc(dateStr) + ')</span>';
+    }
+
+    async function fetchLiveOilPrice(manual) {
+      const btn = document.getElementById('pRefreshBtn');
+      const liveRow = document.getElementById('pLiveRow');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Suche...'; }
+      if (liveRow) liveRow.innerHTML = '<span>Frage aktuellen Preis (6.000 L) ab...</span>';
+
+      const proxies = [
+        (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+        (u) => 'https://corsproxy.io/?' + encodeURIComponent(u),
+        (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+      ];
+      let found = null;
+      for (const buildUrl of proxies) {
+        try {
+          const res = await fetch(buildUrl(TARGET_OIL_URL));
+          if (!res.ok) continue;
+          const text = await res.text();
+          const p = parseOilPriceFromHtml(text);
+          if (p !== null) { found = p; break; }
+        } catch (_) {}
+      }
+
+      const nowStr = new Date().toLocaleString('de-DE', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      if (found !== null) {
+        try { localStorage.setItem(LIVE_PRICE_CACHE_KEY, JSON.stringify({ price: found, updatedAt: nowStr })); } catch (_) {}
+        applyUpdatedOilPrice(found, nowStr);
+      } else if (liveRow) {
+        liveRow.innerHTML = '<span>' + (manual ? 'Abruf blockiert/offline – letzter Wert aktiv.' : 'Offline: letzter Wert aktiv.') + '</span>';
+      }
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 Aktualisieren'; }
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(LIVE_PRICE_CACHE_KEY) || 'null');
+      if (cached && Number.isFinite(Number(cached.price))) {
+        applyUpdatedOilPrice(Number(cached.price), cached.updatedAt || 'gespeichert');
+      }
+    } catch (_) {}
 
     const hist = Array.isArray(oil.history) ? oil.history : [];
     document.getElementById('oHist').innerHTML = hist.length ? hist.map(h=>'<div class="history-item">🛢️ <span>'+esc(h)+'</span></div>').join('') : '<p class="empty-text">Keine Ablesungen eingetragen.</p>';
