@@ -330,7 +330,7 @@
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Nächste Termine</th><th>Rhythmus</th></tr></thead>
+            <thead><tr><th>Nächste Termine</th></tr></thead>
             <tbody id="ahaBody"></tbody>
           </table>
         </div>
@@ -598,7 +598,7 @@
       const list = Array.isArray(c.dates) ? c.dates : [];
       const nextIdx = list.findIndex(x => { const iso = toIso(x); return !iso || iso >= todayIso; });
       const lines = list.map((dStr,i)=>{ const iso=toIso(dStr); const cls=(iso&&iso<todayIso)?'past':(i===nextIdx?'next':''); return '<span class="'+cls+'">'+esc(dStr)+(i===nextIdx?' (nächster Termin)':'')+'</span>'; }).join('');
-      return '<tr class="cat-row"><td colspan="2"><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span><span style="display:flex;align-items:center;">'+esc(c.title)+'</span></span></td></tr><tr><td><div class="dates">'+lines+'</div></td><td>'+esc(c.frequency||'14-täglich')+'</td></tr>';
+      return '<tr class="cat-row"><td><span class="cat-title"><span class="icon" style="background:'+(c.color||'#475569')+'">'+(c.icon||'🗑️')+'</span><span style="display:flex;align-items:center;">'+esc(c.title)+'</span></span></td></tr><tr><td><div class="dates">'+lines+'</div></td></tr>';
     }).join('');
     const nextCat = cats.find(c => c && c._nextIso && c._nextIso !== '9999-12-31');
     const muellMetaEl = document.getElementById('homeMuellMeta');
