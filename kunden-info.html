@@ -249,6 +249,13 @@
     .info-bar { display: flex; justify-content: space-between; align-items: center; background: var(--card-inner); border: 1px solid #202938; border-radius: 10px; padding: 8px 11px; font-size: 0.76rem; color: #cbd5e1; margin-bottom: 10px; }
     .history-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
     .history-item { background: var(--card-inner); border: 1px solid #202938; border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; display: flex; align-items: center; gap: 8px; }
+    .order-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; border: 1px solid transparent; }
+    .order-item.is-pending { background: rgba(185, 28, 28, 0.22); border-color: rgba(248, 113, 113, 0.45); }
+    .order-item.is-done { background: rgba(5, 150, 105, 0.22); border-color: rgba(52, 211, 153, 0.48); }
+    .order-lines { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .order-status { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .order-status.is-pending { background: rgba(239, 68, 68, 0.24); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.5); }
+    .order-status.is-done { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.5); }
     .notes-box { background: var(--card-inner); border: 1px solid #202938; border-radius: 10px; padding: 11px; font-size: 0.78rem; color: var(--muted); }
     .empty-text { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 10px 0 4px; margin: 0; }
     .price-range-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
@@ -277,7 +284,7 @@
     .foot { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
     @media (max-width: 420px) { .tile { padding: 16px; gap: 10px; } .tile-icon { width: 58px; height: 58px; } .tile-title { font-size: 1.24rem; } .tile-meta { font-size: 0.82rem; padding: 6px 10px; } }
   </style>
-  <script>window.HM_BUNDLE = {"exportedAt":"2.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"02.01.2027, 06:55"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"orders":[{"date":"2026-11-15","deliveryDate":"2026-11-27","liters":6000,"price100":165.31,"total":"9.918,60 €","text":"Lieferung bis 27.11.2026 • 6.000 L • 165,31 € / 100 L • Gesamt: 9.918,60 €","done":false},{"date":"2027-01-02","deliveryDate":"2027-02-19","liters":6000,"price100":139.43,"total":"8.365,80 €","text":"Lieferung bis 19.02.2027 • 6.000 L • 139,43 € / 100 L • Gesamt: 8.365,80 €","done":false}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
+  <script>window.HM_BUNDLE = {"exportedAt":"2.1.2027","oil":{"dailyRateLiters":64.44444444444444,"lastReadingDate":"2027-01-01","lastReadingPercent":40.5,"readings":[{"date":"2026-11-26","percent":55,"liters":8800},{"date":"2026-12-16","percent":45,"liters":7200},{"date":"2026-12-22","percent":43,"liters":6880},{"date":"2026-12-26","percent":42,"liters":6720},{"date":"2027-01-01","percent":40.5,"liters":6480}],"history":["01.01.2027: Ablesung 40,5 % (6.480 L von 16.000 L)","26.12.2026: Ablesung 42,0 % (6.720 L von 16.000 L)","22.12.2026: Ablesung 43,0 % (6.880 L von 16.000 L)","16.12.2026: Ablesung 45,0 % (7.200 L von 16.000 L)","26.11.2026: Startstand 55,0 % (8.800 L von 16.000 L)"]},"oilPrice":{"price":140.44,"updatedAt":"02.01.2027, 06:55"},"faults":[{"date":"2026-12-22","text":"Kein Warmwasser / Druckabfall - Firma Krohne war ab Mittag vor Ort, Störung behoben","done":true},{"date":"2026-12-21","text":"Kein Warmwasser / Druckabfall - Firma Krohne war am Vormittag vor Ort, Störung behoben","done":true}],"orders":[{"date":"2027-01-02","deliveryDate":"2027-02-19","liters":6000,"price100":139.43,"total":"8.365,80 €","text":"Lieferung bis 19.02.2027 • 6.000 L • 139,43 € / 100 L • Gesamt: 8.365,80 €","done":false},{"date":"2026-11-15","deliveryDate":"2026-11-27","liters":6000,"price100":165.31,"total":"9.918,60 €","text":"Lieferung bis 27.11.2026 • 6.000 L • 165,31 € / 100 L • Gesamt: 9.918,60 €","done":true}],"maints":[],"kellerNote":"FEHLER! \naktuell weiterhin Druckabfall Warmwasserkreislauf vom Heizkessel zu dem Wärmetauscher Warmwasser und dem Wärmetauscher Heizung","aha":{"updatedAt":"01.01.2027, 15:56","sourceType":"fallback","address":"Ramlinger Straße 21a, Burgdorf","categories":[{"key":"restabfall","title":"Restabfall","icon":"🗑️","color":"#475569","frequency":"14-täglich","dates":["Freitag, 18.12.2026","Samstag, 02.01.2027 *","Freitag, 15.01.2027"]},{"key":"bioabfall","title":"Bioabfall","icon":"🍂","color":"#78350f","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"papier","title":"Papier","icon":"📰","color":"#1d4ed8","frequency":"14-täglich","dates":["Donnerstag, 24.12.2026 *","Freitag, 08.01.2027","Freitag, 22.01.2027"]},{"key":"leichtverpackungen","title":"Leichtverpackungen","icon":"♻️","color":"#ca8a04","frequency":"14-täglich","subbox":"\u003cstrong\u003eFragen zur Abholung von Leichtverpackungen?\u003c/strong\u003e\u003cbr /\u003eDie Abfuhr der Gelben Tonne erfolgt 14-täglich durch REMONDIS.\u003cbr /\u003eWeitere Infos: \u003ca href=\"https://www.gelbetonne-region-hannover.de\" target=\"_blank\" rel=\"noopener noreferrer\"\u003ewww.gelbetonne-region-hannover.de\u003c/a\u003e","dates":["Montag, 21.12.2026 *","Dienstag, 05.01.2027","Dienstag, 19.01.2027"]},{"key":"weihnachtsbaeume","title":"Weihnachtsbäume","icon":"🎄","color":"#15803d","frequency":"14-täglich","dates":["Freitag, 08.01.2027","Freitag, 22.01.2027"]}]}};</script>
 </head>
 <body>
   <div class="wrap">
@@ -600,7 +607,29 @@
     const orderOpen = orders.filter(o=>o&&!o.done).length;
     document.getElementById('orderBadge').textContent = orderOpen+' offen';
     document.getElementById('pOrderBadge').textContent = orderOpen+' offen';
-    const orderHtml = orders.length ? '<div class="history-list" style="margin-bottom:0">'+orders.map(o=>{const it=typeof o==='string'?{text:o}:(o||{});return '<div class="history-item">'+(it.done?'✅ ':'🛒 ')+'<span>'+esc(it.text||it.title||'')+'</span></div>';}).join('')+'</div>' : '<p class="empty-text">Keine Bestellungen eingetragen.</p>';
+    function formatOrderTwoLines(it) {
+      const raw = String((it && (it.text || it.title)) || '');
+      const idx = raw.search(/d[d.,]*s*€s*/s*100s*L/i);
+      if (idx > 0) {
+        const line1 = raw.slice(0, idx).replace(/s*[•|·-]s*$/, '').trim();
+        const line2 = raw.slice(idx).trim();
+        return '<div class="order-lines"><span>'+esc(line1)+'</span><span>'+esc(line2)+'</span></div>';
+      }
+      const parts = raw.split(/s*•s*/);
+      if (parts.length >= 3) {
+        const line1 = parts.slice(0, 2).join(' • ');
+        const line2 = parts.slice(2).join(' • ');
+        return '<div class="order-lines"><span>'+esc(line1)+'</span><span>'+esc(line2)+'</span></div>';
+      }
+      return '<div class="order-lines"><span>'+esc(raw)+'</span></div>';
+    }
+    const orderHtml = orders.length ? '<div class="history-list" style="margin-bottom:0">'+orders.map(o=>{
+      const it = typeof o === 'string' ? { text: o, done: false } : (o || {});
+      const isDone = Boolean(it.done);
+      const cls = isDone ? 'is-done' : 'is-pending';
+      const statusHtml = isDone ? '<span class="order-status is-done">✅ Erledigt</span>' : '<span class="order-status is-pending">⏳ Anstehend</span>';
+      return '<div class="order-item '+cls+'">'+formatOrderTwoLines(it)+statusHtml+'</div>';
+    }).join('')+'</div>' : '<p class="empty-text">Keine Bestellungen eingetragen.</p>';
     document.getElementById('oOrders').innerHTML = orderHtml;
     document.getElementById('pOrders').innerHTML = orderHtml;
     document.getElementById('maintBadge').textContent = maints.filter(m=>m&&!m.done).length+' offen';
