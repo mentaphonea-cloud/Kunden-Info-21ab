@@ -559,19 +559,29 @@
     document.getElementById('homeOilMeta').textContent = fmtEur(latestLivePrice) + ' / 100 L';
 
     const PRICE_DATA = {
-      today: { badge: 'Heute', avgLabel: 'Ø Tagespreis (100 L)', spanLabel: 'Spanne heute', note: 'Burgdorf (31303) / Region Hannover, 6.000 L inkl. MwSt. (Maus über Kurve für Stundenverlauf).', hourlyHover: true, weeklyHover: false, points: [{ label: '06:00', val: 141.90 }, { label: '09:00', val: 141.85 }, { label: '12:00', val: 141.20 }, { label: '15:00', val: latestLivePrice }, { label: 'Jetzt', val: latestLivePrice }] },
+      today: { badge: '24 Std.', avgLabel: 'Ø 24 Std. (100 L)', spanLabel: 'Spanne (24 Std.)', note: 'Letzte 24 Std. • Burgdorf (31303), 6.000 L inkl. MwSt. (Maus über Kurve für Stundenwerte).', hourlyHover: true, weeklyHover: false, points: [{ label: '06:00', val: 141.90 }, { label: '09:00', val: 141.85 }, { label: '12:00', val: 141.20 }, { label: '15:00', val: latestLivePrice }, { label: 'Jetzt', val: latestLivePrice }] },
       '3m': { badge: '3 Monate', avgLabel: 'Ø 3 Monate (100 L)', spanLabel: '3-Monats-Spanne', note: 'Maus/Finger über Kurve für Wochenwerte.', weeklyHover: true, weeksCount: 13, startDate: '2026-10-02', points: [{ label: 'Okt 26', val: 175.23 }, { label: 'Nov 26', val: 163.84 }, { label: 'Anf. Dez', val: 151.40 }, { label: 'Mit. Dez', val: 145.54 }, { label: 'Aktuell', val: latestLivePrice }] },
       '6m': { badge: '6 Monate', avgLabel: 'Ø 6 Monate (100 L)', spanLabel: '6-Monats-Spanne', note: 'Maus/Finger über Kurve für Wochenwerte.', weeklyHover: true, weeksCount: 26, startDate: '2026-07-03', points: [{ label: 'Jul 26', val: 121.00 }, { label: 'Aug 26', val: 128.90 }, { label: 'Okt 26', val: 175.23 }, { label: 'Nov 26', val: 163.84 }, { label: 'Aktuell', val: latestLivePrice }] },
       '12m': { badge: '12 Monate', avgLabel: 'Ø 12 Monate (100 L)', spanLabel: '12-Monats-Spanne', note: 'Maus/Finger über Kurve für 52 Wochenwerte.', weeklyHover: true, weeksCount: 52, startDate: '2026-01-02', points: [{ label: 'Jan 26', val: 88.30 }, { label: 'Jun 26', val: 116.50 }, { label: 'Sep 26', val: 179.54 }, { label: 'Dez 26', val: 145.54 }, { label: 'Aktuell', val: latestLivePrice }] }
     };
     let activeRange = 'today', curCoords = [], curWeeks = [], curHours = [];
+    function getLast24hAxisLabels() {
+      const now = new Date();
+      return [-24, -18, -12, -6, 0].map((hOff, idx) => {
+        if (idx === 4) return 'Jetzt';
+        const d = new Date(now.getTime() + hOff * 3600000);
+        return String(d.getHours()).padStart(2, '0') + ':00';
+      });
+    }
     function buildHours(cfg, coords) {
       if (!cfg.hourlyHover || coords.length < 2) return [];
-      const startH = 6, endH = Math.max(15, Math.min(23, new Date().getHours())), steps = Math.max(1, endH - startH), out = [];
+      const now = new Date(), steps = 24, out = [];
       for (let i = 0; i <= steps; i++) {
         const t = i / steps, sf = t * (coords.length - 1), si = Math.min(coords.length - 2, Math.floor(sf)), lt = sf - si, c0 = coords[si], c1 = coords[si + 1];
-        const hh = String(startH + i).padStart(2, '0');
-        out.push({ x: c0.x + (c1.x - c0.x) * lt, y: c0.y + (c1.y - c0.y) * lt, val: c0.val + (c1.val - c0.val) * lt, label: i === steps ? ('Jetzt (' + hh + ':00 Uhr)') : (hh + ':00 Uhr') });
+        const d = new Date(now.getTime() - (steps - i) * 3600000);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        out.push({ x: c0.x + (c1.x - c0.x) * lt, y: c0.y + (c1.y - c0.y) * lt, val: c0.val + (c1.val - c0.val) * lt, label: i === steps ? ('Jetzt (' + hh + ':' + mm + ' Uhr)') : (hh + ':00 Uhr') });
       }
       return out;
     }
@@ -582,6 +592,12 @@
     function scrubPrice(cx) { const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today, sr = document.getElementById('pSvg').getBoundingClientRect(); if (!sr.width) return; const xSvg = ((cx-sr.left)/sr.width)*360, list = (cfg.hourlyHover && curHours.length) ? curHours : ((cfg.weeklyHover && curWeeks.length) ? curWeeks : curCoords); if (!list.length) return; let best = list[0], bd = Math.abs(xSvg-best.x); for (let i=1;i<list.length;i++){ const d = Math.abs(xSvg-list[i].x); if (d<bd){bd=d;best=list[i];}} showPTip(best.x,best.y,best.label,best.val); }
     function renderPrice() {
       const cfg = PRICE_DATA[activeRange] || PRICE_DATA.today;
+      if (activeRange === 'today') {
+        const lbls24 = getLast24hAxisLabels();
+        cfg.points.forEach((pt, idx) => {
+          if (lbls24[idx]) pt.label = lbls24[idx];
+        });
+      }
       document.getElementById('pRangeBadge').textContent = cfg.badge; document.getElementById('pAvgLabel').textContent = cfg.avgLabel; document.getElementById('pSpanLabel').textContent = cfg.spanLabel; document.getElementById('pFootnote').textContent = cfg.note;
       const vals = cfg.points.map(p=>p.val), avg = vals.reduce((a,b)=>a+b,0)/vals.length;
       document.getElementById('pAvgVal').textContent = fmtEur(avg); document.getElementById('pSpanVal').textContent = fmtEur(Math.min(...vals))+' – '+fmtEur(Math.max(...vals));
